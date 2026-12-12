@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>데일리 브리핑</title>
+<meta name="description" content="데일리 트렌드 브리핑과 데일리 뉴스·경제 브리핑을 한 앱에서 보는 웹앱">
+<meta name="theme-color" content="#14532d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="브리핑">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111312);--ink:light-dark(#1b1b1b,#ececec);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e5e5e5,#2c2f2d);--soft:light-dark(#f5f6f5,#1a1d1b);--g:light-dark(#2f9e44,#51cf66);--g2:light-dark(#ebfbee,#15271a);--gd:light-dark(#2b8a3e,#69db7c);--b:light-dark(#2563eb,#5b8def);--b2:light-dark(#eaf1fe,#16223a);--bd:light-dark(#1e4fd1,#8ab4f8);--link:light-dark(#1a73e8,#8ab4f8)}
+body[data-tab=trend]{--acc:var(--b);--acc2:var(--b2);--dk:var(--bd);--bar:light-dark(#1e4fd1,#1a3c9e)}
+body[data-tab=news],body[data-tab=archive]{--acc:var(--g);--acc2:var(--g2);--dk:var(--gd);--bar:light-dark(#14532d,#0f3a20)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.6 "Noto Sans KR",-apple-system,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 상단 바 */
+.top{position:sticky;top:0;z-index:5;background:var(--bar);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
+.top h1{margin:0;font-size:18px;font-weight:800;line-height:1.2;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sub{display:block;font-size:12.5px;font-weight:500;opacity:.85}
+.ib{min-width:44px;min-height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:14px;font-weight:700;padding:0 12px;cursor:pointer}
+.ib:active{background:rgba(255,255,255,.26)}
+main{max-width:760px;margin:0 auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom))}
+/* 하단 탭 */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);background:light-dark(rgba(255,255,255,.96),rgba(17,19,18,.96));border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(10px)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;text-decoration:none;color:var(--mute);font-size:12px;font-weight:700}
+nav.tabs a svg{width:22px;height:22px}
+nav.tabs a[aria-current=page]{color:var(--acc)}
+/* 공통 */
+h2.t{font-size:22px;line-height:1.25;margin:0;font-weight:800}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.by{color:var(--mute);font-size:14px;margin:4px 0 14px}
+h3{font-size:17px;margin:30px 0 10px;padding-bottom:6px;border-bottom:3px solid var(--acc);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h3 small{font-size:12.5px;color:var(--mute);font-weight:500}
+.lead{margin:0 0 10px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13.5px;background:var(--acc);color:#fff;white-space:nowrap}
+.empty{color:var(--mute);padding:24px 0;text-align:center}
+.rf{font-size:13px;color:var(--mute)}.rf a{white-space:nowrap}
+ol.sum{margin:0;padding-left:20px}ol.sum li{margin:8px 0}
+.src{font-size:13px;color:var(--mute);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--soft);font-weight:700;text-align:left}th,td{border:1px solid var(--line);padding:9px;vertical-align:top}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-weight:700;font-size:12.5px}.stack td:empty{display:none}}
+/* 트렌드: 이전→이후 */
+.glance{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--soft)}
+.glance .gt{font-weight:800;font-size:17px;margin:0 0 12px;text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.col{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+.col .h{font-weight:700}.col .b{color:var(--mute);margin-top:6px}.col .ar{color:var(--acc);font-size:18px;line-height:1.2;margin:2px 0}.col .a{font-weight:800;color:var(--dk)}.col .e{font-size:14px;margin-top:4px}
+.nl b{display:block;margin-top:12px}.nl ul{margin:4px 0;padding-left:20px}
+/* 뉴스: 오늘의 인사이트 */
+.hero{background:light-dark(#1d6b35,#123b20);color:#fff;border-radius:14px;padding:18px}
+.hero .hk{margin:0;font-size:12.5px;font-weight:700;color:#b2f2bb}
+.hero .ht{margin:4px 0 6px;font-size:22px;line-height:1.28;font-weight:800;text-wrap:balance}
+.hero .hs{margin:0 0 14px;color:rgba(255,255,255,.85);font-size:15px}
+.chain{display:flex;gap:8px;align-items:stretch}
+.st{flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px}
+.st .tg{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:rgba(178,242,187,.18);color:#b2f2bb}
+.st .sn{font-size:32px;font-weight:800;line-height:1.15;margin:6px 0 2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st .sl{font-weight:700;font-size:14.5px}.st .so{font-size:13.5px;color:rgba(255,255,255,.78);margin-top:4px}
+.lnk{align-self:center;color:#b2f2bb;font-size:20px;font-weight:800}
+.sw{display:flex;gap:10px;align-items:baseline;margin-top:14px;padding:11px 13px;border-radius:10px;background:rgba(255,255,255,.12);font-size:15px}.sw b{flex:none;color:#b2f2bb}
+@media(max-width:700px){.chain{flex-direction:column}.lnk{transform:rotate(90deg);line-height:1}}
+.fin{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:6px}
+.card .nm{font-weight:800;font-size:16px}.card .wh{font-size:15px}
+.card .im{background:var(--acc2);border-radius:8px;padding:8px 10px;font-size:14.5px}.card .im b{color:var(--dk);margin-right:6px}
+.tipw{margin:12px 0 0;padding:13px 15px;border:1px dashed var(--acc);border-radius:12px}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:9px}.tips li{padding-left:22px;position:relative}.tips li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
+.kk{margin:0 0 4px;font-size:12.5px;font-weight:700;color:var(--dk)}
+.topn{border:2px solid var(--acc);border-radius:12px;padding:15px 16px;background:var(--acc2)}
+.topn .ln{font-size:20px;font-weight:800;line-height:1.3}.topn .lw{margin-top:6px}
+.topn .ly{margin-top:10px;padding-top:10px;border-top:1px solid light-dark(#c3e6cb,#2b4a33);font-size:15px}.topn .ly b{color:var(--dk);margin-right:8px}
+.thms{display:grid;gap:10px;margin-top:10px}
+.thm{border:1px solid var(--line);border-radius:12px;padding:13px 15px}.thm .tt2{font-weight:800;font-size:16.5px}.thm .tn{margin:2px 0 4px;color:var(--mute);font-size:14.5px}
+.ti{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.ti .nm{font-weight:700}.ti .wh{font-size:15px}
+.brf{margin-top:16px}.bl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.bl li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55}.bl .bw{color:var(--mute)}
+.badge{align-self:start;justify-self:start;font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--dk);white-space:nowrap}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.num{border-left:4px solid var(--acc);background:var(--soft);border-radius:0 8px 8px 0;padding:11px 13px}
+.num .v{font-size:24px;font-weight:800;line-height:1.2;color:var(--dk);white-space:nowrap}.num .m{font-size:14.5px;margin-top:4px}.num .s{font-size:12.5px;color:var(--mute);margin-top:4px}
+.talk{display:grid;gap:10px}.tk{border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.tk .nm{font-weight:800;font-size:16px}.tk .why{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.tk dl{margin:0;display:grid;gap:2px;font-size:15px}.tk dt{font-size:12.5px;font-weight:700;color:var(--dk);margin-top:6px}.tk dd{margin:0}.tk dd.say{background:var(--acc2);border-radius:8px;padding:7px 10px}.tk .rf{margin-top:8px}
+/* 지난 호 */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.seg button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;margin-bottom:8px}
+.it{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;padding:12px 4px;cursor:pointer}
+.it:active{background:var(--soft)}
+.it .d{font-weight:800;font-size:15.5px;display:flex;gap:6px;align-items:center}.it .k{font-size:11.5px;font-weight:700;padding:0 7px;border-radius:99px;background:var(--acc2);color:var(--dk)}
+.it .s{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cur{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;font-size:13.5px;font-weight:700;color:var(--dk);background:var(--acc2);border-radius:99px;padding:4px 12px;text-decoration:none}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body data-tab="trend">
+<header class="top"><h1 id="ttl">데일리 브리핑<span class="sub" id="sub">불러오는 중…</span></h1><button class="ib" id="reload" aria-label="새로고침">새로고침</button></header>
+<main id="view"><p class="empty">브리핑을 불러오는 중입니다.</p></main>
+<nav class="tabs" aria-label="메뉴">
+<a href="#trend" data-t="trend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>트렌드</a>
+<a href="#news" data-t="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>뉴스·경제</a>
+<a href="#archive" data-t="archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"/><path d="M5 4h14v3H5zM10 11h4"/></svg>지난 호</a>
+</nav>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>typeof u==='string'&&u.startsWith('https://')?u:'';
+const lk=r=>{const u=url(r&&r.u);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.t||'링크')}</a>`:esc(r&&r.t)};
+const refs=a=>(a||[]).map(lk).join(' · ');
+const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const table=(head,rows)=>`<table class="stack"><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const DATA={trend:[],news:[]};const NAME={trend:'데일리 트렌드 브리핑',news:'데일리 뉴스·경제 브리핑'};
+let arcKind='trend';
+const head=(d,kind)=>`<div class="trow"><h2 class="t">${esc(d.label)}</h2>${url(d.docsUrl)?`<a class="btn" href="${esc(d.docsUrl)}" target="_blank" rel="noopener">Docs 보기</a>`:''}</div><div class="by">${esc((d.byline||'').replace(d.label||'','').replace(/^[\s·]+/,''))}</div>`;
+
+function trend(d){
+  const g=d.glance,w=d.kind==='weekly';let h=head(d);
+  if(d.summary?.length) h+=`<h3>1. ${w?'이번 주':'오늘의'} 세 줄 요약</h3><ol class="sum">${d.summary.map(s=>`<li>${bold(s)}</li>`).join('')}</ol>`;
+  if(g?.cols?.length) h+=`<h3>2. 한눈에 보기</h3><div class="glance"><p class="gt">${esc(g.title)}</p><div class="grid">${g.cols.map(c=>`<div class="col"><div class="h">${esc(c.head)}</div><div class="b">${esc(c.before)}</div><div class="ar">⬇</div><div class="a">${esc(c.after)}</div><div class="e">${esc(c.ev)}</div></div>`).join('')}</div></div>`;
+  if(d.top?.length) h+=`<h3>3. TOP ${d.top.length} 트렌드 시그널</h3>`+table(['시그널','무엇이 일어났나','왜 중요한가','레퍼런스'],d.top.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.what),esc(t.why),refs(t.refs)]))+(d.topSrc?`<div class="src">출처: ${esc(d.topSrc)}</div>`:'');
+  if(d.insights?.length) h+=`<h3>4. 브랜드마케터 인사이트</h3>`+table(['인사이트','관찰','해석','So what','레퍼런스'],d.insights.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.obs),esc(t.mean),esc(t.so),refs(t.refs)]));
+  if(d.cases?.length) h+=`<h3>5. 주목할 캠페인·브랜드 사례</h3>`+table(['브랜드','내용','포인트','레퍼런스'],d.cases.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.what),esc(t.point),refs(t.refs)]));
+  if(d.keywords?.length) h+=`<h3>6. 키워드 &amp; 밈</h3>`+table(['키워드','한 줄 설명','레퍼런스'],d.keywords.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.desc),refs(t.refs)]));
+  if(d.letters?.length) h+=`<h3>7. 뉴스레터별 요약</h3><div class="nl">${d.letters.map(l=>`<b>${esc(l.name)} — ${esc(l.subject)}</b><ul>${(l.bullets||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="src">${refs(l.refs)}</div>`).join('')}</div>`;
+  if(d.numbers?.length) h+=`<h3>8. 숫자로 보는 ${w?'이번 주':'오늘'}</h3>`+table(['숫자','의미','출처'],d.numbers.map(t=>[`<b>${esc(t.num)}</b>`,esc(t.mean),esc(t.src)]));
+  if(!d.top?.length&&!g) h+=`<p class="lead">이 호는 요약만 저장되어 있어요. 전체 내용은 Docs 보기로 여세요.</p>`;
+  return h;
+}
+function news(d){
+  const g=d.glance,f=d.finance,n=d.news;let h=head(d);
+  if(d.summary?.length) h+=`<h3>1. 오늘의 세 줄 요약</h3><ol class="sum">${d.summary.map(s=>`<li>${bold(s)}</li>`).join('')}</ol>`;
+  if(g?.stats?.length) h+=`<h3>2. 오늘의 인사이트</h3><section class="hero"><p class="hk">오늘을 꿰는 한 줄</p><p class="ht">${esc(g.title)}</p>${g.thesis?`<p class="hs">${esc(g.thesis)}</p>`:''}<div class="chain">${g.stats.map((s,i)=>`${i?'<span class="lnk" aria-hidden="true">→</span>':''}<div class="st"><span class="tg">${esc(s.tag)}</span><div class="sn">${esc(s.num)}</div><div class="sl">${esc(s.label)}</div><div class="so">${esc(s.note)}</div></div>`).join('')}</div>${g.sowhat?`<div class="sw"><b>그래서</b><span>${esc(g.sowhat)}</span></div>`:''}</section>`;
+  if(f?.items?.length){
+    h+=`<h3>3. 금융·경제 <small>내 돈에 미치는 영향 중심</small></h3>${f.lead?`<p class="lead">${esc(f.lead)}</p>`:''}<div class="fin">${f.items.map(t=>`<article class="card"><div class="nm">${esc(t.name)}</div><div class="wh">${esc(t.what)}</div><div class="im"><b>내 돈</b>${esc(t.impact)}</div><div class="rf">${refs(t.refs)}</div></article>`).join('')}</div>`;
+    if(f.tips?.length) h+=`<div class="tipw"><p class="kk">생활경제 팁</p><ul class="tips">${f.tips.map(t=>`<li><b>${esc(t.name)}</b> — ${esc(t.desc)} <span class="rf">${refs(t.refs)}</span></li>`).join('')}</ul></div>`;
+  }
+  const cnt=n?((n.top?1:0)+(n.themes||[]).reduce((a,t)=>a+(t.items||[]).length,0)+(n.briefs||[]).length):0;
+  if(cnt){
+    h+=`<h3>4. 데일리 뉴스 <small>오늘의 큐레이션 ${cnt}건</small></h3>${n.lead?`<p class="lead">${esc(n.lead)}</p>`:''}`;
+    if(n.top) h+=`<article class="topn"><p class="kk">오늘의 헤드라인 · ${esc(n.top.cat)}</p><div class="ln">${esc(n.top.name)}</div><div class="lw">${esc(n.top.what)}</div>${n.top.why?`<div class="ly"><b>왜 봐야 하나</b>${esc(n.top.why)}</div>`:''}<div class="rf">${refs(n.top.refs)}</div></article>`;
+    if(n.themes?.length) h+=`<div class="thms">${n.themes.map(t=>`<section class="thm"><p class="kk">같이 보면 보이는 흐름</p><div class="tt2">${esc(t.title)}</div>${t.note?`<p class="tn">${esc(t.note)}</p>`:''}${(t.items||[]).map(i=>`<div class="ti"><div class="nm">${esc(i.name)}</div><div class="wh">${esc(i.what)}</div><div class="rf">${refs(i.refs)}</div></div>`).join('')}</section>`).join('')}</div>`;
+    if(n.briefs?.length) h+=`<div class="brf"><p class="kk">한 줄로 훑기</p><ul class="bl">${n.briefs.map(t=>`<li><span class="badge">${esc(t.cat)}</span><span><b>${esc(t.name)}</b> <span class="bw">— ${esc(t.what)}</span> <span class="rf">${refs(t.refs)}</span></span></li>`).join('')}</ul></div>`;
+  }
+  if(d.numbers?.length) h+=`<h3>5. 숫자로 보는 오늘</h3><div class="nums">${d.numbers.map(t=>`<div class="num"><div class="v">${esc(t.num)}</div><div class="m">${esc(t.mean)}</div><div class="s">출처: ${esc(t.src)}</div></div>`).join('')}</div>`;
+  if(d.smalltalk?.length) h+=`<h3>6. 스몰토크 오늘의 픽 <small>${d.smalltalk.length}가지 · 대화 멘트 가이드</small></h3><div class="talk">${d.smalltalk.map(t=>`<article class="tk"><div class="nm">${esc(t.topic)}</div><div class="why">${esc(t.why)}</div><dl><dt>꺼내는 말</dt><dd class="say">${esc(t.open)}</dd><dt>이어가는 질문</dt><dd class="say">${esc(t.follow)}</dd><dt>주의</dt><dd>${esc(t.tip)}</dd></dl><div class="rf">${refs(t.refs)}</div></article>`).join('')}</div>`;
+  return h;
+}
+function archive(){
+  const q=($('#q')?.value||'').trim().toLowerCase();
+  const list=DATA[arcKind].filter(d=>!q||JSON.stringify(d).toLowerCase().includes(q));
+  return list.length?list.map(d=>`<button class="it" data-k="${arcKind}" data-d="${esc(d.id)}"><div class="d">${esc(d.label)}${d.kind==='weekly'?'<span class="k">위클리</span>':''}</div><div class="s">${esc((d.summary?.[0]||'').replace(/\*\*/g,''))}</div></button>`).join(''):'<p class="empty">조건에 맞는 호가 없어요.</p>';
+}
+function route(){
+  const h=location.hash.slice(1)||'trend';
+  let tab='trend',id='';
+  if(h==='news')tab='news';else if(h==='archive')tab='archive';
+  else if(h.startsWith('t-')){tab='trend';id=h.slice(2)}else if(h.startsWith('n-')){tab='news';id=h.slice(2)}
+  document.body.dataset.tab=tab;
+  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.t===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(tab==='archive'){
+    $('#ttl').firstChild.textContent='지난 호';$('#sub').textContent=`트렌드 ${DATA.trend.length}호 · 뉴스·경제 ${DATA.news.length}호`;
+    $('#view').innerHTML=`<div class="seg" role="group" aria-label="브리핑 종류"><button data-a="trend" aria-pressed="${arcKind==='trend'}">트렌드</button><button data-a="news" aria-pressed="${arcKind==='news'}">뉴스·경제</button></div><input id="q" type="search" placeholder="키워드 검색 (예: 금리, 팝업)" aria-label="키워드 검색"><div id="alist">${archive()}</div>`;
+    $('#q').addEventListener('input',()=>{$('#alist').innerHTML=archive()});
+    document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{arcKind=b.dataset.a;route()}));
+    return;
+  }
+  const arr=DATA[tab],d=(id&&arr.find(x=>x.id===id))||arr[0];
+  $('#ttl').firstChild.textContent=NAME[tab];
+  $('#sub').textContent=d?(d===arr[0]?`최신호 ${d.label}`:`지난 호 ${d.label}`):'저장된 호 없음';
+  $('#view').innerHTML=d?((d!==arr[0]?`<a class="cur" href="#${tab}">← 최신호로</a>`:'')+(tab==='trend'?trend(d):news(d))):'<p class="empty">아직 저장된 브리핑이 없어요.</p>';
+  window.scrollTo(0,0);
+}
+$('#view').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)location.hash=(b.dataset.k==='trend'?'t-':'n-')+b.dataset.d});
+addEventListener('hashchange',route);
+async function load(){
+  $('#sub').textContent='불러오는 중…';
+  const get=async k=>{try{const r=await fetch(`data/${k}.json?ts=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw 0;const a=await r.json();DATA[k]=a.filter(d=>d&&d.id&&d.date).sort((x,y)=>y.date.localeCompare(x.date)||(x.kind==='weekly'?-1:1))}catch(e){}};
+  await Promise.all([get('trend'),get('news')]);
+  route();
+}
+$('#reload').addEventListener('click',load);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
+load();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body></html>
