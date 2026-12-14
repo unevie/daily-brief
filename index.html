@@ -89,6 +89,29 @@ th{background:var(--soft);font-weight:700;text-align:left}th,td{border:1px solid
 .talk{display:grid;gap:10px}.tk{border:1px solid var(--line);border-radius:12px;padding:13px 15px}
 .tk .nm{font-weight:800;font-size:16px}.tk .why{font-size:14px;color:var(--mute);margin:2px 0 8px}
 .tk dl{margin:0;display:grid;gap:2px;font-size:15px}.tk dt{font-size:12.5px;font-weight:700;color:var(--dk);margin-top:6px}.tk dd{margin:0}.tk dd.say{background:var(--acc2);border-radius:8px;padding:7px 10px}.tk .rf{margin-top:8px}
+.concl{background:var(--acc2);border-left:5px solid var(--acc);border-radius:8px;padding:12px 14px;font-weight:700;font-size:17px;line-height:1.45;margin:4px 0 0}
+.concl span{display:block;font-size:12.5px;color:var(--acc);margin-bottom:2px}
+.chip2{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;white-space:nowrap}
+.chip2.sg1{background:light-dark(#fff3bf,#3b3110);color:light-dark(#8a6d00,#ffd43b)}.chip2.sg2{background:light-dark(#d3f9d8,#15271a);color:light-dark(#2b8a3e,#69db7c)}.chip2.sg3{background:light-dark(#ffe3e3,#3a1a1a);color:light-dark(#c92a2a,#ff8787)}
+.chip2.st{background:var(--acc2);color:var(--acc)}.chip2.mv{background:var(--acc);color:#fff}
+.radar,.sig,.deep{display:grid;gap:10px}
+.rr,.sc,.dc{border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.rh{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.rbar{position:relative;height:8px;background:var(--soft);border-radius:99px;margin:10px 60px 0 0}
+.rbar i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:99px}
+.rbar span{position:absolute;right:-60px;top:-6px;width:54px;text-align:right;font-size:12px;color:var(--mute)}
+.rt{font-size:14.5px;margin-top:8px}
+.sc .nm,.dc .nm{font-weight:800;font-size:16.5px}
+.cps{margin:4px 0 6px}.cps .chip2{margin:0 6px 0 0}
+.wy{margin-top:8px;font-size:15px}.wy b{color:var(--acc);margin-right:8px}
+.sc .rf,.dc .rf{font-size:13.5px;color:var(--mute);margin-top:8px}
+.dc dl{margin:6px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:15px}
+.dc dt{font-size:13px;font-weight:700;color:var(--acc);padding-top:2px;white-space:nowrap}.dc dd{margin:0}.dc dd.so{background:var(--acc2);border-radius:6px;padding:6px 10px;font-weight:600}
+.act{border:2px solid var(--acc);border-radius:12px;padding:14px 16px}
+.al{margin:0 0 10px;font-weight:700}.al span{display:block;font-size:12.5px;color:var(--acc)}
+.ai{margin:0;padding-left:20px}.ai li{margin:6px 0}.ai .am{display:block;font-size:13.5px;color:var(--mute);font-weight:400}
+@media(max-width:600px){.dc dl{grid-template-columns:minmax(0,1fr);gap:2px}.dc dd{margin-bottom:6px}}
+.note{color:var(--mute)}
 /* 지난 호 */
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 .seg button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
@@ -123,19 +146,34 @@ const DATA={trend:[],news:[]};const NAME={trend:'데일리 트렌드 브리핑',
 let arcKind='trend';
 const head=(d,kind)=>`<div class="trow"><h2 class="t">${esc(d.label)}</h2>${url(d.docsUrl)?`<a class="btn" href="${esc(d.docsUrl)}" target="_blank" rel="noopener">Docs 보기</a>`:''}</div><div class="by">${esc((d.byline||'').replace(d.label||'','').replace(/^[\s·]+/,''))}</div>`;
 
-function trend(d){
-  const g=d.glance,w=d.kind==='weekly';let h=head(d);
-  if(d.summary?.length) h+=`<h3>1. ${w?'이번 주':'오늘의'} 세 줄 요약</h3><ol class="sum">${d.summary.map(s=>`<li>${bold(s)}</li>`).join('')}</ol>`;
-  if(g?.cols?.length) h+=`<h3>2. 한눈에 보기</h3><div class="glance"><p class="gt">${esc(g.title)}</p><div class="grid">${g.cols.map(c=>`<div class="col"><div class="h">${esc(c.head)}</div><div class="b">${esc(c.before)}</div><div class="ar">⬇</div><div class="a">${esc(c.after)}</div><div class="e">${esc(c.ev)}</div></div>`).join('')}</div></div>`;
-  if(d.top?.length) h+=`<h3>3. TOP ${d.top.length} 트렌드 시그널</h3>`+table(['시그널','무엇이 일어났나','왜 중요한가','레퍼런스'],d.top.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.what),esc(t.why),refs(t.refs)]))+(d.topSrc?`<div class="src">출처: ${esc(d.topSrc)}</div>`:'');
-  if(d.insights?.length) h+=`<h3>4. 브랜드마케터 인사이트</h3>`+table(['인사이트','관찰','해석','So what','레퍼런스'],d.insights.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.obs),esc(t.mean),esc(t.so),refs(t.refs)]));
-  if(d.cases?.length) h+=`<h3>5. 주목할 캠페인·브랜드 사례</h3>`+table(['브랜드','내용','포인트','레퍼런스'],d.cases.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.what),esc(t.point),refs(t.refs)]));
-  if(d.keywords?.length) h+=`<h3>6. 키워드 &amp; 밈</h3>`+table(['키워드','한 줄 설명','레퍼런스'],d.keywords.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.desc),refs(t.refs)]));
-  if(d.letters?.length) h+=`<h3>7. 뉴스레터별 요약</h3><div class="nl">${d.letters.map(l=>`<b>${esc(l.name)} — ${esc(l.subject)}</b><ul>${(l.bullets||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="src">${refs(l.refs)}</div>`).join('')}</div>`;
-  if(d.numbers?.length) h+=`<h3>8. 숫자로 보는 ${w?'이번 주':'오늘'}</h3>`+table(['숫자','의미','출처'],d.numbers.map(t=>[`<b>${esc(t.num)}</b>`,esc(t.mean),esc(t.src)]));
-  if(!d.top?.length&&!g) h+=`<p class="lead">이 호는 요약만 저장되어 있어요. 전체 내용은 Docs 보기로 여세요.</p>`;
+function trendBody(d){
+  const g=d.glance,w=d.kind==='weekly';let h='',k=0;
+  const H=(t,s)=>`<h3>${++k}. ${t}${s?` <small>${s}</small>`:''}</h3>`;
+  const STG={'신호':'sg1','확산':'sg2','주류':'sg3'};
+  const chip=(t,c)=>t?`<span class="chip2 ${c||''}">${esc(t)}</span>`:'';
+  if(d.conclusion) h+=`<div class="concl"><span>오늘의 결론</span>${esc(d.conclusion)}</div>`;
+  if(d.summary?.length) h+=H(`${w?'이번 주':'오늘의'} 세 줄 요약`)+`<ol class="sum">${d.summary.map(s=>`<li>${bold(s)}</li>`).join('')}</ol>`;
+  if(g?.cols?.length) h+=H('한눈에 보기')+`<div class="glance"><p class="gt">${esc(g.title)}</p><div class="grid">${g.cols.map(c=>`<div class="col"><div class="h">${esc(c.head)}</div><div class="b">${esc(c.before)}</div><div class="ar">⬇</div><div class="a">${esc(c.after)}</div><div class="e">${esc(c.ev)}</div></div>`).join('')}</div></div>`;
+  if(d.radar?.length) h+=H('트렌드 레이더','최근 2주 누적 흐름')+`<div class="radar">${d.radar.map(r=>`<div class="rr"><div class="rh"><b>${esc(r.theme)}</b>${chip(r.stage,STG[r.stage])}${r.move==='new'?chip('새로 감지','mv'):r.move==='up'?chip('강해짐','mv'):''}</div><div class="rbar" aria-label="최근 10영업일 중 ${Number(r.days)||0}일 등장"><i style="width:${Math.min(100,(Number(r.days)||0)*10)}%"></i><span>${Number(r.days)||0}/10일</span></div>${r.today?`<div class="rt">${esc(r.today)}</div>`:''}</div>`).join('')}</div>`;
+  if(d.top?.length){
+    const deep=d.top.some(t=>t.strength||t.theme);
+    h+=H(`TOP ${d.top.length} 트렌드 시그널`)+(deep?`<div class="sig">${d.top.map(t=>`<article class="sc"><div class="nm">${esc(t.name)}</div><div class="cps">${chip(t.theme)}${chip(t.strength?'근거: '+t.strength:'', 'st')}</div><div class="wh">${esc(t.what)}</div><div class="wy"><b>왜 중요한가</b>${esc(t.why)}</div><div class="rf">${refs(t.refs)}</div></article>`).join('')}</div>`:table(['#','시그널','무엇이 일어났나','왜 중요한가','레퍼런스'],d.top.map((t,i)=>[i+1,`<b>${esc(t.name)}</b>`,esc(t.what),esc(t.why),refs(t.refs)])))+(d.topSrc?`<div class="src">출처: ${esc(d.topSrc)}</div>`:'');
+  }
+  if(d.insights?.length){
+    const deep=d.insights.some(t=>t.why_now);
+    h+=H(deep?'딥 인사이트':'브랜드마케터 인사이트',deep?'관찰 → 왜 지금 → 반론 → 실행':'')+(deep?`<div class="deep">${d.insights.map(t=>`<article class="dc"><div class="nm">${esc(t.name)}</div><dl><dt>관찰</dt><dd>${esc(t.obs)}</dd><dt>왜 지금</dt><dd>${esc(t.why_now)}</dd>${t.counter?`<dt>반론·리스크</dt><dd>${esc(t.counter)}</dd>`:''}<dt>So what</dt><dd class="so">${esc(t.so)}</dd>${t.kpi||t.effort?`<dt>측정·난이도</dt><dd>${esc(t.kpi||'')}${t.effort?` · 난이도 ${esc(t.effort)}`:''}</dd>`:''}</dl><div class="rf">${refs(t.refs)}</div></article>`).join('')}</div>`:table(['인사이트','관찰','해석','So what','레퍼런스'],d.insights.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.obs),esc(t.mean),esc(t.so),refs(t.refs)])));
+  }
+  if(d.platform?.length) h+=H('플랫폼·광고 업데이트','실무 영향 중심')+table(['변화','무엇이 바뀌나','실무 영향','레퍼런스'],d.platform.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.what),esc(t.impact),refs(t.refs)]));
+  if(d.cases?.length) h+=H('주목할 캠페인·브랜드 사례')+table(['브랜드','내용',d.cases.some(t=>t.steal)?'가져올 포인트':'포인트','레퍼런스'],d.cases.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.what),esc(t.steal||t.point),refs(t.refs)]));
+  if(d.calendar?.length) h+=H('다가오는 마케팅 캘린더','앞으로 2주')+table(['날짜','이벤트','활용 각도'],d.calendar.map(t=>[`<b>${esc(t.date)}</b>`,esc(t.event),esc(t.angle)]));
+  if(d.keywords?.length) h+=H('키워드 &amp; 밈')+table(['키워드','한 줄 설명','레퍼런스'],d.keywords.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.desc),refs(t.refs)]));
+  if(d.numbers?.length) h+=H(`숫자로 보는 ${w?'이번 주':'오늘'}`)+table(['숫자','의미','출처'],d.numbers.map(t=>[`<b>${esc(t.num)}</b>`,esc(t.mean),esc(t.src)]));
+  if(d.actions&&(d.actions.line||d.actions.ideas?.length)) h+=H('오늘 바로 써먹기')+`<div class="act">${d.actions.line?`<p class="al"><span>회의에서 한마디</span>${esc(d.actions.line)}</p>`:''}${(d.actions.ideas||[]).length?`<ol class="ai">${d.actions.ideas.map(t=>`<li><b>${esc(t.idea)}</b><span class="am">${esc(t.basis||'')}${t.effort?` · 난이도 ${esc(t.effort)}`:''}</span></li>`).join('')}</ol>`:''}</div>`;
+  if(d.letters?.length) h+=H('뉴스레터별 요약')+`<div class="nl">${d.letters.map(l=>`<b>${esc(l.name)} — ${esc(l.subject)}</b><ul>${(l.bullets||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="src">${refs(l.refs)}</div>`).join('')}</div>`;
+  if(!d.top?.length&&!g) h+=`<p class="note">이 호는 요약만 옮겨 두었습니다. 그림과 표를 포함한 전체 내용은 Docs 보기로 여세요.</p>`;
   return h;
 }
+function trend(d){return head(d)+trendBody(d);}
 function news(d){
   const g=d.glance,f=d.finance,n=d.news;let h=head(d);
   if(d.summary?.length) h+=`<h3>1. 오늘의 세 줄 요약</h3><ol class="sum">${d.summary.map(s=>`<li>${bold(s)}</li>`).join('')}</ol>`;
