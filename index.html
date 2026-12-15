@@ -105,11 +105,34 @@ body[data-tab=sns][data-sub=watch]{--acc:var(--p);--acc2:var(--p2);--dk:var(--p)
 .sns .quote span{font-size:13.5px;color:var(--mute)}
 .sns details.fl{margin-top:14px}
 .sns details.fl summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--acc)}
+.sns .cloud{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;padding:18px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.sns .kw{display:inline-flex;align-items:baseline;gap:4px;font-weight:800;line-height:1.15;padding:5px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.sns .kw small{font-size:11px;font-weight:700;opacity:.75}
+.sns .kw.hi{background:var(--acc);border-color:var(--acc);color:#fff}
+.sns .kw.md{background:var(--acc2);border-color:var(--acc);color:var(--acc)}
+.sns .leg{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.sns .leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.sns .heat{width:100%;border-collapse:separate;border-spacing:3px;font-size:14px;margin-top:12px}
+.sns .heat th{background:none;border:0;font-size:12px;color:var(--mute);padding:2px;text-align:center}
+.sns .heat th:first-child{text-align:left}
+.sns .heat td{border:0;padding:6px 4px;text-align:center;border-radius:6px;font-weight:800;font-size:13px}
+.sns .heat td.k{text-align:left;font-weight:700;background:none;padding-left:0}
+.sns .heat td.k span{display:block;font-size:11.5px;color:var(--mute);font-weight:500}
+.sns .heat td.c0{background:var(--soft);color:transparent}
+.sns .heat td.iv{min-width:72px}
+.sns .iv b{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px}
+.sns .iv .h{background:var(--acc);color:#fff}
+.sns .iv .m{background:var(--acc2);color:var(--acc)}
+.sns .iv .l{background:var(--soft);color:var(--mute)}
+.sns .trd{font-size:11.5px;font-weight:800;margin-left:4px}
+.sns .trd.new,.sns .trd.up{color:var(--now)}
+.sns .trd.down{color:var(--mute)}
 @media(max-width:600px){
 .sns .br{grid-template-columns:minmax(0,1fr) 112px}
 .sns .dl{grid-template-columns:minmax(0,1fr);gap:2px}
 .sns .dl dd{margin-bottom:6px}
 .sns .step{font-size:11.5px}
+.sns .heat .hx{display:none}
 }
 /* 상단 바 */
 .top{position:sticky;top:0;z-index:5;background:var(--bar);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
@@ -251,6 +274,16 @@ function radarBody(d){
   if(d.window||d.limits) h+=`<div class="note">${d.window?`<b>수집 기간</b> ${esc(d.window)}`:''}${d.limits?`<br>${esc(d.limits)}`:''}</div>`;
   if(d.review?.length) h+=`<div class="rev"><b>통합 검수 메모</b><ul>${d.review.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   if(d.oneLine) h+=H('오늘의 한 줄')+`<div class="concl"><span>가장 크게 변형된 밈</span>${esc(d.oneLine.title)}${d.oneLine.text?`<p>${esc(d.oneLine.text)}</p>`:''}</div>`;
+  if(d.buzz?.length){
+    const B=[...d.buzz].sort((a,b)=>(b.accts||0)-(a.accts||0)||(b.posts||0)-(a.posts||0));
+    const tc=b=>{const t=b.tiers||{};return ['A','B','C','D'].filter(x=>t[x]).length};
+    const lvl=b=>tc(b)>=3||(b.accts||0)>=6?'h':tc(b)===2?'m':'l';
+    const mx=Math.max(...B.map(b=>b.accts||1),1);
+    const TR={new:'NEW',up:'▲',down:'▼',same:''};
+    h+=H('버즈 맵',`지정 계정 ${d.buzzBase||''} 중 언급 계정 수 기준`.replace('  ',' '))+`<div class="cloud">${B.map(b=>{const L=lvl(b);const fs=14+Math.round(((b.accts||1)/mx)*16);const u=b.links?.[0]?.u;const inner=`${esc(b.kw)}<small>${b.accts||'?'}</small>${b.trend&&TR[b.trend]?`<span class="trd ${b.trend}">${TR[b.trend]}</span>`:''}`;return url(u)?`<a class="kw ${L==='h'?'hi':L==='m'?'md':''}" style="font-size:${fs}px" href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>`:`<span class="kw ${L==='h'?'hi':L==='m'?'md':''}" style="font-size:${fs}px">${inner}</span>`}).join('')}</div><div class="leg"><span><i style="background:var(--acc)"></i>강도 상 · 3계열 이상 또는 6계정+</span><span><i style="background:var(--acc2);border:1px solid var(--acc)"></i>중 · 2계열</span><span><i style="background:var(--bg);border:1px solid var(--line)"></i>하 · 1계열</span><span>글자 크기 = 언급 계정 수</span></div>`;
+    const cell=v=>v===true?'●':(v||'');
+    h+=`<table class="heat"><thead><tr><th>키워드</th><th>A<span class="hx"> 발화</span></th><th>B<span class="hx"> 핫플</span></th><th>C<span class="hx"> 해설</span></th><th>D<span class="hx"> 패러디</span></th><th>강도</th></tr></thead><tbody>${B.map(b=>{const t=b.tiers||{};const L=lvl(b);return `<tr><td class="k">${esc(b.kw)}<span>${esc(b.type||'')}${b.posts?` · 게시물 ${b.posts}`:''}${b.likes?` · 좋아요 ${Number(b.likes).toLocaleString('ko-KR')}`:''}</span></td>${['A','B','C','D'].map(x=>{const v=t[x];const n=v===true?2:Number(v)||0;return `<td class="${n?'':'c0'}" style="${n?`background:color-mix(in srgb,var(--acc) ${Math.min(90,25+n*20)}%,transparent);color:${n>=3?'#fff':'var(--ink)'}`:''}">${n?cell(v):'·'}</td>`}).join('')}<td class="iv"><b class="${L}">${{h:'상',m:'중',l:'하'}[L]}</b></td></tr>`}).join('')}</tbody></table>${d.buzzNote?`<p class="org">${esc(d.buzzNote)}</p>`:''}`;
+  }
   if(d.map?.length) h+=H(`바이럴 맵 TOP ${d.map.length}`,'2개 계열 이상 + 변형 게시물 있음')+`<div class="cards">${d.map.map(m=>{
     const si=STAGES.indexOf(m.stage);const t=m.tiers||[];
     return `<article class="cd"><div class="nm">${esc(m.name)} ${callB(m.call)}</div>

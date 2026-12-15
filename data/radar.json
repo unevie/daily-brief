@@ -271,6 +271,166 @@
    "트립인(tripin.ko) 핸들 애매로 제외, 코미디언 박수지 채널 동명이인 혼재",
    "리스트 외 후보 계정: dailyfashion_news(데페뉴 추정) — 분석 제외",
    "hipkr_ 코르티스 릴스의 같은 계정 대비 반응 등급 미확인"
+  ],
+  "buzzBase": "40여 개",
+  "buzzNote": "원본이 밝힌 계정 수 기준. ●는 계열 등장은 확인됐지만 계정 수가 원본에 없는 경우. 리스트 외 계정(dailyfashion_news)은 제외. 다음 호부터 뮤즈 AI가 키워드별 집계를 직접 보낸다.",
+  "buzz": [
+   {
+    "kw": "댓글 키워드 → DM",
+    "type": "포맷",
+    "accts": 4,
+    "tiers": {
+     "B": 2,
+     "C": 2
+    },
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg62wKKo4zn/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "아역 이재희",
+    "type": "인물",
+    "accts": 3,
+    "posts": 3,
+    "tiers": {
+     "B": 1,
+     "C": 2
+    },
+    "trend": "new",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg65z2mE1Lr/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "투어스 커버 무대",
+    "type": "인물",
+    "accts": 3,
+    "tiers": {
+     "A": true,
+     "B": true
+    },
+    "trend": "new",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg60lmCk2VN/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "코르티스",
+    "type": "인물",
+    "accts": 2,
+    "posts": 4,
+    "likes": 46788,
+    "tiers": {
+     "B": 1,
+     "C": 1
+    },
+    "trend": "new",
+    "links": [
+     {
+      "u": "https://www.instagram.com/reel/Dg63kmmyFw1/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "연말결산",
+    "type": "밈·표현",
+    "accts": 2,
+    "tiers": {
+     "A": 1,
+     "B": 1
+    },
+    "trend": "up",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg667E5I-ut/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "아이유 정규 6집",
+    "type": "인물",
+    "accts": 2,
+    "tiers": {
+     "C": 2
+    },
+    "trend": "new",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg7rjGco33z/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "쌍둥이자리 유성우",
+    "type": "이벤트",
+    "accts": 2,
+    "tiers": {
+     "B": 1,
+     "C": 1
+    },
+    "trend": "down",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg6yTs_J55u/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "범죄도시5",
+    "type": "작품",
+    "accts": 1,
+    "tiers": {
+     "C": 1
+    },
+    "trend": "down",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg7Zx2BI13c/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "둠스타워",
+    "type": "장소",
+    "accts": 1,
+    "tiers": {
+     "C": 1
+    },
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg7I6YtBvVM/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "새해 일출 명소",
+    "type": "장소",
+    "accts": 2,
+    "tiers": {
+     "B": 2
+    },
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg7Ha2NlOlg/",
+      "t": "게시물"
+     }
+    ]
+   }
   ]
  }
 ]
