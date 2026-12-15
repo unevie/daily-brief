@@ -1,0 +1,276 @@
+[
+ {
+  "id": "2026-12-15",
+  "date": "2026-12-15",
+  "kind": "radar",
+  "label": "SNS 바이럴 레이더 | 2026.12.15(화)",
+  "byline": "뮤즈 AI 수집(v2 지시문) · Claude 통합 검수",
+  "window": "2026-12-14 07:00 ~ 2026-12-15 07:00 KST",
+  "limits": "인스타그램 조회가 12-14 낮 시간대에서 대부분 끊겨, 12-14 저녁~12-15 새벽 구간은 '게시 없음'이 아니라 미확인이다. 이미지·영상 내용은 대부분 캡션 기준 판단.",
+  "review": [
+   "v2 이슈 인정 조건 적용본. 원본 TOP 2 중 '댓글 키워드 → DM 참여 포맷'은 특정 이슈가 아니라 포맷이라 3) 포맷·사운드로 옮겼다(다음 호부터 포맷은 TOP에서 제외 요청).",
+   "코르티스 운세 축은 브랜드 기준(운·소원 연상)에 걸려 원본대로 '지켜보기' 유지."
+  ],
+  "oneLine": {
+   "title": "아이돌 신년 운세 콘텐츠가 '꽃미남' 외모 밈으로 갈라졌다",
+   "text": "TOP 조건(2계열 + 변형)을 채운 이슈는 1건. 다만 운세 문법은 우리 브랜드 기준상 그대로 탈 수 없어 '지켜보기'. 지금 쓸 수 있는 것은 계열을 가리지 않고 번지는 연말결산·댓글 참여 문법이다."
+  },
+  "map": [
+   {
+    "name": "코르티스 신년 운세 → 꽃미남 밈",
+    "call": "지켜보기",
+    "tiers": [
+     "B",
+     "C"
+    ],
+    "accts": 2,
+    "stage": "변형",
+    "origin": {
+     "tier": "B",
+     "acct": "hipkr_",
+     "time": "12-14 08:03"
+    },
+    "reason": "변형은 확인됐지만 운세 문법은 운·소원 연상 리스크가 커서 그대로 탈 수 없다. 결산 문법만 분리해 쓰는 것은 가능.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/reel/Dg63kmmyFw1/",
+      "t": "원본 릴스"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg7bB5ZgEEs/",
+      "t": "꽃미남 2배 변형"
+     }
+    ]
+   }
+  ],
+  "paths": [
+   {
+    "name": "코르티스 신년 운세",
+    "steps": [
+     {
+      "tier": "B 발원",
+      "acct": "hipkr_",
+      "time": "12-14 08:03",
+      "text": "멜론 2026 연말결산 캠페인과 연계된 신년 운세 릴스. 좋아요 38,015 · 댓글 242 [캡션 기준]",
+      "u": "https://www.instagram.com/reel/Dg63kmmyFw1/"
+     },
+     {
+      "tier": "C 변형",
+      "acct": "fastpapermag",
+      "time": "12-14 10:11",
+      "text": "'꽃미남 밴드' 화제로 받아 인물 외모 밈으로 전환. 좋아요 2,114",
+      "u": "https://www.instagram.com/p/Dg7GkLolKOR/"
+     },
+     {
+      "tier": "C 변형",
+      "acct": "fastpapermag",
+      "time": "12-14 13:10",
+      "text": "'꽃미남 2배 이벤트'로 한 번 더 비틀며 반응 상승. 좋아요 6,659",
+      "u": "https://www.instagram.com/p/Dg7bB5ZgEEs/"
+     }
+    ],
+    "changed": "운세(시즌 콘텐츠) → 외모 칭찬 밈(말장난형 캡션). 발화(A)·패러디(D) 단계는 미등장."
+   }
+  ],
+  "formats": [
+   {
+    "name": "댓글 키워드 → 링크·DM 발송 (원본 TOP 2에서 이동)",
+    "text": "정보 게시물을 댓글 참여 장치로 바꾸는 문법이 B·C 계열 4개 이상 계정에서 반복. 각 계정 최근 게시물 대비 댓글 반응 높음. 소재만 바꿔 바로 쓸 수 있다.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg62wKKo4zn/",
+      "t": "서울 여행"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg62LThkS71/",
+      "t": "프롬왓"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg6-WE3Ewey/",
+      "t": "트립고잉"
+     }
+    ]
+   },
+   {
+    "name": "연말결산 월별 타임라인",
+    "text": "very_good_tip '2026 먹거리 유행' 월별 정리, yeomi.travel 여행 결산 댓글 참여형이 반복. 결산 시즌 문법이 대중 계정 전반으로 퍼지는 중.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg667E5I-ut/",
+      "t": "very_good_tip"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg63mbBo74i/",
+      "t": "yeomi.travel"
+     }
+    ]
+   },
+   {
+    "name": "유행 음원",
+    "text": "캡션만으로 확인되지 않아 미확인. idolissue 최예나 '사쿠란보' 릴스는 음원 지속 신호로만 기록.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/reel/Dg7AEQzSg5p/",
+      "t": "idolissue"
+     }
+    ]
+   }
+  ],
+  "spots": [
+   {
+    "name": "서울 특급호텔 크리스마스 트리 6곳",
+    "text": "yeomi.travel, 좋아요 481로 B계열 시즌 콘텐츠 중 반응 상위.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg7MmhKo3p0/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "name": "펍지 성수 HOLIDAY DROP",
+    "text": "12-15~01-10, 포토스팟 인증·위시트리 럭키드로우. 반응은 아직 낮음(좋아요 47).",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg7Iqk0AnA-/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "name": "강동 더 리버몰 타이니빌 팝업",
+    "text": "12-14~01-04, 윈터 페스타 할인·스톱워치 이벤트.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg7MGVpFOwa/",
+      "t": "게시물"
+     }
+    ]
+   }
+  ],
+  "parody": [
+   {
+    "name": "D 미확인",
+    "text": "수집 기간 내 D계열 새 영상의 업로드 시각·조회수를 확정하지 못했다. 오늘 TOP 이슈를 패러디한 영상도 없음."
+   }
+  ],
+  "ai": [
+   {
+    "name": "prompt_what",
+    "text": "SNS 운영을 AI 직원 5개 도구로 나누는 활용법, 댓글 548로 AI 계열 최대 반응.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg62LThkS71/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "name": "moodmode.ai",
+    "text": "사업 판단용 AI 멘토·가상 손님 시뮬레이션 도구, 댓글 215.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg7Ql4wEafs/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "name": "ai_freaks.kr",
+    "text": "AI 에이전트 주간 뉴스. 모델명 등 사실 여부는 캡션 기준이라 미확인.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg7L9qSmuO0/",
+      "t": "게시물"
+     }
+    ]
+   }
+  ],
+  "queue": [
+   {
+    "name": "<천천히 강렬하게> 아역 이재희",
+    "text": "B·C 4개 계정이 '아기 동구' 애칭으로 복제 확산. 변형 게시물이 나오면 TOP 후보.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg65z2mE1Lr/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "name": "범죄도시5 예고편·빌런 공개",
+    "text": "개봉 소재 소식 전달 단계, 변형 미확인.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg7Zx2BI13c/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "name": "투어스 '연애의 조건' 커버 무대",
+    "text": "A·B에서 직캠 확산. 챌린지·패러디로 바뀌는지 관찰.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg60lmCk2VN/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "name": "아이유 정규 6집·월드투어",
+    "text": "C 1개 계열. 늦은 확산이라 내일 A 진입 여부 확인.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg7rjGco33z/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "name": "어벤져스: 둠스데이 '둠스타워'",
+    "text": "현장 연출 소식 단계, 밈 변형 미확인.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg7I6YtBvVM/",
+      "t": "게시물"
+     }
+    ]
+   }
+  ],
+  "fade": [
+   {
+    "move": "down",
+    "name": "쌍둥이자리 유성우",
+    "text": "절정(12-14 23시)이 지나 아침 예고 2건으로 끝."
+   },
+   {
+    "move": "down",
+    "name": "BAPE × LISA · MBC 가요대제전 라인업",
+    "text": "지정 계정 재등장 없음. 저녁~새벽 수집 공백이 있어 확정 아님."
+   }
+  ],
+  "ideas": [
+   {
+    "copy": "올해 내 돈 관리, 한 줄로 결산해드립니다",
+    "format": "연말결산 카드 캐러셀 + 댓글 키워드(예: 결산)로 개인 체크리스트 발송",
+    "risk": "보통",
+    "note": "수익·성과 단정 금지, 개인 데이터 활용 범위 명시"
+   },
+   {
+    "copy": "새해 계획, 거창하게 말고 한 달 치만",
+    "format": "직장 생활·소확행 공감 숏폼 + 댓글로 한 달 계획 공유",
+    "risk": "낮음",
+    "note": "상품·종목 언급과 분리, 긴박감 조성 금지"
+   }
+  ],
+  "checks": [
+   "12-14 저녁~12-15 07:00 구간 게시물 대부분 미확인",
+   "X 실시간 트렌드·더쿠 HOT 직접 확인 못 함",
+   "기간 내 게시물 미확인 계정: contemporary_arts_meme, pikk_official, gap.gung, popga_official, fstvl.life, weekly_trendy",
+   "트립인(tripin.ko) 핸들 애매로 제외, 코미디언 박수지 채널 동명이인 혼재",
+   "리스트 외 후보 계정: dailyfashion_news(데페뉴 추정) — 분석 제외",
+   "hipkr_ 코르티스 릴스의 같은 계정 대비 반응 등급 미확인"
+  ]
+ }
+]
