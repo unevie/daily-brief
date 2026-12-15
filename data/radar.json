@@ -9,7 +9,8 @@
   "limits": "인스타그램 조회가 12-14 낮 시간대에서 대부분 끊겨, 12-14 저녁~12-15 새벽 구간은 '게시 없음'이 아니라 미확인이다. 이미지·영상 내용은 대부분 캡션 기준 판단.",
   "review": [
    "v2 이슈 인정 조건 적용본. 원본 TOP 2 중 '댓글 키워드 → DM 참여 포맷'은 특정 이슈가 아니라 포맷이라 3) 포맷·사운드로 옮겼다(다음 호부터 포맷은 TOP에서 제외 요청).",
-   "코르티스 운세 축은 브랜드 기준(운·소원 연상)에 걸려 원본대로 '지켜보기' 유지."
+   "코르티스 운세 축은 브랜드 기준(운·소원 연상)에 걸려 원본대로 '지켜보기' 유지.",
+   "보완판 반영: A계열 추가 계정(jokesall._.day, humorstorage3, today.kik)과 D계열 인스타 클립(피식대학·뜬뜬·14F), 릴스 인기 오디오(외부 집계) 추가. 버즈 맵에 14F 등장 반영."
   ],
   "oneLine": {
    "title": "아이돌 신년 운세 콘텐츠가 '꽃미남' 외모 밈으로 갈라졌다",
@@ -114,6 +115,10 @@
       "t": "idolissue"
      }
     ]
+   },
+   {
+    "name": "릴스 인기 오디오 (외부 집계 CreatorDB 12-09 주간, 공식 차트 아님)",
+    "text": "1) All I Want for Christmas Is You — Mariah Carey  2) DROP IT LIKE IT'S HOT X STAYIN' ALIVE (ALTÉGO MIX)  3) Who You Share It With — Layup. 연말 시즌 오디오가 상위권. 사용 게시물 예시는 미확인."
    }
   ],
   "spots": [
@@ -150,8 +155,12 @@
   ],
   "parody": [
    {
-    "name": "D 미확인",
-    "text": "수집 기간 내 D계열 새 영상의 업로드 시각·조회수를 확정하지 못했다. 오늘 TOP 이슈를 패러디한 영상도 없음."
+    "name": "D계열 인스타 클립",
+    "text": "피식대학(psickuniv) 클립 3건, 뜬뜬(ddeun._.ddeun) 클립 3건 확인 [캡션 기준]. 오늘 TOP 이슈를 패러디한 게시물은 없음."
+   },
+   {
+    "name": "14F (14f.view)",
+    "text": "아역 배우 필모그래피 게시물, SF9 'Good Guy'를 '연애의 조건' 답가로 연결한 릴스. 대기열 항목의 D계열 등장으로 기록(TOP 판정은 유지)."
    }
   ],
   "ai": [
@@ -189,7 +198,7 @@
   "queue": [
    {
     "name": "<천천히 강렬하게> 아역 이재희",
-    "text": "B·C 4개 계정이 '아기 동구' 애칭으로 복제 확산. 변형 게시물이 나오면 TOP 후보.",
+    "text": "B·C 3계정 + D계열 14F 필모그래피 게시물까지 등장. 다만 변형 없이 애칭·필모그래피 복제 확산이라 조건 미달.",
     "links": [
      {
       "u": "https://www.instagram.com/p/Dg65z2mE1Lr/",
@@ -209,7 +218,7 @@
    },
    {
     "name": "투어스 '연애의 조건' 커버 무대",
-    "text": "A·B에서 직캠 확산. 챌린지·패러디로 바뀌는지 관찰.",
+    "text": "A·B 직캠 확산. D계열 14F가 SF9 'Good Guy'를 답가로 연결한 릴스는 변형 신호, 챌린지화되면 TOP 재검토.",
     "links": [
      {
       "u": "https://www.instagram.com/p/Dg60lmCk2VN/",
@@ -270,7 +279,10 @@
    "기간 내 게시물 미확인 계정: contemporary_arts_meme, pikk_official, gap.gung, popga_official, fstvl.life, weekly_trendy",
    "트립인(tripin.ko) 핸들 애매로 제외, 코미디언 박수지 채널 동명이인 혼재",
    "리스트 외 후보 계정: dailyfashion_news(데페뉴 추정) — 분석 제외",
-   "hipkr_ 코르티스 릴스의 같은 계정 대비 반응 등급 미확인"
+   "hipkr_ 코르티스 릴스의 같은 계정 대비 반응 등급 미확인",
+   "D계열 인스타: bdnspresents 기간 직전 게시물만, chimchakman_official·comediansuji·yooktogoo 기간 내 게시물 없음. comediansuji 표시명이 '이수지'라 확인 필요",
+   "엠뚜루마뚜루·오분순삭 공식 인스타 계정 특정 못 함(유튜브 @mbc_officialchannel, @5minstealer, @14fmbc)",
+   "구글 트렌드·유튜브 인기 급상승 직접 확인 못 함"
   ],
   "buzzBase": "40여 개",
   "buzzNote": "원본이 밝힌 계정 수 기준. ●는 계열 등장은 확인됐지만 계정 수가 원본에 없는 경우. 리스트 외 계정(dailyfashion_news)은 제외. 다음 호부터 뮤즈 AI가 키워드별 집계를 직접 보낸다.",
@@ -293,11 +305,12 @@
    {
     "kw": "아역 이재희",
     "type": "인물",
-    "accts": 3,
+    "accts": 4,
     "posts": 3,
     "tiers": {
      "B": 1,
-     "C": 2
+     "C": 2,
+     "D": 1
     },
     "trend": "new",
     "links": [
@@ -310,10 +323,11 @@
    {
     "kw": "투어스 커버 무대",
     "type": "인물",
-    "accts": 3,
+    "accts": 4,
     "tiers": {
      "A": true,
-     "B": true
+     "B": true,
+     "D": 1
     },
     "trend": "new",
     "links": [

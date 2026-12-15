@@ -4,217 +4,502 @@
   "date": "2026-12-15",
   "kind": "watch",
   "label": "SNS 브랜드 피드 워치 | 2026.12.15(화)",
-  "byline": "뮤즈 AI 수집 · Claude 통합 검수",
+  "byline": "뮤즈 AI 수집(v3 지시문) · Claude 통합 검수",
   "scope": [
-   "고정 워치리스트 15개 계정의 최근 72시간(12-12 07:30 이후) 게시물. 수치는 12-15 07:28 게시물 페이지 직접 확인값.",
-   "대형 계정(10만+)이 게시 6시간 뒤에도 좋아요 50 미만이면 '확인 필요'. 유의사항 판단은 캡션 기준."
+   "v3 워치리스트 26개 계정, 최근 72시간(12-12 16:35 이후) 중 업종별 대표 게시물 38건. 금융 11건(3분의 1 이하).",
+   "좋아요·댓글은 12-15 16:40 조회값. 뷰티·ESG 단독, 영화·공연 단순 홍보 제외. 캡션만 본 판단은 [캡션 기준]."
   ],
   "review": [
-   "이번 호는 구 워치리스트(금융 15개) 기준이라 금융 비중이 크다. 12/16부터 업종 전체 워치리스트(v3)로 메가 트렌드·업종별 브랜드 무브가 채워지고, 금융은 '금융권 브랜드 동향' 한 섹션으로 줄어든다.",
-   "12-14 오전 이후 워치리스트 신규 게시물이 없어 72시간 게시물의 하룻밤 반응 변화 중심이다."
+   "v3 첫 호. 금융 비중 11/38건으로 기준 충족, 해부 3건 모두 비금융.",
+   "72시간 내 게시물 없음: 배달의민족, 빙그레, 나이키 코리아, 현대자동차, 카카오뱅크. 넷플릭스·티빙·야놀자는 단순 홍보라 제외."
   ],
   "scene": {
-   "text": "상품 설명이 아니라 사람 이야기가 반응을 가져간 72시간. 토스 팀원 취미 인터뷰 좋아요 192, 카카오페이 배우 전신환 '돈 관리 탐구생활' 161. 같은 기간 증권사 상품·시황 게시물은 대부분 한 자릿수.",
+   "text": "연말 브랜드 피드는 신제품 소개보다 '올해의 나를 정리해 주는 장치'로 이동했다. 멜론 연말결산, 당근 올해의 이웃, 29CM 스니커즈 결산·새해 말버릇, 농심·무신사의 선택·맞히기 퀴즈.",
    "links": [
     {
-     "u": "https://www.instagram.com/reel/Dg7E7bqol0l/",
-     "t": "토스"
+     "u": "https://www.instagram.com/reel/Dg9VYVOHKhY/",
+     "t": "게시물"
     },
     {
-     "u": "https://www.instagram.com/reel/Dg36ZzLz02a/",
-     "t": "카카오페이"
+     "u": "https://www.instagram.com/p/Dg9gD_0o22o/",
+     "t": "게시물"
+    },
+    {
+     "u": "https://www.instagram.com/p/Dg6VKBCFDJ6/",
+     "t": "게시물"
     }
    ],
-   "sowhat": "상품 게시물만으로 피드를 채우지 않고, 돈 쓰는 방식이 보이는 사람 서사를 정기 슬롯으로 고정한다."
+   "sowhat": "연말 콘텐츠를 혜택 목록이 아니라 고객의 한 해를 정리하고 새해 행동 하나로 잇는 결산 포맷으로 설계한다."
   },
-  "updateBasis": "좋아요 · 12-14 18:16 → 12-15 07:28",
+  "mega": [
+   {
+    "title": "연말 결산을 개인 기록으로 바꾸기",
+    "stage": "주류",
+    "cats": [
+     "엔터·콘텐츠",
+     "플랫폼·테크",
+     "패션·리테일",
+     "F&B·유통"
+    ],
+    "brands": [
+     "멜론",
+     "당근",
+     "29CM",
+     "무신사",
+     "컬리"
+    ],
+    "text": "브랜드의 한 해가 아니라 이용자의 취향·관계·선택을 주인공으로 세운 결산. 29CM 새해 말버릇은 결산을 내년 행동으로 넘긴다. [캡션 기준]",
+    "so": "금융도 수익률이 아니라 저축·소비 습관을 돌아보는 개인 결산으로 번역할 여지가 크다. 개인 금융 데이터 활용은 동의·심의 전제.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/reel/Dg9VYVOHKhY/",
+      "t": "게시물"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg9gD_0o22o/",
+      "t": "게시물"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg4neJpjLF0/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "title": "고르고 맞히는 댓글 참여 설계",
+    "stage": "주류",
+    "cats": [
+     "F&B·유통",
+     "패션·리테일",
+     "모빌리티·여행",
+     "금융"
+    ],
+    "brands": [
+     "농심",
+     "무신사",
+     "29CM",
+     "대한항공",
+     "KB증권"
+    ],
+    "text": "농심 치킨파 선택 댓글 691, 29CM 동료 선물 362, 무신사 남매 퀴즈 92. 정답보다 자기 취향을 선언하게 만드는 질문이 댓글을 만든다.",
+    "so": "상품 뒤에 붙는 이벤트가 아니라, 돈 쓰는 방식에 대한 가벼운 선택 질문 자체를 콘텐츠 중심에 둔다.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg6-Y7uEQ6B/",
+      "t": "게시물"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg33ORKoLak/",
+      "t": "게시물"
+     },
+     {
+      "u": "https://www.instagram.com/reel/Dg8zG-_Tg8D/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "title": "AI를 기능이 아니라 생활 장면으로",
+    "stage": "확산",
+    "cats": [
+     "패션·리테일",
+     "플랫폼·테크",
+     "금융"
+    ],
+    "brands": [
+     "젠틀몬스터",
+     "삼성전자",
+     "KB증권"
+    ],
+    "text": "젠틀몬스터는 Gemini 연동 아이웨어를 손이 자유로운 장면으로, 삼성전자는 The Frame을 취향 공간으로 제시. 기술명보다 생활 속 역할이 먼저. [캡션 기준]",
+    "so": "금융 AI도 성능이 아니라 고객의 하루에서 무엇을 대신 정리해 주는지를 장면으로 보여준다.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg8vzlIkzZx/",
+      "t": "게시물"
+     },
+     {
+      "u": "https://www.instagram.com/reel/Dg61k9DqDGq/",
+      "t": "게시물"
+     }
+    ]
+   }
+  ],
+  "moves": [
+   {
+    "cat": "F&B·유통",
+    "brand": "농심",
+    "what": "후라이드파·양념파 선택 이벤트, 댓글 691",
+    "why": "제품 설명보다 취향 선언이 참여를 만든다",
+    "u": "https://www.instagram.com/p/Dg6-Y7uEQ6B/"
+   },
+   {
+    "cat": "F&B·유통",
+    "brand": "CU",
+    "what": "포켓CU 위클리팝업 + SNS 유행 디저트 평가",
+    "why": "오프라인 신상을 온라인 화제와 연결",
+    "u": "https://www.instagram.com/reel/Dg7Fc3zTywO/"
+   },
+   {
+    "cat": "F&B·유통",
+    "brand": "컬리",
+    "what": "퍼플 박스 출시를 홈파티 준비·적립금 이벤트로",
+    "u": "https://www.instagram.com/p/Dg7FHOnE3uQ/"
+   },
+   {
+    "cat": "패션·리테일",
+    "brand": "29CM",
+    "what": "새해 말버릇, 스니커즈 결산, 동료 선물 이벤트",
+    "why": "저장·댓글·선물 행동을 나눠 설계",
+    "u": "https://www.instagram.com/p/Dg4neJpjLF0/"
+   },
+   {
+    "cat": "패션·리테일",
+    "brand": "무신사",
+    "what": "한일 패션 비교·남매 조합 맞히기 퀴즈",
+    "why": "정답 공개를 미뤄 댓글 유도",
+    "u": "https://www.instagram.com/p/Dg33ORKoLak/"
+   },
+   {
+    "cat": "패션·리테일",
+    "brand": "젠틀몬스터",
+    "what": "인텔리전트 아이웨어를 패션 아이템으로 먼저",
+    "u": "https://www.instagram.com/p/Dg8vzlIkzZx/"
+   },
+   {
+    "cat": "플랫폼·테크",
+    "brand": "당근",
+    "what": "산타알바 산타지도, 올해의 이웃",
+    "why": "지역 데이터를 개인 연말 기록으로",
+    "u": "https://www.instagram.com/p/Dg9gD_0o22o/"
+   },
+   {
+    "cat": "플랫폼·테크",
+    "brand": "네이버",
+    "what": "THE SIX 선수 인터뷰로 행사 홍보를 인물 질문 콘텐츠로",
+    "u": "https://www.instagram.com/reel/Dg7MF4XSP3w/"
+   },
+   {
+    "cat": "플랫폼·테크",
+    "brand": "삼성전자",
+    "what": "아트스토어·The Frame을 취향 공간으로",
+    "u": "https://www.instagram.com/reel/Dg61k9DqDGq/"
+   },
+   {
+    "cat": "모빌리티·여행",
+    "brand": "대한항공",
+    "what": "아시아나와 종합 점검 비행을 안전 훈련 장면으로 공개",
+    "why": "통합 이후 신뢰를 행동으로 증명",
+    "u": "https://www.instagram.com/reel/Dg7CzySSAkY/"
+   },
+   {
+    "cat": "모빌리티·여행",
+    "brand": "대한항공",
+    "what": "11가지 유니폼 변천 피규어 + PICK 질문",
+    "why": "헤리티지를 참여형으로",
+    "u": "https://www.instagram.com/reel/Dg8zG-_Tg8D/"
+   },
+   {
+    "cat": "엔터·콘텐츠",
+    "brand": "멜론",
+    "what": "2026 연말결산을 이용자 확인 행동으로 연결",
+    "u": "https://www.instagram.com/reel/Dg9VYVOHKhY/"
+   },
+   {
+    "cat": "금융",
+    "brand": "토스·카카오페이",
+    "what": "팀원·외부 인물의 돈 쓰는 방식을 사람 서사로",
+    "u": "https://www.instagram.com/reel/Dg7E7bqol0l/"
+   },
+   {
+    "cat": "금융",
+    "brand": "KB증권",
+    "what": "빈칸 퀴즈 이벤트 + AI 마스코트 마감시황",
+    "u": "https://www.instagram.com/p/Dg6VDVhCv2I/"
+   }
+  ],
+  "updateBasis": "좋아요 · 12-14 18:16 → 12-15 16:40",
   "update": [
    {
     "acct": "@kbsecable",
-    "post": "중개형ISA 순입금 이벤트·빈칸 퀴즈",
+    "post": "중개형ISA 이벤트·빈칸 퀴즈",
     "prev": 174,
-    "now": 243,
+    "now": 280,
     "u": "https://www.instagram.com/p/Dg6VDVhCv2I/"
    },
    {
     "acct": "@toss.im",
-    "post": "퇴근 후 취미에 진심인 팀원 인터뷰",
+    "post": "퇴근 후 취미 팀원 인터뷰",
     "prev": 20,
-    "now": 192,
+    "now": 220,
     "u": "https://www.instagram.com/reel/Dg7E7bqol0l/"
    },
    {
-    "acct": "@toss.im",
-    "post": "안정식당 전국 투어 마감",
-    "prev": 92,
-    "now": 95,
-    "u": "https://www.instagram.com/p/Dg17shaHxq3/"
-   },
-   {
     "acct": "@kakaopay.official",
-    "post": "이삭토스트 굿딜 10% 할인",
+    "post": "이삭토스트 굿딜",
     "prev": 29,
-    "now": 55,
+    "now": 60,
     "u": "https://www.instagram.com/p/Dg67GhIE8SS/"
    },
    {
     "acct": "@hyundaicard",
-    "post": "본인 사진 플레이트 신청",
+    "post": "본인 사진 플레이트",
     "prev": 6,
-    "now": 36,
-    "u": "https://www.instagram.com/p/Dg7F6zuidZb/",
-    "flag": "확인 필요"
+    "now": 56,
+    "u": "https://www.instagram.com/p/Dg7F6zuidZb/"
    },
    {
     "acct": "@miraeasset.securities_official",
-    "post": "연말 숨은 금융자산 찾기",
+    "post": "숨은 금융자산 찾기",
     "prev": 6,
     "now": 10,
     "u": "https://www.instagram.com/p/Dg6-A0xnyyM/"
    },
    {
-    "acct": "@bankiszone",
-    "post": "임원 승진 퇴직금 IRP 절세",
-    "prev": 4,
-    "now": 5,
-    "u": "https://www.instagram.com/reel/Dg6LjfJybcD/"
-   },
-   {
     "acct": "@samsung.securities",
-    "post": "TAX SMART 서부영화 콘셉트",
+    "post": "TAX SMART 콘셉트",
     "prev": 3,
-    "now": 4,
+    "now": 5,
     "u": "https://www.instagram.com/reel/Dg6Uh8MyP-C/"
    }
   ],
-  "updateNote": "토스 팀원 인터뷰는 하룻밤에 20 → 192. 초기 수치만 보고 '반응 없는 사람 콘텐츠'로 판단하면 틀린다.",
+  "scoreBasis": "38건 중 상위·대표 24건 · 좋아요 순 · 경과 시간이 달라 절대 비교 금지",
   "score": [
    {
-    "acct": "@kbsecable",
+    "acct": "@gentlemonster",
+    "sector": "패션·리테일",
     "fmt": "캐러셀",
-    "sector": "증권",
+    "time": "12-15 01:31",
+    "likes": 4703,
+    "comments": 47,
+    "line": "Gemini 연동 인텔리전트 아이웨어",
+    "u": "https://www.instagram.com/p/Dg8vzlIkzZx/"
+   },
+   {
+    "acct": "@koreanair",
+    "sector": "모빌리티·여행",
+    "fmt": "릴스",
+    "time": "12-14 09:39",
+    "likes": 4241,
+    "comments": 39,
+    "line": "대한항공·아시아나 종합 점검 비행",
+    "u": "https://www.instagram.com/reel/Dg7CzySSAkY/"
+   },
+   {
+    "acct": "@melon_music",
+    "sector": "엔터·콘텐츠",
+    "fmt": "릴스",
+    "time": "12-15 07:00",
+    "likes": 3418,
+    "comments": 24,
+    "line": "멜론 2026 연말결산",
+    "u": "https://www.instagram.com/reel/Dg9VYVOHKhY/"
+   },
+   {
+    "acct": "@29cm.official",
+    "sector": "패션·리테일",
+    "fmt": "캐러셀",
+    "time": "12-13 11:01",
+    "likes": 2623,
+    "comments": 9,
+    "line": "2027년 말버릇 새해 계획",
+    "u": "https://www.instagram.com/p/Dg4neJpjLF0/"
+   },
+   {
+    "acct": "@koreanair",
+    "sector": "모빌리티·여행",
+    "fmt": "릴스",
+    "time": "12-15 02:00",
+    "likes": 1361,
+    "comments": 14,
+    "line": "유니폼 변천 피규어와 PICK",
+    "u": "https://www.instagram.com/reel/Dg8zG-_Tg8D/"
+   },
+   {
+    "acct": "@29cm.official",
+    "sector": "패션·리테일",
+    "fmt": "캐러셀",
+    "time": "12-14 03:00",
+    "likes": 1005,
+    "comments": 37,
+    "line": "인기 스니커즈 연말 결산",
+    "u": "https://www.instagram.com/p/Dg6VKBCFDJ6/"
+   },
+   {
+    "acct": "@musinsa.official",
+    "sector": "패션·리테일",
+    "fmt": "캐러셀",
+    "time": "12-13 08:00",
+    "likes": 888,
+    "comments": 46,
+    "line": "한국·일본 패션 비교 퀴즈",
+    "u": "https://www.instagram.com/p/Dg4SyIpoOYX/"
+   },
+   {
+    "acct": "@musinsa.official",
+    "sector": "패션·리테일",
+    "fmt": "캐러셀",
+    "time": "12-13 04:00",
+    "likes": 836,
+    "comments": 92,
+    "line": "남매 조합 맞히기 퀴즈",
+    "u": "https://www.instagram.com/p/Dg33ORKoLak/"
+   },
+   {
+    "acct": "@nongshim",
+    "sector": "F&B·유통",
+    "fmt": "캐러셀",
+    "time": "12-14 09:00",
+    "likes": 689,
+    "comments": 691,
+    "line": "후라이드·양념 치킨파 선택",
+    "u": "https://www.instagram.com/p/Dg6-Y7uEQ6B/"
+   },
+   {
+    "acct": "@29cm.official",
+    "sector": "패션·리테일",
+    "fmt": "릴스",
+    "time": "12-14 02:01",
+    "likes": 529,
+    "comments": 362,
+    "line": "동료에게 머플러 선물 이벤트",
+    "u": "https://www.instagram.com/reel/Dg6OXHLhtDf/"
+   },
+   {
+    "acct": "@starbuckskorea",
+    "sector": "F&B·유통",
+    "fmt": "릴스",
+    "time": "12-14 07:40",
+    "likes": 425,
+    "comments": 4,
+    "line": "아침 루틴 알림",
+    "u": "https://www.instagram.com/reel/Dg61L4dhV8x/"
+   },
+   {
+    "acct": "@cu_official",
+    "sector": "F&B·유통",
+    "fmt": "캐러셀",
+    "time": "12-14 03:00",
+    "likes": 406,
+    "comments": 3,
+    "line": "포켓CU 위클리팝업",
+    "u": "https://www.instagram.com/p/Dg6VN0ThIra/"
+   },
+   {
+    "acct": "@nongshim",
+    "sector": "F&B·유통",
+    "fmt": "이미지",
+    "time": "12-14 05:00",
+    "likes": 359,
+    "comments": 252,
+    "line": "너구리·DJ양 과자 요원 이벤트",
+    "u": "https://www.instagram.com/p/Dg1r4UACGYK/"
+   },
+   {
+    "acct": "@marketkurly",
+    "sector": "F&B·유통",
+    "fmt": "캐러셀",
+    "time": "12-14 09:59",
+    "likes": 285,
+    "comments": 297,
+    "line": "퍼플 박스·홈파티 이벤트",
+    "u": "https://www.instagram.com/p/Dg7FHOnE3uQ/"
+   },
+   {
+    "acct": "@kbsecable",
+    "sector": "금융",
+    "fmt": "캐러셀",
     "time": "12-14 02:59",
-    "likes": 243,
-    "comments": 264,
-    "line": "중개형ISA 순입금 이벤트와 빈칸 퀴즈",
+    "likes": 280,
+    "comments": 304,
+    "line": "중개형ISA 이벤트·빈칸 퀴즈",
     "u": "https://www.instagram.com/p/Dg6VDVhCv2I/"
    },
    {
-    "acct": "@toss.im",
+    "acct": "@cu_official",
+    "sector": "F&B·유통",
     "fmt": "릴스",
-    "sector": "핀테크",
+    "time": "12-14 10:06",
+    "likes": 225,
+    "comments": 44,
+    "line": "SNS 유행 디저트 평가",
+    "u": "https://www.instagram.com/reel/Dg7Fc3zTywO/"
+   },
+   {
+    "acct": "@toss.im",
+    "sector": "금융",
+    "fmt": "릴스",
     "time": "12-14 10:03",
-    "likes": 192,
-    "comments": 12,
-    "line": "퇴근 후 취미에 진심인 팀원 인터뷰",
+    "likes": 220,
+    "comments": 14,
+    "line": "팀원 취미 인터뷰",
     "u": "https://www.instagram.com/reel/Dg7E7bqol0l/"
    },
    {
-    "acct": "@kakaopay.official",
+    "acct": "@naver_official",
+    "sector": "플랫폼·테크",
     "fmt": "릴스",
-    "sector": "핀테크",
+    "time": "12-14 11:03",
+    "likes": 193,
+    "comments": 19,
+    "line": "THE SIX 선수 인터뷰",
+    "u": "https://www.instagram.com/reel/Dg7MF4XSP3w/"
+   },
+   {
+    "acct": "@kakaopay.official",
+    "sector": "금융",
+    "fmt": "릴스",
     "time": "12-13 04:29",
-    "likes": 161,
+    "likes": 164,
     "comments": 10,
-    "line": "배우 전신환의 돈 관리 탐구생활",
+    "line": "전신환 돈 관리 탐구생활",
     "u": "https://www.instagram.com/reel/Dg36ZzLz02a/"
    },
    {
-    "acct": "@kakaopay.official",
+    "acct": "@samsungkorea",
+    "sector": "플랫폼·테크",
     "fmt": "릴스",
-    "sector": "핀테크",
-    "time": "12-13 12:46",
-    "likes": 112,
-    "comments": 12,
-    "line": "2026.12.15 COMING SOON 티저",
-    "u": "https://www.instagram.com/reel/Dg4zdOxTjyx/"
-   },
-   {
-    "acct": "@toss.im",
-    "fmt": "캐러셀",
-    "sector": "핀테크",
-    "time": "12-12 10:00",
-    "likes": 95,
-    "comments": 1,
-    "line": "안정식당 전국 투어 마감 인사",
-    "u": "https://www.instagram.com/p/Dg17shaHxq3/"
-   },
-   {
-    "acct": "@hyundaicard",
-    "fmt": "이미지",
-    "sector": "카드",
-    "time": "12-14 02:00",
-    "likes": 59,
-    "comments": 0,
-    "line": "NOL 현대카드 적립 혜택",
-    "u": "https://www.instagram.com/p/Dg6OOhWp-J4/"
-   },
-   {
-    "acct": "@kakaopay.official",
-    "fmt": "캐러셀",
-    "sector": "핀테크",
-    "time": "12-14 08:31",
-    "likes": 55,
-    "comments": 4,
-    "line": "이삭토스트 굿딜 10% 할인",
-    "u": "https://www.instagram.com/p/Dg67GhIE8SS/"
-   },
-   {
-    "acct": "@hyundaicard",
-    "fmt": "릴스",
-    "sector": "카드",
-    "time": "12-14 09:16",
-    "likes": 49,
+    "time": "12-14 07:44",
+    "likes": 150,
     "comments": 2,
-    "line": "BETWEEN 배두나 헌정곡",
-    "u": "https://www.instagram.com/reel/Dg7ADBVJOFU/",
-    "flag": "확인 필요"
+    "line": "아트스토어 아트바젤 컬렉션",
+    "u": "https://www.instagram.com/reel/Dg61k9DqDGq/"
+   },
+   {
+    "acct": "@daangn",
+    "sector": "플랫폼·테크",
+    "fmt": "캐러셀",
+    "time": "12-14 07:24",
+    "likes": 91,
+    "comments": 2,
+    "line": "산타알바 산타지도",
+    "u": "https://www.instagram.com/p/Dg6zbfDoyDs/"
    },
    {
     "acct": "@hyundaicard",
+    "sector": "금융",
     "fmt": "릴스",
-    "sector": "카드",
     "time": "12-14 03:01",
-    "likes": 42,
+    "likes": 48,
     "comments": 0,
-    "line": "NOL '꿈은 없고요 그냥 놀고 싶습니다'",
+    "line": "NOL 밈 훅 광고",
     "u": "https://www.instagram.com/reel/Dg6VTtspuul/",
     "flag": "확인 필요"
    },
    {
-    "acct": "@miraeasset.securities_official",
-    "fmt": "캐러셀",
-    "sector": "증권",
-    "time": "12-14 02:48",
-    "likes": 14,
-    "comments": 0,
-    "line": "과거의 오늘: 디즈니 21세기폭스 인수",
-    "u": "https://www.instagram.com/p/Dg6T4YxH27Y/"
-   },
-   {
     "acct": "@samsung.securities",
+    "sector": "금융",
     "fmt": "릴스",
-    "sector": "증권",
     "time": "12-14 01:28",
-    "likes": 7,
-    "comments": 0,
-    "line": "연금술사가 연금 관리를 배운 이유",
+    "likes": 8,
+    "comments": 1,
+    "line": "연금술사 연금 관리 상황극",
     "u": "https://www.instagram.com/reel/Dg6KoB-SRf-/"
    },
    {
-    "acct": "@bankiszone",
-    "fmt": "릴스",
-    "sector": "증권",
-    "time": "12-14 01:09",
-    "likes": 3,
-    "comments": 0,
-    "line": "한눈에 투데이 시장 요약",
-    "u": "https://www.instagram.com/reel/Dg6Iakfyvdj/"
-   },
-   {
     "acct": "@kbsecable",
+    "sector": "금융",
     "fmt": "릴스",
-    "sector": "증권",
     "time": "12-14 09:29",
     "likes": 2,
     "comments": 0,
@@ -222,290 +507,373 @@
     "u": "https://www.instagram.com/reel/Dg7Br-JJW9_/"
    }
   ],
-  "scoreBasis": "21건 중 주요 13건 · 좋아요 순 · 경과 시간이 달라 절대 비교 금지",
-  "dissectAxis": "사람·장면이 먼저일 때 반응이 붙는가",
+  "dissectAxis": "참여·신뢰·AI를 장면으로 번역한 비금융 사례",
   "dissect": [
    {
-    "acct": "@toss.im",
-    "title": "퇴근 후의 얼굴로 여는 팀원 인터뷰",
-    "u": "https://www.instagram.com/reel/Dg7E7bqol0l/",
-    "hook": "\"바쁜데 취미까지 진심일 수 있다고?!\" 상품이 아니라 일하는 사람의 다른 하루를 질문으로 연다.",
-    "visual": "릴스 152초, 트라이애슬론·게임·마라톤·다트 팀원 인터뷰를 묶은 시리즈 에피소드.",
-    "copy": "질문 훅 → 팀원 이야기 → \"여러분의 퇴근 후를 채우는 건?\"으로 질문을 되돌림.",
-    "cta": "앱 행동이 아니라 댓글 질문.",
-    "reaction": "댓글 12개, 대부분 출연 팀원을 태그한 지인 응원.",
-    "take": "출연자가 자기 네트워크를 데려오는 구조, 상품 없는 사람 콘텐츠를 시리즈 이름으로 고정.",
-    "avoid": "지인 응원 댓글을 브랜드 팬덤으로 과대 해석하는 것."
+    "acct": "@nongshim",
+    "title": "취향 선언으로 댓글을 여는 선택 이벤트",
+    "u": "https://www.instagram.com/p/Dg6-Y7uEQ6B/",
+    "hook": "\"세상에는 두 종류의 사람이 존재한다?!\" 후라이드파·양념파로 취향 선언 [캡션 기준]",
+    "copy": "두 종류 선언 → 선택지 → 제3의 선택 암시 → 댓글 참여",
+    "cta": "댓글 한 단어",
+    "reaction": "좋아요 689 < 댓글 691. 보는 콘텐츠가 아니라 참여하는 콘텐츠",
+    "take": "정답 없는 취향 질문, 한 단어로 끝나는 낮은 참여 장벽",
+    "avoid": "경품 조건만 앞세워 선언의 재미를 죽이는 구성"
    },
    {
-    "acct": "@kakaopay.official",
-    "title": "배우의 생활비 규칙을 묻는 돈 관리 탐구",
-    "u": "https://www.instagram.com/reel/Dg36ZzLz02a/",
-    "hook": "카페를 연 배우의 사연으로 시작, 첫 문장에 상품명 없음.",
-    "visual": "릴스 92초, 카페 일상 위에 돈 쓰는 방식 인터뷰를 얹은 인물 다큐 문법.",
-    "copy": "인물 사연 → 불규칙 수입의 생활비 규칙 → 태도 한 줄 → 저축형·투자형 등 시리즈 예고.",
-    "cta": "직접 CTA 없음, 다음 편 기대가 목적.",
-    "reaction": "댓글 10개, 출연자 응원 중심.",
-    "take": "돈 관리 태도를 사람 이야기로 번역하고 성향 분류로 다음 편을 예고하는 설계.",
-    "avoid": "인물 화제성에만 기대면 브랜드 자산으로 남는 게 약하다."
+    "acct": "@koreanair",
+    "title": "안전을 설명이 아니라 훈련 장면으로 증명",
+    "u": "https://www.instagram.com/reel/Dg7CzySSAkY/",
+    "hook": "\"Together for Safety\" 두 항공사의 공동 점검 비행 자체가 훅 [캡션 기준]",
+    "visual": "화재·객실 감압·응급 환자 가정 훈련 장면",
+    "copy": "공동 훈련 선언 → 비상 상황 나열 → 안전 약속",
+    "cta": "행동 유도 없이 신뢰 확인",
+    "reaction": "좋아요 4,241, 비엔터 브랜드 중 최고",
+    "take": "추상적 신뢰 가치를 실제 운영 장면으로 증명",
+    "avoid": "안전·보안을 선언 문구로만 반복"
    },
    {
-    "acct": "@hyundaicard",
-    "title": "밈 훅 뒤에 곧바로 상품이 붙는 NOL 광고",
-    "u": "https://www.instagram.com/reel/Dg6VTtspuul/",
-    "hook": "\"꿈은 없고요, 그냥 놀고 싶습니다\" 직장인 밈 대사, 자막은 'NOL고 싶습니다'.",
-    "visual": "릴스 19초, 발표 장면 → 서핑 판타지 → 혜택 자막 → 로고.",
-    "copy": "밈 훅 → '노는 게 남는 카드' → 적립률 → 긴 유의사항.",
-    "cta": "카드 신청, 실적 조건·연회비까지 캡션에 명시.",
-    "reaction": "좋아요 42 '확인 필요', 같은 광고 변형 3개를 1~2분 간격 게시.",
-    "take": "직장인 밈을 상품명 언어유희로 잇는 훅, 조건·유의사항을 빠짐없이 적는 표기.",
-    "avoid": "같은 광고 변형을 연달아 투하하는 운영, 피드에서 중복으로 읽힌다."
+    "acct": "@gentlemonster",
+    "title": "AI 기기를 패션 장면으로 먼저 팔기",
+    "u": "https://www.instagram.com/p/Dg8vzlIkzZx/",
+    "hook": "\"Bold frames... Hands-free with Google Gemini\" 디자인과 사용 장면을 한 문장에 [캡션 기준]",
+    "visual": "프레임·컬러웨이 먼저 보여주는 패션 문법",
+    "copy": "디자인 선언 → 손이 자유로운 장면 → 제품명",
+    "reaction": "좋아요 4,703, 분석 대상 1위",
+    "take": "AI를 기능 목록이 아니라 몸이 편해지는 장면으로",
+    "avoid": "기술 파트너 이름만 빌리고 사용 장면이 없는 AI 표기"
    }
   ],
-  "compare": "토스·카카오페이는 사람이 주인공이라 댓글이 사람을 향했고, 현대카드는 훅이 밈이어도 주인공이 상품이라 댓글이 붙지 않았다.",
   "finance": [
    {
-    "acct": "@kakaopay.official",
-    "post": "12.15 COMING SOON 티저",
-    "u": "https://www.instagram.com/reel/Dg4zdOxTjyx/",
-    "terms": "조건 비공개, 해시태그로 '금융워크북' 추정. 오늘 공개",
-    "tone": "궁금증만 남기는 티저",
+    "acct": "@toss.im",
+    "post": "팀원 취미 인터뷰",
+    "u": "https://www.instagram.com/reel/Dg7E7bqol0l/",
+    "terms": "이벤트 없음",
+    "tone": "사람 서사·질문 마감",
     "notice": "캡션 기준 고지 없음"
    },
    {
-    "acct": "@kbsecable",
-    "post": "중개형ISA 순입금 이벤트",
-    "u": "https://www.instagram.com/p/Dg6VDVhCv2I/",
-    "terms": "12-01~02-28, 최대 140만원 상품권, 댓글 퀴즈 ~12/20",
-    "tone": "계절 훅 + 혜택 목록",
-    "notice": "심사필 번호·예금자보호·세액 추징 고지 명시"
-   },
-   {
-    "acct": "@hyundaicard",
-    "post": "NOL 현대카드 릴스 3종",
-    "u": "https://www.instagram.com/reel/Dg6VTtspuul/",
-    "terms": "NOL 5%, 해외·배달·편의점 3%, 전월 실적 조건",
-    "tone": "밈 훅 + 혜택 광고",
-    "notice": "실적·한도·연회비·연체금리·심의필 명시"
-   },
-   {
-    "acct": "@samsung.securities",
-    "post": "연금술사 연금 관리",
-    "u": "https://www.instagram.com/reel/Dg6KoB-SRf-/",
-    "terms": "이벤트 없음, 연금 기초·연금ETF 랭킹",
-    "tone": "판타지 상황극",
+    "acct": "@kakaopay.official",
+    "post": "전신환 돈 관리 탐구생활",
+    "u": "https://www.instagram.com/reel/Dg36ZzLz02a/",
+    "terms": "이벤트 없음",
+    "tone": "인물 다큐",
     "notice": "캡션 기준 표기 확인 안 됨"
    },
    {
+    "acct": "@kakaopay.official",
+    "post": "과일 찹쌀떡 자랑 이벤트",
+    "u": "https://www.instagram.com/p/Dg9bErakywQ/",
+    "terms": "앱에서 만들고 캡처 게시",
+    "tone": "놀이형 참여",
+    "notice": "상세 조건 확인 범위 밖"
+   },
+   {
+    "acct": "@hyundaicard",
+    "post": "NOL 밈 훅 광고",
+    "u": "https://www.instagram.com/reel/Dg6VTtspuul/",
+    "terms": "적립 혜택·전월 실적 조건",
+    "tone": "밈 훅 + 혜택",
+    "notice": "실적·한도·연회비·심의필 표기"
+   },
+   {
     "acct": "@kbsecable",
-    "post": "12월 14일 마감시황",
-    "u": "https://www.instagram.com/reel/Dg7Br-JJW9_/",
-    "terms": "이벤트 없음, AI 마스코트 시황",
-    "tone": "캐릭터 정보 전달",
-    "notice": "영상 내 AI 제작 표기·투자 유의 화면 확인"
+    "post": "중개형ISA 이벤트",
+    "u": "https://www.instagram.com/p/Dg6VDVhCv2I/",
+    "terms": "순입금 금액별 상품권, 댓글 퀴즈",
+    "tone": "혜택 + 퀴즈",
+    "notice": "심사필·예금자보호·중도해지 고지"
+   },
+   {
+    "acct": "@samsung.securities",
+    "post": "연금·세금 오디오 예고",
+    "u": "https://www.instagram.com/reel/Dg82k5WyuQN/",
+    "terms": "이벤트 없음",
+    "tone": "듣는 콘텐츠 예고",
+    "notice": "캡션 기준 표기 확인 안 됨"
    }
   ],
-  "financeNote": "오늘 볼 것: 카카오페이 12/15 공개물. 11초 티저로 좋아요 112, 댓글에서 '토스 금융책 따라하는 건가요' 같은 추측이 나왔다.",
+  "financeNote": "금융권은 사람 서사와 참여 놀이에서는 반응을 얻지만, 상품·시황 설명 게시물은 여전히 한 자릿수에 머무는 간극이 크다.",
   "signals": [
    {
-    "name": "사람 서사 시리즈",
-    "text": "토스·카카오페이 모두 시리즈 이름을 붙이고 상품 없이 사람을 주인공으로.",
+    "name": "연말 결산 카드",
+    "text": "멜론·당근·29CM이 개인 기록을 한 장의 결산으로 압축",
     "links": [
      {
-      "u": "https://www.instagram.com/reel/Dg7E7bqol0l/",
-      "t": "토스"
+      "u": "https://www.instagram.com/reel/Dg9VYVOHKhY/",
+      "t": "게시물"
      },
      {
-      "u": "https://www.instagram.com/reel/Dg36ZzLz02a/",
-      "t": "카카오페이"
+      "u": "https://www.instagram.com/p/Dg9gD_0o22o/",
+      "t": "게시물"
      }
     ]
    },
    {
-    "name": "날짜만 던지는 티저",
-    "text": "캡션 한 줄 + 물건이 쌓이는 영상으로 공개일 각인.",
+    "name": "선택·맞히기 퀴즈",
+    "text": "농심·무신사·대한항공·KB증권이 댓글 선언을 유도",
     "links": [
      {
-      "u": "https://www.instagram.com/reel/Dg4zdOxTjyx/",
-      "t": "카카오페이"
+      "u": "https://www.instagram.com/p/Dg6-Y7uEQ6B/",
+      "t": "게시물"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg33ORKoLak/",
+      "t": "게시물"
      }
     ]
    },
    {
-    "name": "AI·캐릭터 진행 데일리 시황",
-    "text": "KB증권·한국투자증권이 매일 같은 자리를 채우지만 좋아요 2~3.",
+    "name": "헤리티지 아카이브",
+    "text": "대한항공 유니폼 변천처럼 브랜드 역사를 수집·선택 가능한 오브제로",
     "links": [
      {
-      "u": "https://www.instagram.com/reel/Dg7Br-JJW9_/",
-      "t": "KB증권"
+      "u": "https://www.instagram.com/reel/Dg8zG-_Tg8D/",
+      "t": "게시물"
      }
     ]
    },
    {
-    "name": "세계관 상황극 + 앱 기능",
-    "text": "삼성증권 연금술사처럼 절세·연금 주제에서 반복.",
+    "name": "취향 공간 큐레이션",
+    "text": "삼성전자·29CM이 제품보다 취향이 드러나는 장면을 먼저",
     "links": [
      {
-      "u": "https://www.instagram.com/reel/Dg6KoB-SRf-/",
-      "t": "삼성증권"
+      "u": "https://www.instagram.com/reel/Dg60euiqc_j/",
+      "t": "게시물"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg4neJpjLF0/",
+      "t": "게시물"
      }
     ]
    }
   ],
   "copybank": [
    {
-    "copy": "바쁜데 취미까지 진심일 수 있다고?!",
-    "note": "일하는 사람의 다른 하루를 여는 질문 훅",
-    "acct": "토스",
-    "u": "https://www.instagram.com/reel/Dg7E7bqol0l/"
+    "copy": "세상에는 두 종류의 사람이 존재한다?!",
+    "note": "취향 선언을 여는 선택 훅",
+    "acct": "농심",
+    "u": "https://www.instagram.com/p/Dg6-Y7uEQ6B/"
    },
    {
-    "copy": "남는 돈이 있으면 뭔가를 배운다",
-    "note": "돈 쓰는 방식을 태도 한 줄로 압축(캡션 요약)",
-    "acct": "카카오페이",
-    "u": "https://www.instagram.com/reel/Dg36ZzLz02a/"
+    "copy": "2027년, 운이 좋아지는 말버릇부터 시작해요",
+    "note": "새해 계획을 행동 하나로",
+    "acct": "29CM",
+    "u": "https://www.instagram.com/p/Dg4neJpjLF0/"
    },
    {
-    "copy": "노는 게 남는 카드",
-    "note": "혜택을 태도로 번역한 슬로건",
-    "acct": "현대카드",
-    "u": "https://www.instagram.com/reel/Dg6VTtspuul/"
+    "copy": "Together for Safety",
+    "note": "공동 행동을 약속으로 압축",
+    "acct": "대한항공",
+    "u": "https://www.instagram.com/reel/Dg7CzySSAkY/"
+   },
+   {
+    "copy": "내가 아니까 내가 나선다, 나에게 선물한다",
+    "note": "셀프 기프팅의 자기 합리화",
+    "acct": "카카오톡 선물하기",
+    "u": "https://www.instagram.com/reel/Dg6PK3aq10E/"
    }
   ],
   "apply": [
    {
-    "title": "'돈 쓰는 방식' 인터뷰를 고객의 한 달로",
-    "basis": "카카오페이 돈 관리 탐구생활, 토스 팀원 인터뷰",
-    "twist": "유명인·직원 대신 실제 고객의 연말 행동(절세 계좌 점검, 보너스 배분)으로 좁힌다.",
-    "format": "릴스 60~90초 시리즈: 사연 15초 · 돈 규칙 40초 · 질문 마감 5초",
-    "copy": "\"월급날마다 제일 먼저 하는 일이 정해져 있는 사람\" / \"여러분의 월급날 규칙은?\"",
-    "check": "상품·계좌 언급 시 준법감시 사전 심의",
+    "title": "올해의 돈 습관 결산 카드",
+    "basis": "멜론 연말결산, 당근 올해의 이웃",
+    "twist": "고객이 직접 고르는 돈 습관 유형(모으는·나누는·미루는 사람)으로 결산. 개인 금융 데이터는 쓰지 않는다.",
+    "format": "캐러셀 5장: 표지 · 유형 선택 · 유형별 처방 · 새해 행동 하나 · 댓글 마감",
+    "copy": "\"올해의 나는 어떤 돈 습관으로 남았을까\" / \"댓글에 올해의 습관 하나만\"",
+    "check": "계좌·상품 언급 시 사전 심의, 수익·성과 암시 금지",
     "links": [
      {
-      "u": "https://www.instagram.com/reel/Dg36ZzLz02a/",
-      "t": "카카오페이"
+      "u": "https://www.instagram.com/reel/Dg9VYVOHKhY/",
+      "t": "게시물"
      },
      {
-      "u": "https://www.instagram.com/reel/Dg7E7bqol0l/",
-      "t": "토스"
+      "u": "https://www.instagram.com/p/Dg9gD_0o22o/",
+      "t": "게시물"
      }
     ]
    },
    {
-    "title": "공개일 티저를 '쌓이는 장면'으로",
-    "basis": "카카오페이 12.15 COMING SOON 티저",
-    "twist": "연말 체크리스트 카드가 한 장씩 쌓여 달력이 되는 장면. 해시태그로 정체를 미리 흘리지 않는다.",
-    "format": "릴스 10초 내외: 반복 장면 8초 + 날짜·로고 2초",
-    "copy": "\"2027. 01. 02. COMING SOON\"",
-    "check": "이벤트·상품 공개와 연결되면 사전 심의",
+    "title": "두 종류의 월급날 선택 퀴즈",
+    "basis": "농심 치킨파 선택, 무신사 맞히기 퀴즈",
+    "twist": "월급날 행동(먼저 떼어놓는·남으면 모으는)으로 선택지를 바꾸고 댓글 선언 자체를 콘텐츠로",
+    "format": "캐러셀 3장 또는 릴스 15초",
+    "copy": "\"월급날에는 두 종류의 사람이 있다\"",
+    "check": "저축·투자 권유로 읽히면 사전 심의, 상품·종목 언급 금지",
     "links": [
      {
-      "u": "https://www.instagram.com/reel/Dg4zdOxTjyx/",
-      "t": "카카오페이"
+      "u": "https://www.instagram.com/p/Dg6-Y7uEQ6B/",
+      "t": "게시물"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg33ORKoLak/",
+      "t": "게시물"
      }
     ]
    }
   ],
   "refs": [
    {
-    "acct": "@toss.im",
-    "note": "상품 없는 팀원 인터뷰가 하룻밤에 20 → 192",
-    "u": "https://www.instagram.com/reel/Dg7E7bqol0l/"
+    "acct": "@gentlemonster",
+    "note": "AI 기기를 패션 장면으로",
+    "u": "https://www.instagram.com/p/Dg8vzlIkzZx/"
    },
    {
-    "acct": "@kakaopay.official",
-    "note": "돈 관리 태도를 인물 다큐로 번역한 시리즈 첫 편",
-    "u": "https://www.instagram.com/reel/Dg36ZzLz02a/"
+    "acct": "@koreanair",
+    "note": "안전 신뢰를 훈련 장면으로",
+    "u": "https://www.instagram.com/reel/Dg7CzySSAkY/"
    },
    {
-    "acct": "@kbsecable",
-    "note": "빈칸 퀴즈 댓글 264, 캡션 말미 고지 배치의 기준점",
-    "u": "https://www.instagram.com/p/Dg6VDVhCv2I/"
+    "acct": "@nongshim",
+    "note": "댓글이 좋아요를 넘은 선택 이벤트",
+    "u": "https://www.instagram.com/p/Dg6-Y7uEQ6B/"
+   },
+   {
+    "acct": "@melon_music",
+    "note": "연말결산을 개인 기록으로",
+    "u": "https://www.instagram.com/reel/Dg9VYVOHKhY/"
    }
   ],
   "followers": {
-   "asof": "2026-12-14",
+   "asof": "2026-12-15",
    "rows": [
     {
-     "acct": "@kbsecable",
-     "brand": "KB증권",
-     "n": 24032
+     "acct": "@baemin_official",
+     "brand": "배달의민족",
+     "n": 69520
     },
     {
-     "acct": "@miraeasset.securities_official",
-     "brand": "미래에셋증권",
-     "n": 90425
+     "acct": "@starbuckskorea",
+     "brand": "스타벅스 코리아",
+     "n": 1021924
     },
     {
-     "acct": "@bankiszone",
-     "brand": "한국투자증권",
-     "n": 20887
+     "acct": "@binggraekorea",
+     "brand": "빙그레",
+     "n": 294175
     },
     {
-     "acct": "@shinhansec_official",
-     "brand": "신한투자증권",
-     "n": 25223
+     "acct": "@nongshim",
+     "brand": "농심",
+     "n": 211228
     },
     {
-     "acct": "@samsung.securities",
-     "brand": "삼성증권",
-     "n": 93199
+     "acct": "@cu_official",
+     "brand": "CU",
+     "n": 752610
     },
     {
-     "acct": "@nhinvest_official",
-     "brand": "NH투자증권",
-     "n": 6641
+     "acct": "@marketkurly",
+     "brand": "컬리",
+     "n": 234488
     },
     {
-     "acct": "@toss.securities",
-     "brand": "토스증권",
-     "n": 16374
+     "acct": "@musinsa.official",
+     "brand": "무신사",
+     "n": 583796
+    },
+    {
+     "acct": "@29cm.official",
+     "brand": "29CM",
+     "n": 411312
+    },
+    {
+     "acct": "@nikeseoul",
+     "brand": "나이키 코리아",
+     "n": 340494
+    },
+    {
+     "acct": "@gentlemonster",
+     "brand": "젠틀몬스터",
+     "n": 2516560
+    },
+    {
+     "acct": "@daangn",
+     "brand": "당근",
+     "n": 58062
+    },
+    {
+     "acct": "@kakaotalkgift_official",
+     "brand": "카카오톡 선물하기(확인 필요)",
+     "n": 51383
+    },
+    {
+     "acct": "@naver_official",
+     "brand": "네이버",
+     "n": 148460
+    },
+    {
+     "acct": "@samsungkorea",
+     "brand": "삼성전자",
+     "n": 1039646
+    },
+    {
+     "acct": "@hyundai_kor",
+     "brand": "현대자동차",
+     "n": 414616
+    },
+    {
+     "acct": "@koreanair",
+     "brand": "대한항공",
+     "n": 345777
+    },
+    {
+     "acct": "@nol.always",
+     "brand": "야놀자(NOL)",
+     "n": 85366
+    },
+    {
+     "acct": "@netflixkr",
+     "brand": "넷플릭스 코리아",
+     "n": 9555768
+    },
+    {
+     "acct": "@tving.official",
+     "brand": "티빙",
+     "n": 960244
+    },
+    {
+     "acct": "@melon_music",
+     "brand": "멜론",
+     "n": 581967
     },
     {
      "acct": "@toss.im",
      "brand": "토스",
-     "n": 87785
-    },
-    {
-     "acct": "@kakaobank.official",
-     "brand": "카카오뱅크",
-     "n": 142227
-    },
-    {
-     "acct": "@tossbank.official",
-     "brand": "토스뱅크",
-     "n": 16174
-    },
-    {
-     "acct": "@naverpay_official",
-     "brand": "네이버페이",
-     "n": 198319
+     "n": 87790
     },
     {
      "acct": "@kakaopay.official",
      "brand": "카카오페이",
-     "n": 115829
+     "n": 115842
+    },
+    {
+     "acct": "@kakaobank.official",
+     "brand": "카카오뱅크",
+     "n": 142191
     },
     {
      "acct": "@hyundaicard",
      "brand": "현대카드",
-     "n": 425866
+     "n": 425831
     },
     {
-     "acct": "@withsamsungcard",
-     "brand": "삼성카드",
-     "n": 432697
+     "acct": "@kbsecable",
+     "brand": "KB증권",
+     "n": 24082
     },
     {
-     "acct": "@shinhancard_official",
-     "brand": "신한카드",
-     "n": 853361
+     "acct": "@samsung.securities",
+     "brand": "삼성증권",
+     "n": 93203
     }
    ]
   },
   "checks": [
-   "72시간 내 게시물 없음: 신한투자증권, NH투자증권, 토스증권, 카카오뱅크, 토스뱅크, 네이버페이, 삼성카드, 신한카드",
-   "유의사항은 캡션 기준, 이미지·영상 내 고지는 일부만 확인"
+   "72시간 내 게시물 없음: 배달의민족, 빙그레, 나이키 코리아, 현대자동차, 카카오뱅크",
+   "카카오톡 선물하기 계정은 공식 여부 확인 필요",
+   "유의사항은 캡션 기준"
   ]
  }
 ]
