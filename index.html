@@ -47,7 +47,8 @@ body[data-tab=sns][data-sub=watch]{--acc:var(--p);--acc2:var(--p2);--dk:var(--p)
 .sns .call.now{background:var(--now2);color:var(--now)}
 .sns .call.watch{background:var(--watch2);color:var(--watch)}
 .sns .call.pass{background:var(--pass2);color:var(--pass)}
-.sns .tiers{display:flex;gap:5px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.sns .mtabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px;scrollbar-width:none}.mtab{flex:1 1 0;min-width:120px;min-height:44px;font:inherit;font-size:14px;font-weight:700;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--mute);cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mtab span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--soft);font-size:12px;margin-right:6px}.mtab[aria-selected=true]{border-color:var(--acc);background:var(--acc2);color:var(--acc)}.mtab[aria-selected=true] span{background:var(--acc);color:#fff}.mpanes{display:grid}.mpanes>.mpane{grid-area:1/1}.mpanes>.mpane[hidden]{display:block;visibility:hidden}
+.tiers{display:flex;gap:5px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .sns .tier{width:30px;height:30px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--mute);background:var(--bg)}
 .sns .tier.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .sns .tier.org{outline:3px solid var(--acc2);outline-offset:1px}
@@ -298,13 +299,14 @@ function radarBody(d){
     const cell=v=>v===true?'●':(v||'');
     h+=`<table class="heat"><thead><tr><th>키워드</th><th>A<span class="hx"> 발화</span></th><th>B<span class="hx"> 핫플</span></th><th>C<span class="hx"> 해설</span></th><th>D<span class="hx"> 패러디</span></th><th>강도</th></tr></thead><tbody>${B.map(b=>{const t=b.tiers||{};const L=lvl(b);return `<tr><td class="k">${esc(b.kw)}<span>${esc(b.type||'')}${b.posts?` · 게시물 ${b.posts}`:''}${b.likes?` · 좋아요 ${Number(b.likes).toLocaleString('ko-KR')}`:''}</span></td>${['A','B','C','D'].map(x=>{const v=t[x];const n=v===true?2:Number(v)||0;return `<td class="${n?'':'c0'}" style="${n?`background:color-mix(in srgb,var(--acc) ${Math.min(90,25+n*20)}%,transparent);color:${n>=3?'#fff':'var(--ink)'}`:''}">${n?cell(v):'·'}</td>`}).join('')}<td class="iv"><b class="${L}">${{h:'상',m:'중',l:'하'}[L]}</b></td></tr>`}).join('')}</tbody></table>${d.buzzNote?`<p class="org">${esc(d.buzzNote)}</p>`:''}`;
   }
-  if(d.map?.length) h+=H(`바이럴 맵 TOP ${d.map.length}`,'2개 계열 이상 + 변형 게시물 있음')+`<div class="cards">${d.map.map(m=>{
+  if(d.map?.length){const M=d.map.slice(0,3);h+=H(`바이럴 맵 TOP ${M.length}`,'2개 계열 이상 + 변형 게시물 있음')+`<div class="mtabs" role="tablist">${M.map((m,i)=>`<button class="mtab" role="tab" data-i="${i}" aria-selected="${i===0}"><span>${i+1}</span>${esc(m.name)}</button>`).join('')}</div><div class="mpanes">${M.map((m,i)=>{
     const si=STAGES.indexOf(m.stage);const t=m.tiers||[];
-    return `<article class="cd"><div class="nm">${esc(m.name)} ${callB(m.call)}</div>
+    return `<article class="cd mpane" role="tabpanel" data-i="${i}" ${i?'hidden':''}><div class="nm">${esc(m.name)} ${callB(m.call)}</div>
     <div class="tiers" aria-label="등장 계열">${['A','B','C','D'].map(x=>`<span class="tier ${t.includes(x)?'on':''} ${m.origin?.tier===x?'org':''}" title="${{A:'발화',B:'핫플·팝업',C:'해설',D:'패러디'}[x]}">${x}</span>`).join('')}<span class="lb">${t.length}/4 계열${m.accts?` · 계정 ${esc(m.accts)}개`:''}</span></div>
-    <div class="steps">${STAGES.map((s,i)=>`<span class="step ${i<si?'done':i===si?'cur':''}">${s}</span>`).join('')}</div>
+    <div class="steps">${STAGES.map((s,j)=>`<span class="step ${j<si?'done':j===si?'cur':''}">${s}</span>`).join('')}</div>
     ${m.origin?`<div class="org">발원 ${esc(m.origin.tier)} · ${esc(m.origin.acct)} · ${esc(m.origin.time)}</div>`:''}
-    ${m.reason?`<div class="why"><b>판단</b>${esc(m.reason)}</div>`:''}<div class="rf">${lks(m.links)}</div></article>`}).join('')}</div>`;
+    ${m.reason?`<div class="why"><b>판단</b>${esc(m.reason)}</div>`:''}<div class="rf">${lks(m.links)}</div></article>`}).join('')}</div>`;}
+  if(d.health){const g=d.health;const G={'양호':'now','주의':'watch','위험':'pass'};h+=H('모니터링 계정 건강도',g.basis||'')+`<div class="cd"><div class="nm">종합 ${callB(g.grade)?`<span class="call ${G[g.grade]||''}">${esc(g.grade)}</span>`:''}</div>${g.tiers?`<table class="heat"><thead><tr><th>계열</th><th>지정</th><th>확인</th><th>게시물</th><th>상태</th></tr></thead><tbody>${['A','B','C','D'].filter(x=>g.tiers[x]).map(x=>{const r=g.tiers[x];return `<tr><td class="k">${x} ${{A:'발화',B:'핫플·팝업',C:'해설',D:'패러디'}[x]}</td><td>${r.listed??'?'}</td><td>${r.ok??'?'}</td><td>${r.posts??'?'}</td><td class="iv"><b class="${{'양호':'l','주의':'m','위험':'h'}[r.grade]||'l'}">${esc(r.grade||'')}</b></td></tr>`}).join('')}</tbody></table>`:''}${g.notes?.length?`<ul class="chk">${g.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${g.swap?.length?`<div class="why"><b>교체·보강 후보</b>${g.swap.map(esc).join(' · ')}</div>`:''}</div>`;}
   if(d.paths?.length) h+=H('변형 경로 해부')+d.paths.map(p=>`<div class="cd" style="margin-bottom:10px"><div class="nm">${esc(p.name)}</div><ul class="tl">${(p.steps||[]).map(s=>`<li><div class="tm">${esc(s.tier)} · ${esc(s.acct)} · ${esc(s.time)}</div>${esc(s.text)} ${lk(s.u)}</li>`).join('')}</ul>${p.changed?`<div class="chg">바뀐 문법: ${esc(p.changed)}</div>`:''}</div>`).join('');
   const L=(arr)=>`<ul class="li">${arr.map(x=>`<li>${x.name?`<b>${esc(x.name)}</b> — `:''}${esc(x.text)} <span class="rf">${lks(x.links)}</span></li>`).join('')}</ul>`;
   if(d.formats?.length) h+=H('포맷·사운드','대중 콘텐츠 기준')+L(d.formats);
@@ -341,6 +343,7 @@ function watchBody(d){
 }
 const snsBody=d=>(d.kind||KIND)==='watch'?watchBody(d):radarBody(d);
 const snsLead=d=>(d.oneLine?.title)||(d.scene?.text)||'';
+document.addEventListener('click',e=>{const b=e.target.closest('.mtab');if(!b)return;const w=b.parentElement;w.querySelectorAll('.mtab').forEach(x=>x.setAttribute('aria-selected',x===b));w.nextElementSibling.querySelectorAll('.mpane').forEach(x=>x.hidden=x.dataset.i!==b.dataset.i)});
 return {body:snsBody,lead:snsLead};})();
 const DATA={trend:[],news:[],radar:[],watch:[]};const NAME={trend:'데일리 트렌드 브리핑',news:'데일리 뉴스·경제 브리핑',radar:'SNS 바이럴 레이더',watch:'SNS 브랜드 피드 워치'};
 const PFX={trend:'t-',news:'n-',radar:'r-',watch:'w-'};
