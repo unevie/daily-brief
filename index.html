@@ -319,11 +319,24 @@ function radarBody(d){
   if(d.checks?.length) h+=H('확인 필요')+`<ul class="chk">${d.checks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   return h;
 }
+const fmtK=v=>{const n=num(v);return n>=1e4?(n/1e4).toFixed(n>=1e5?0:1).replace(/\.0$/,'')+'만':n.toLocaleString('ko-KR')};
 function watchBody(d){
   let h='',k=0;const H=(t,s)=>`<h3>${++k}. ${t}${s?`<small>${s}</small>`:''}</h3>`;
   if(d.scope?.length) h+=`<div class="note">${d.scope.map(esc).join('<br>')}</div>`;
   if(d.review?.length) h+=`<div class="rev"><b>통합 검수 메모</b><ul>${d.review.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   if(d.scene) h+=H('오늘의 한 장면')+`<div class="concl"><span>관찰</span>${esc(d.scene.text)}${d.scene.links?.length?`<p class="rf">${lks(d.scene.links)}</p>`:''}</div>${d.scene.sowhat?`<div class="sowhat"><span>그래서 우리는</span>${esc(d.scene.sowhat)}</div>`:''}`;
+  if(d.ppl&&(d.ppl.insights?.length||d.ppl.ranking?.length||d.ppl.finRank?.length||d.ppl.finance?.length)){const p=d.ppl;
+    h+=H('유튜브 PPL 인사이트',`유광기 ${esc(p.basis||'')}${p.asof?` · ${esc(p.asof)} 기준`:''}`);
+    if(p.insights?.length) h+=`<div class="cards">${p.insights.map(x=>`<article class="cd"><div class="nm">${esc(x.title)}</div><div class="tx">${esc(x.text)}</div>${x.so?`<div class="why"><b>그래서</b>${esc(x.so)}</div>`:''}<div class="rf">${lks(x.links)}</div></article>`).join('')}</div>`;
+    const rk=(L,ttl)=>{const mx=Math.max(...L.map(r=>num(r.views)||num(r.videos)),1);return `<p class="org" style="margin:16px 0 6px">${ttl}</p><div class="bars">${L.map(r=>`<div class="br"><div><div class="a">${esc(r.rank)}. ${esc(r.brand)} <span class="chip">${esc(r.cat||'')}</span>${r.fin?' <span class="chip acc">금융</span>':''}</div><div class="m">${r.videos?`PPL ${fmt(r.videos)}편`:''}${r.spend?` · 예상 지출 ${esc(r.spend)}`:''}${r.top?` · ${esc(r.top)}`:''} ${lk(r.u,'링크')}</div></div><div class="bw"><div class="bb"><i style="width:${Math.max(2,(num(r.views)||num(r.videos))/mx*100)}%"></i></div><span class="n">${r.views?fmtK(r.views):fmt(r.videos)}</span></div></div>`).join('')}</div>`};
+    if(p.ranking?.length) h+=rk(p.ranking,`전체 PPL 후원사 TOP ${p.ranking.length} ${esc(p.rankNote||'')}`);
+    if(p.finRank?.length) h+=rk(p.finRank,`금융 PPL 후원사 랭킹 ${esc(p.finRankNote||'')}`);
+    if(p.finance?.length){
+      const bc={};p.finance.forEach(f=>bc[f.brand]=(bc[f.brand]||0)+1);
+      h+=`<p class="org" style="margin:16px 0 6px">금융권 PPL 트래커 · ${Object.keys(bc).length}개 브랜드 ${p.finance.length}건</p><div class="bchips" style="margin-bottom:8px">${Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([b,n])=>`<span class="bc">${esc(b)} ${n}</span>`).join('')}</div>`+table(['브랜드','크리에이터·영상','조회수·게시','메시지·CTA'],p.finance.map(f=>[`<b>${esc(f.brand)}</b>`,`${esc(f.channel)} — ${esc(f.title)} ${lk(f.u,'영상')}`,`${f.views?fmtK(f.views):'미확인'} · ${esc(f.date||'')}${f.fmt?` · ${esc(f.fmt)}`:''}`,esc(f.msg||'')]));
+      if(p.financeNote) h+=`<p class="chg" style="margin-top:10px">${esc(p.financeNote)}</p>`;}
+    if(p.checks?.length) h+=`<ul class="chk">${p.checks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  }
   if(d.mega?.length) h+=H('메가 트렌드·메인스트림','여러 업종이 동시에 움직이는 흐름')+`<div class="cards">${d.mega.map(m=>`<article class="cd"><div class="nm">${esc(m.title)}${m.stage?` <span class="chip acc">${esc(m.stage)}</span>`:''}</div><div class="cats">${(m.cats||[]).map(c=>`<span class="chip">${esc(c)}</span>`).join('')}<span class="lb">${(m.cats||[]).length}개 업종${m.brands?.length?` · 브랜드 ${m.brands.length}`:''}</span></div><div class="tx">${esc(m.text)}</div>${m.brands?.length?`<div class="bchips">${m.brands.map(b=>`<span class="bc">${esc(b)}</span>`).join('')}</div>`:''}${m.so?`<div class="why"><b>그래서</b>${esc(m.so)}</div>`:''}<div class="rf">${lks(m.links)}</div></article>`).join('')}</div>`;
   if(d.moves?.length){const g={};d.moves.forEach(m=>(g[m.cat||'기타']=g[m.cat||'기타']||[]).push(m));h+=H('업종별 브랜드 무브',`${Object.keys(g).length}개 업종 · ${d.moves.length}건`)+`<div class="catg">${Object.entries(g).map(([c,a])=>`<section class="cg"><div class="ch">${esc(c)}<span>${a.length}</span></div>${a.map(m=>`<div class="mi"><b>${esc(m.brand)}</b> ${esc(m.what)} <span class="rf">${lk(m.u,'링크')}</span>${m.why?`<div class="mw">${esc(m.why)}</div>`:''}</div>`).join('')}</section>`).join('')}</div>`}
   if(d.update?.length){const mx=Math.max(...d.update.map(u=>num(u.now)),1);
