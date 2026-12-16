@@ -1,5 +1,594 @@
 [
  {
+  "id": "2026-12-16",
+  "date": "2026-12-16",
+  "kind": "radar",
+  "memes": {"note": "웹 화제성 기준 · 신규 2건(공백기, 12/3 전후 확산분) · 중복 제외 5건", "items": [{"rank": 1, "name": "스포티파이 랩드 구경 밈", "key": "결산 카드를 자랑하는 쪽과 구경만 하는 쪽이 동시에 콘텐츠가 된다", "heat": "밈 자체 수치 미확인 · 2026 랩드 12/3 국내 공개(이용자 7억8000만 명+ 데이터), 공개 직후 X 트렌드·인스타 스토리 확산", "summary": "스포티파이 연말 결산 카드 인증이 쏟아지는 동안, 유튜브 뮤직 이용자들이 '남의 결산만 구경하는 나'를 자학 밈으로 올리며 판이 두 겹으로 커졌다.", "make": "앱 자동 생성 카드를 그대로 공유(진입장벽 0). 구경 밈은 '남들 랩드 / 나' 대비 1~2컷, 5초 내외 자막 1컷.", "design": "원색 그래픽·큰 숫자 타이포 카드. 구경 밈은 대비용 무채색·저화질 캡처(세부 미확인).", "sound": "지정 음원 없음 — 각자 결산 1위 곡이 배경음. 구경 밈 음원 미확인.", "viral": "개인 데이터 자기표현 욕구 / 소외감이 2차 밈 생성 / 매년 돌아오는 연례 의식", "grade": {"spread": "상", "life": "하", "fit": "상"}, "gradeNote": "정점 지나 하락 구간. '연말 데이터 카드' 포맷은 어떤 브랜드도 차용 가능.", "idea": "고객 데이터로 '올해의 결산' 카드 3장을 만들어 스토리 공유를 유도하고, 결산 대상이 아닌 신규 고객용 '내년엔 너도' 카드로 혜택 안내까지 연결.", "risk": "유행 소진, 개인 데이터 노출 범위, 타 플랫폼 디자인 모방 시 상표 이슈", "links": [{"t": "ZDNet", "u": "https://zdnet.co.kr/view?no=20261203185108"}, {"t": "주간 SNS 트렌드 아카이브", "u": "https://jinyunseon-bot.github.io/SNS-trend-dashboard/"}]}, {"rank": 2, "name": "치카치카 이등분 양치 밈", "key": "정지 사진을 위아래로 자르고 아래만 흔들면 사진 한 장으로 릴스가 된다", "heat": "수치 미확인 · 12/3 기준 NCT WISH 사쿠야 등 아이돌 셀프 탑승으로 팬덤 확산", "summary": "양치하는 얼굴 사진을 가로로 이등분해 입 부분만 좌우로 움직여 이를 닦는 것처럼 보이게 하는 편집 밈.", "make": "사진 1장 + 분할 편집, 촬영 불필요. 정면 클로즈업 1인, 무표정일수록 웃김. 3~5초 루프.", "design": "원본 사진 그대로, 분할선이 살짝 보이는 허술함이 시그니처(세부 미확인).", "sound": "곡명 미확인", "viral": "누구나·무엇이든 적용 가능 / 아이돌 본인 탑승 → 팬 2차 창작 / 짧은 루프 반복 재생", "grade": {"spread": "중", "life": "중", "fit": "상"}, "gradeNote": "초기~정점, 팬덤 중심. 무해한 일상 동작이라 제품·캐릭터 사진에 바로 적용 가능.", "idea": "캐릭터·제품 사진 하단만 흔들어 '열일 중' 자막으로 출시·공지 콘텐츠에 활용.", "risk": "초상권 — 자사 보유 이미지·동의받은 사진만 사용", "links": [{"t": "주간 SNS 트렌드 아카이브", "u": "https://jinyunseon-bot.github.io/SNS-trend-dashboard/"}]}], "follow": ["이전 공유 밈 중 새 수치·신규 셀럽 탑승·2차 변주 확인 건 없음"], "cross": {"patterns": [{"name": "촬영 0의 재가공형", "text": "앱이 만든 카드, 이미 있는 사진 한 장을 쪼개고 다시 배열하는 것이 제작의 전부."}, {"name": "음원이 주인공이 아니다", "text": "두 밈 모두 지정 트렌딩 음원 미확인. 랩드는 사용자별 1위 곡이 배경음인 개인화 사운드 구조."}, {"name": "주인공 바깥의 반응층이 확산 엔진", "text": "참여 못 하는 사람의 자학, 원작자 격인 아이돌의 탑승이 2차 확산을 만들었다."}], "actions": [{"title": "연말 결산은 '공유받는 카드'로", "text": "고객이 자기 데이터로 받는 카드 3장(숫자 1개씩, 큰 타이포) + 공유 버튼. 대상이 아닌 사람용 카드도 만든다."}, {"title": "보유 사진을 '움직이는 소재'로 재분류", "text": "정면·클로즈업 컷을 분할·루프 편집용 폴더로 관리해 유행 포맷이 뜨 때 당일 업로드."}]}, "src": "https://app.notion.com/p/4370db569e9881f2b98bfde92d0be3ed"},
+  "label": "SNS 바이럴 레이더 | 2026.12.16(수)",
+  "byline": "뮤즈 AI 수집 · Claude 통합 검수",
+  "window": "2026-12-15 07:00 ~ 2026-12-16 07:00 KST",
+  "limits": "인스타그램 조회가 A 15:21, B 17:08, D 12:00 이후 거의 반환되지 않아 저녁~새벽은 미확인. 창 내 확인 게시물 A 38 · B 45 · C 63 · D 8건. 대부분 캡션 기준 판단.",
+  "review": [
+   "원본 메일 08:14 도착(07:45 마감 이후). 자동 실행에서는 미수신 처리, 도착 후 사용자 요청으로 재처리.",
+   "원본에 버즈 집계 표가 없어 본문에 밝힌 계정 수로만 buzz를 구성했다.",
+   "TOP 3건 모두 2계열 이상 + 변형 조건 충족 확인, 이동 없음.",
+   "원본이 아이디어를 내지 않아 ideas는 비움.",
+   "모두의 AI 후기 밈(C 1계열)은 TOP이 아니라 ai 섹션 유지."
+  ],
+  "oneLine": {
+   "title": "투어스 '연애의 조건'이 직캠 요구·보너스캠으로 4계열 확산, 그러나 패스",
+   "text": "어제 대기열에서 TOP 1로 승격했지만 아이돌 커버 소재라 브랜드 탑승은 패스. 오늘 '지금' 판정 이슈는 없다."
+  },
+  "buzzBase": "원본 미기재(창 내 확인 게시물 154건)",
+  "buzzNote": "원본에 버즈 집계 표가 없어 본문이 밝힌 계정 수로만 구성. 계열별 계정 수가 없으면 true(등장만 확인).",
+  "buzz": [
+   {
+    "kw": "투어스 연애의 조건",
+    "type": "인물",
+    "accts": 5,
+    "tiers": {
+     "A": 1,
+     "B": 2,
+     "C": 1,
+     "D": 1
+    },
+    "trend": "up",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9oZCin_uC/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "어벤져스: 둠스데이",
+    "type": "작품",
+    "accts": 5,
+    "tiers": {
+     "B": 2,
+     "C": 2,
+     "D": 1
+    },
+    "trend": "up",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9X3FDk7wO/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "랩비트 2027 라인업",
+    "type": "이벤트",
+    "accts": 4,
+    "tiers": {
+     "B": 3,
+     "C": 1
+    },
+    "trend": "new",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9qCraJWJT/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "AI 숏드라마",
+    "type": "포맷",
+    "accts": 3,
+    "tiers": {
+     "A": true,
+     "C": true
+    },
+    "trend": "new",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9Vnvph98a/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "아이유 B-movie",
+    "type": "작품",
+    "accts": 3,
+    "tiers": {
+     "B": 2,
+     "C": 1
+    },
+    "trend": "up",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg-UdzNz8ap/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "63 스카이피크닉",
+    "type": "장소",
+    "accts": 3,
+    "tiers": {
+     "B": 2,
+     "C": 1
+    },
+    "trend": "new",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9qD3qI69a/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "모두의 AI",
+    "type": "밈·표현",
+    "accts": 2,
+    "tiers": {
+     "C": 2
+    },
+    "trend": "new",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9fEzGkfIs/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "댓글 참여 포맷",
+    "type": "포맷",
+    "accts": 3,
+    "tiers": {
+     "C": 3
+    },
+    "trend": "same",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9uc_XEQWM/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "아역 이재희",
+    "type": "인물",
+    "accts": 1,
+    "tiers": {
+     "A": 1
+    },
+    "trend": "same",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9kYFTGGQC/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "kw": "코르티스",
+    "type": "인물",
+    "accts": 1,
+    "tiers": {
+     "B": 1
+    },
+    "trend": "down",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg989CAk_b5/",
+      "t": "게시물"
+     }
+    ]
+   }
+  ],
+  "map": [
+   {
+    "name": "투어스 '연애의 조건' → 직캠 요구·보너스캠",
+    "call": "패스",
+    "tiers": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "accts": 5,
+    "stage": "변형",
+    "origin": {
+     "tier": "D",
+     "acct": "14f.view",
+     "time": "12-15 07:06"
+    },
+    "reason": "연애 가사·아이돌 커버 차용은 IP·소재 리스크 대비 브랜드 연결이 약하다.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9oZCin_uC/",
+      "t": "직캠 요구 해시태그"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg9-G4kSwKa/",
+      "t": "보너스캠"
+     }
+    ]
+   },
+   {
+    "name": "어벤져스: 둠스데이 × 듄 '듄스데이'",
+    "call": "패스",
+    "tiers": [
+     "B",
+     "C",
+     "D"
+    ],
+    "accts": 5,
+    "stage": "패러디",
+    "origin": {
+     "tier": "C",
+     "acct": "dip_magazine",
+     "time": "12-15 07:10"
+    },
+    "reason": "개봉일 영화 IP 소재. 작명·말장난 문법만 참고.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9X3FDk7wO/",
+      "t": "듄스데이"
+     },
+     {
+      "u": "https://www.instagram.com/reel/Dg9lfDcJ03m/",
+      "t": "침착맨 클립"
+     }
+    ]
+   },
+   {
+    "name": "줄거리 한 줄 → AI 숏드라마 연재",
+    "call": "지켜보기",
+    "tiers": [
+     "A",
+     "C"
+    ],
+    "accts": 3,
+    "stage": "변형",
+    "origin": {
+     "tier": "C",
+     "acct": "prompt_what",
+     "time": "12-15 07:02"
+    },
+    "reason": "제작 문법은 쓸 만하나 도구 광고성 동시 노출 가능성이 있어 자생 밈 확정 보류.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9Vnvph98a/",
+      "t": "게시물"
+     }
+    ]
+   }
+  ],
+  "paths": [
+   {
+    "name": "투어스 '연애의 조건'",
+    "steps": [
+     {
+      "tier": "D 발원",
+      "acct": "14f.view",
+      "time": "12-15 07:06",
+      "text": "과거 커버 직캠까지 연결해 재소환. 같은 계정 대비 반응 높음 [캡션 기준]",
+      "u": "https://www.instagram.com/reel/Dg9WAOkTad4/"
+     },
+     {
+      "tier": "A 변형",
+      "acct": "gap.gung",
+      "time": "12-15 09:45",
+      "text": "'뮤직뱅크는 당장 멤버별 직캠을 풀어라' 요구형 해시태그",
+      "u": "https://www.instagram.com/p/Dg9oZCin_uC/"
+     },
+     {
+      "tier": "B 확산",
+      "acct": "hipkr_",
+      "time": "12-15 12:56",
+      "text": "'4K 보너스 캠이 왔잖아', 같은 계정 대비 반응 높음",
+      "u": "https://www.instagram.com/p/Dg9-G4kSwKa/"
+     },
+     {
+      "tier": "C 확산",
+      "acct": "izitmag_",
+      "time": "12-15 16:57",
+      "text": "보너스캠·멤버별 영상 안내",
+      "u": "https://www.instagram.com/p/Dg-ZxcJo0mq/"
+     }
+    ],
+    "changed": "커버 소식 → 직캠 재소환 → 요구 해시태그 → 방송사 보너스캠 공급. 요구가 공급을 끌어낸 참여형 전환."
+   },
+   {
+    "name": "어벤져스: 둠스데이",
+    "steps": [
+     {
+      "tier": "C 발원",
+      "acct": "dip_magazine",
+      "time": "12-15 07:10",
+      "text": "영화 맞춤 팝콘통",
+      "u": "https://www.instagram.com/p/Dg9WoQzE9XA/"
+     },
+     {
+      "tier": "B 변형",
+      "acct": "_tripgoing",
+      "time": "12-15 07:21",
+      "text": "동시 개봉 조합에 '듄스데이' 작명",
+      "u": "https://www.instagram.com/p/Dg9X3FDk7wO/"
+     },
+     {
+      "tier": "B 변형",
+      "acct": "hipkr_",
+      "time": "12-15 11:26",
+      "text": "'어벤져스 자만추한 썰' 현장 밈",
+      "u": "https://www.instagram.com/p/Dg9z3c0pXZU/"
+     },
+     {
+      "tier": "D 패러디",
+      "acct": "chimchakman_official",
+      "time": "12-15 09:21",
+      "text": "'마블 싫어하는 사람' 클립",
+      "u": "https://www.instagram.com/reel/Dg9lfDcJ03m/"
+     }
+    ],
+    "changed": "개봉 안내 → 작명·말장난·현장 자만추·안티 페르소나 클립."
+   }
+  ],
+  "formats": [
+   {
+    "name": "요구형 해시태그",
+    "text": "'당장 ○○를 풀어라'처럼 공급을 요구하는 해시태그가 참여 장치가 됨. 브랜드는 투자 권유 없는 소재로만 가능.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9oZCin_uC/",
+      "t": "gap.gung"
+     }
+    ]
+   },
+   {
+    "name": "댓글 참여 포맷 (유지)",
+    "text": "moodmode.ai·ai.ainow·prompt_what에서 댓글 유도형 반복. 오늘은 C계열만이라 TOP 제외.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9uc_XEQWM/",
+      "t": "moodmode.ai"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg9ysN4Hbwp/",
+      "t": "ai.ainow"
+     }
+    ]
+   },
+   {
+    "name": "연말결산·새해 시즌",
+    "text": "새해 역주행 노래 모음, 새해 자산관리 상식, 2027 목록형 정리 반복.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg-CDJ8kyCC/",
+      "t": "_tripgoing"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg9VZxilDd3/",
+      "t": "fastpapermag"
+     }
+    ]
+   },
+   {
+    "name": "릴스 인기 오디오 (외부 집계 Virlo 12-15, 공식 차트 아님)",
+    "text": "1) Hot Cocoa Swing — Peaceful Reveries 2) VOGUE — Don Toliver 3) December Magic — Peaceful Reveries. 사용 예시는 미확인.",
+    "links": [
+     {
+      "u": "https://virlo.ai/data/trending-songs-on-instagram",
+      "t": "출처"
+     }
+    ]
+   }
+  ],
+  "spots": [
+   {
+    "name": "63 스카이피크닉 겨울 포토존",
+    "text": "B·C 계열 반복, 인증·엽서 참여 구조.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9qD3qI69a/",
+      "t": "게시물"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg9w-LGEy9d/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "name": "2026 광화문 마켓",
+    "text": "대형 트리·관람차 인증형. 반응은 아직 초기.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9dPTVyiGx/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "name": "컬리푸드페스타 부스",
+    "text": "위시 토큰 참여형.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9jNEngWKy/",
+      "t": "게시물"
+     }
+    ]
+   }
+  ],
+  "parody": [
+   {
+    "name": "D계열 인스타 클립",
+    "text": "14F 6건, 피식대학 1건('준씨가 아닌데 왜 래니준이야?'), 침착맨 1건('마블 싫어하는 사람'). 패러디 확정은 침착맨뿐.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/reel/Dg9g_3gR0ZP/",
+      "t": "피식대학"
+     },
+     {
+      "u": "https://www.instagram.com/reel/Dg9lfDcJ03m/",
+      "t": "침착맨"
+     }
+    ]
+   }
+  ],
+  "youtube": [],
+  "ai": [
+   {
+    "name": "'모두의 AI' 첫날 후기 밈",
+    "text": "prompt_what 개그 캡션 후기 반응 높음, ai_freaks.kr 첫날 반응 정리. C계열만.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9fEzGkfIs/",
+      "t": "prompt_what"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg9vA5vkyGC/",
+      "t": "ai_freaks.kr"
+     }
+    ]
+   },
+   {
+    "name": "moodmode.ai",
+    "text": "클로드로 만든 AI PT 트레이너 한국어판 + 댓글 참여 포맷.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9uc_XEQWM/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "name": "ai.ainow",
+    "text": "브라우저 조작 AI 도구 모음, 댓글 반응 높음.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9ysN4Hbwp/",
+      "t": "게시물"
+     }
+    ]
+   }
+  ],
+  "queue": [
+   {
+    "name": "아이유 'B-movie' MV 티저",
+    "text": "B·C 2계열 3계정, 소식 전달 단계.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg-UdzNz8ap/",
+      "t": "게시물"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg-YFPGI_Rf/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "name": "랩비트 2027 1차 라인업",
+    "text": "B·C 2계열 4계정, 라인업 안내 중심.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9qCraJWJT/",
+      "t": "게시물"
+     },
+     {
+      "u": "https://www.instagram.com/p/Dg91S26iVC9/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "name": "이삭토스트 알바생 1인칭 영상",
+    "text": "지정 계정은 izitmag_ 1건. 직장 공감 포맷이라 변형 붙으면 재검토.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9tyavpfsI/",
+      "t": "게시물"
+     }
+    ]
+   }
+  ],
+  "fade": [
+   {
+    "move": "up",
+    "name": "투어스 '연애의 조건'",
+    "text": "어제 대기열 → 오늘 TOP 1 승격."
+   },
+   {
+    "move": "down",
+    "name": "코르티스 운세 → 꽃미남 밈",
+    "text": "변형 재등장 없음. 저녁 수집 한계로 확정 아님.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg989CAk_b5/",
+      "t": "게시물"
+     }
+    ]
+   },
+   {
+    "move": "same",
+    "name": "댓글 키워드 참여 포맷",
+    "text": "C계열만 확인, formats에 기록."
+   },
+   {
+    "move": "same",
+    "name": "아역 이재희",
+    "text": "catchup_source(A) 재등장, 변형 없음.",
+    "links": [
+     {
+      "u": "https://www.instagram.com/p/Dg9kYFTGGQC/",
+      "t": "게시물"
+     }
+    ]
+   }
+  ],
+  "ideas": [],
+  "checks": [
+   "유튜브 보강 미수행: 브라우저 도구 없음, WebSearch로 업로드 날짜 확인된 영상 못 찾음",
+   "A 15:21 · B 17:08 · D 12:00 이후 게시물 거의 미반환, 저녁~새벽 미확인",
+   "X 실시간 트렌드·더쿠 HOT·유튜브 인급동 직접 확인 못 함",
+   "기간 내 미확인 계정: contemporary_arts_meme, pikk_official, reviewyanolza, weekly_trendy, bdnspresents, ddeun._.ddeun, comediansuji, yooktogoo (contemporary_arts_meme·weekly_trendy·pikk_official 이틀 연속)",
+   "comediansuji 표시명 이수지 확인 필요, 엠뚜루마뚜루·오분순삭 인스타 계정 미특정",
+   "연예 열애·사생활 게시물 제외"
+  ],
+  "health": {
+   "grade": "주의",
+   "basis": "오늘 수집 결과 기준 · 계열별 지정 계정 수는 원본 미기재",
+   "tiers": {
+    "A": {
+     "posts": 38,
+     "grade": "주의"
+    },
+    "B": {
+     "posts": 45,
+     "grade": "양호"
+    },
+    "C": {
+     "posts": 63,
+     "grade": "양호"
+    },
+    "D": {
+     "posts": 8,
+     "grade": "위험"
+    }
+   },
+   "notes": [
+    "D 패러디 계열: 게시물 8건, 4개 계정(bdnspresents·ddeun._.ddeun·comediansuji·yooktogoo) 미확인, 엠뚜루마뚜루·오분순삭 인스타 계정 미특정 → 사실상 14F·피식대학·침착맨 3곳에 의존",
+    "A 발화 계열: contemporary_arts_meme·pikk_official 이틀 연속 미확인",
+    "C 해설 계열: weekly_trendy 이틀 연속 미확인. C는 AI 툴 계정 비중이 높아 대중 밈 신호가 AI 소재로 쏠릴 수 있음",
+    "수집 시간 공백: A 15:21, B 17:08, D 12:00 이후 거의 미반환 → 저녁~새벽 신호 누락",
+    "유튜브 보강(D 보완) 미수행"
+   ],
+   "swap": [
+    "D: 엠뚜루마뚜루·오분순삭 공식 인스타 특정 또는 유튜브 기준으로 전환",
+    "A: 2개 계정 내일도 실패 시 교체",
+    "comediansuji 표시명 확인"
+   ]
+  }
+ },
+ {
   "id": "2026-12-15",
   "date": "2026-12-15",
   "kind": "radar",
