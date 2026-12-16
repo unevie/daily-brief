@@ -43,6 +43,7 @@ body[data-tab=brand]{--acc:var(--p);--acc2:var(--p2);--dk:var(--p);--bar:light-d
 .sns .cd .rf{font-size:13.5px;color:var(--mute);margin-top:8px}
 .sns .chip{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mute);white-space:nowrap}
 .sns .chip.acc{background:var(--acc2);color:var(--acc)}
+.sns .chip.g3{background:#d3f9d8;color:#2b8a3e}.sns .chip.g2{background:#fff3bf;color:#8a6d00}.sns .chip.g1{background:#ffe3e3;color:#c92a2a}
 .sns .call{font-size:12.5px;font-weight:800;padding:2px 10px;border-radius:99px;white-space:nowrap}
 .sns .call.now{background:var(--now2);color:var(--now)}
 .sns .call.watch{background:var(--watch2);color:var(--watch)}
@@ -308,6 +309,13 @@ function radarBody(d){
     ${m.origin?`<div class="org">발원 ${esc(m.origin.tier)} · ${esc(m.origin.acct)} · ${esc(m.origin.time)}</div>`:''}
     ${m.reason?`<div class="why"><b>판단</b>${esc(m.reason)}</div>`:''}<div class="rf">${lks(m.links)}</div></article>`}).join('')}</div>`;}
   if(d.health){const g=d.health;const G={'양호':'now','주의':'watch','위험':'pass'};h+=H('모니터링 계정 건강도',g.basis||'')+`<div class="cd"><div class="nm">종합 ${callB(g.grade)?`<span class="call ${G[g.grade]||''}">${esc(g.grade)}</span>`:''}</div>${g.tiers?`<table class="heat"><thead><tr><th>계열</th><th>지정</th><th>확인</th><th>게시물</th><th>상태</th></tr></thead><tbody>${['A','B','C','D'].filter(x=>g.tiers[x]).map(x=>{const r=g.tiers[x];return `<tr><td class="k">${x} ${{A:'발화',B:'핫플·팝업',C:'해설',D:'패러디'}[x]}</td><td>${r.listed??'?'}</td><td>${r.ok??'?'}</td><td>${r.posts??'?'}</td><td class="iv"><b class="${{'양호':'l','주의':'m','위험':'h'}[r.grade]||'l'}">${esc(r.grade||'')}</b></td></tr>`}).join('')}</tbody></table>`:''}${g.notes?.length?`<ul class="chk">${g.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${g.swap?.length?`<div class="why"><b>교체·보강 후보</b>${g.swap.map(esc).join(' · ')}</div>`:''}</div>`;}
+  if(d.memes?.items?.length){const M=d.memes,G={'상':'g3','중':'g2','하':'g1'},gb=v=>v?`<span class="chip ${G[v]||''}">${esc(v)}</span>`:'';
+    h+=H(`릴스 밈 Top${M.items.length}`,M.note||'웹 화제성 기준');
+    h+=table(['순위','밈','확산','지속','브랜드 적합','키포인트'],M.items.map(m=>[`<b>${esc(m.rank)}</b>`,esc(m.name),gb(m.grade?.spread),gb(m.grade?.life),gb(m.grade?.fit),esc(m.key||'')]));
+    h+=`<div class="cards" style="margin-top:12px">${M.items.map(m=>`<article class="cd"><div class="nm">${esc(m.rank)}위 ${esc(m.name)}</div>${m.key?`<div class="why"><b>키포인트</b>${esc(m.key)}</div>`:''}<dl class="dl">${[['화제성',m.heat],['요약',m.summary],['제작법',m.make],['디자인',m.design],['사운드',m.sound],['바이럴',m.viral],['평가',m.gradeNote],['브랜드 활용',m.idea],['리스크',m.risk]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><div class="rf">${lks(m.links)}</div></article>`).join('')}</div>`;
+    if(M.follow?.length) h+=`<p class="org" style="margin:14px 0 6px">후속 업데이트</p><ul class="chk">${M.follow.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    if(M.cross?.patterns?.length||M.cross?.actions?.length) h+=`<p class="org" style="margin:14px 0 6px">크로스 인사이트</p><div class="cards">${(M.cross.patterns||[]).map(p=>`<article class="cd"><div class="nm">${esc(p.name)}</div><div class="tx">${esc(p.text)}</div></article>`).join('')}${(M.cross.actions||[]).map(a=>`<article class="cd" style="border:2px solid var(--acc)"><div class="nm">${esc(a.title)}</div><div class="tx">${esc(a.text)}</div></article>`).join('')}</div>`;
+  }
   if(d.paths?.length) h+=H('변형 경로 해부')+d.paths.map(p=>`<div class="cd" style="margin-bottom:10px"><div class="nm">${esc(p.name)}</div><ul class="tl">${(p.steps||[]).map(s=>`<li><div class="tm">${esc(s.tier)} · ${esc(s.acct)} · ${esc(s.time)}</div>${esc(s.text)} ${lk(s.u)}</li>`).join('')}</ul>${p.changed?`<div class="chg">바뀐 문법: ${esc(p.changed)}</div>`:''}</div>`).join('');
   const L=(arr)=>`<ul class="li">${arr.map(x=>`<li>${x.name?`<b>${esc(x.name)}</b> — `:''}${esc(x.text)} <span class="rf">${lks(x.links)}</span></li>`).join('')}</ul>`;
   if(d.formats?.length) h+=H('포맷·사운드','대중 콘텐츠 기준')+L(d.formats);
