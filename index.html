@@ -266,6 +266,7 @@ input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bo
 @media(max-width:600px){.sns .kv{grid-template-columns:1fr}.sns .rail .st{font-size:12px;padding:7px}}
 @media(max-width:600px){.sns .mtb{display:none}}
 .sns .ytl{list-style:none;margin:0;padding:0}.sns .ytl li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}.sns .ytl .rk{flex:0 0 22px;font-weight:800;color:var(--acc)}.sns .ytl span{display:block;font-size:12.5px;color:var(--mute)}.sns .ytl a{color:var(--ink)}.sns .adt{color:#c92a2a}.sns .btab{flex-wrap:wrap}.sns .btab{flex-wrap:nowrap}.sns .btab button{min-width:0;padding:0 6px;font-size:12.5px}
+.sns .uin{border:2px solid var(--acc);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:14px;line-height:1.55}.sns .uin>b{font-size:15px}.sns .uin p{margin:6px 0 0}.sns .uin .so{background:var(--acc2);border-radius:6px;padding:6px 8px}.sns .mv2{font-style:normal;font-size:11px;color:var(--acc);font-weight:800}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -349,13 +350,14 @@ function radarBody(d){
    const ol=(a,f)=>`<ol class="ytl">${a.map(f).join('')}</ol>`;
    const vrow=v=>`<li><span class="rk">${esc(v.rank??'')}</span><div>${url(v.u)?`<a href="${esc(v.u)}" target="_blank" rel="noopener">${esc(v.title)}</a>`:esc(v.title)}<span>${esc(v.channel||'')}${v.views?` · ${fK(v.views)}`:''}${v.meta?` · ${esc(v.meta)}`:''}${v.ad?' · <b class="adt">광고</b>':''}</span></div></li>`;
    const tabs=[];
-   if(C.long?.length) tabs.push(['l','인기 롱폼',ol(C.long,vrow)]);
-   if(C.short?.length) tabs.push(['s','인기 숏폼',ol(C.short,vrow)]);
-   if(U.videos?.length) tabs.push(['u','유광기 급상승',ol(U.videos,vrow)]);
-   if(U.trends?.length||U.rising?.length) tabs.push(['t','트렌드·라이징',`${U.trends?.length?`<p class="org">유급동 실시간 트렌드 (최근 28일 유급동 수 · 총 조회수)</p>`+ol(U.trends,(t,i)=>`<li><span class="rk">${i+1}</span><div><b>${esc(t.kw)}</b><span>유급동 ${esc(t.count)}개 · ${fK(t.views)}</span></div></li>`):''}${U.rising?.length?`<p class="org">라이징 크리에이터 (유급동 수)</p>`+ol(U.rising,(r,i)=>`<li><span class="rk">${i+1}</span><div><b>${esc(r.channel)}</b><span>유급동 ${esc(r.count)}개</span></div></li>`):''}`]);
+   if(C.long?.length) tabs.push(['l','롱폼',ol(C.long,vrow)]);
+   if(C.short?.length) tabs.push(['s','숏폼',ol(C.short,vrow)]);
+   if(U.videos?.length) tabs.push(['u','유광기',ol(U.videos,vrow)]);
+   if(U.trends?.length||U.rising?.length||U.insight) tabs.push(['t','트렌드',`${U.insight?`<div class="uin"><p class="org">유광기 트렌드 인사이트${U.insight.date?` · ${esc(U.insight.date)}`:''}</p><b>${esc(U.insight.title||'')}</b>${U.insight.summary?`<p>${esc(U.insight.summary)}</p>`:''}${U.insight.why?`<p><span class="mu">왜 중요한가</span> ${esc(U.insight.why)}</p>`:''}${U.insight.spot?`<p><span class="mu">카테고리·포맷</span> ${esc(U.insight.spot)}</p>`:''}${U.insight.opp?`<p><span class="mu">기회·리스크</span> ${esc(U.insight.opp)}</p>`:''}${U.insight.so?`<p class="so"><b>그래서</b> ${esc(U.insight.so)}</p>`:''}</div>`:''}${U.trends?.length?`<p class="org">실시간 트렌드 (키워드별 유급동 수 · 총 조회수)</p>`+ol(U.trends,(t,i)=>`<li><span class="rk">${esc(t.rank??i+1)}</span><div><b>${t.mv?`<i class="mv2">${esc(t.mv)}</i> `:''}${esc(t.kw)}</b><span>유급동 ${esc(t.count)}개 · ${fK(t.views)}${t.cat?` · ${esc(t.cat)}`:''}${t.type?` · ${esc(t.type)}`:''}</span></div></li>`):''}${U.rising?.length?`<p class="org">라이징 크리에이터 (유급동 수)</p>`+ol(U.rising,(r,i)=>`<li><span class="rk">${i+1}</span><div><b>${esc(r.channel)}</b><span>유급동 ${esc(r.count)}개</span></div></li>`):''}`]);
    if(items.length||tabs.length){
      h+=H('유튜브 레이더',[C.asof?`피크 차트 ${esc(C.asof)}`:'',U.asof?`유광기 ${esc(U.asof)}`:''].filter(Boolean).join(' · '));
      if(items.length) h+=SG(items,Y.lead||LD.youtube);
+     if(tabs.length&&(U.videos?.length||U.trends?.length)) h+=`<p class="cap">유급동 = 유광기 급상승 동영상. 유튜브 인기 급상승 탭을 대신하는 유광기 자체 알고리즘 선정 영상(구독자 20만+ 채널). 라이징 크리에이터 = 구독자 20만 미만 성장 채널.</p>`;
      if(tabs.length) h+=`<div class="bwrap" style="margin-top:12px"><div class="btab" role="group" aria-label="유튜브 차트">${tabs.map((t,i)=>`<button data-v="${t[0]}" aria-pressed="${i===0}">${t[1]}</button>`).join('')}</div>${tabs.map((t,i)=>`<div class="bv" data-v="${t[0]}" ${i?'hidden':''}>${t[2]}</div>`).join('')}${C.note?`<p class="cap">${esc(C.note)}</p>`:''}</div>`;
    }}
   if(d.ai?.length) h+=H('AI 툴 워치')+SG(d.ai,LD.ai);
