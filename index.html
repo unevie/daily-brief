@@ -265,6 +265,7 @@ input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;bo
 .sns details.log{margin-top:22px;border-top:1px solid var(--line);padding-top:10px}.sns details.log summary{color:var(--mute);font-size:13.5px}
 @media(max-width:600px){.sns .kv{grid-template-columns:1fr}.sns .rail .st{font-size:12px;padding:7px}}
 @media(max-width:600px){.sns .mtb{display:none}}
+.sns .ytl{list-style:none;margin:0;padding:0}.sns .ytl li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}.sns .ytl .rk{flex:0 0 22px;font-weight:800;color:var(--acc)}.sns .ytl span{display:block;font-size:12.5px;color:var(--mute)}.sns .ytl a{color:var(--ink)}.sns .adt{color:#c92a2a}.sns .btab{flex-wrap:wrap}.sns .btab{flex-wrap:nowrap}.sns .btab button{min-width:0;padding:0 6px;font-size:12.5px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -344,8 +345,19 @@ function radarBody(d){
   const LD=d.leads||{};
   if(d.formats?.length) h+=H('포맷·사운드','대중 콘텐츠 기준')+SG(d.formats,LD.formats);
   if(d.spots?.length) h+=H('핫플·팝업 바이럴')+SG(d.spots,LD.spots);
-  if(d.parody?.length) h+=H('패러디·n차 확산')+SG(d.parody,LD.parody);
-  if(d.youtube?.length) h+=H('유튜브 레이더')+SG(d.youtube,LD.youtube);
+  {const fK=v=>{const n=num(v);return n>=1e4?(n/1e4).toFixed(n>=1e5?0:1).replace(/\.0$/,'')+'만':n.toLocaleString('ko-KR')};const Y=d.yt||{};const items=Y.items||d.youtube||[];const C=Y.chart||{},U=Y.ugg||{};
+   const ol=(a,f)=>`<ol class="ytl">${a.map(f).join('')}</ol>`;
+   const vrow=v=>`<li><span class="rk">${esc(v.rank??'')}</span><div>${url(v.u)?`<a href="${esc(v.u)}" target="_blank" rel="noopener">${esc(v.title)}</a>`:esc(v.title)}<span>${esc(v.channel||'')}${v.views?` · ${fK(v.views)}`:''}${v.meta?` · ${esc(v.meta)}`:''}${v.ad?' · <b class="adt">광고</b>':''}</span></div></li>`;
+   const tabs=[];
+   if(C.long?.length) tabs.push(['l','인기 롱폼',ol(C.long,vrow)]);
+   if(C.short?.length) tabs.push(['s','인기 숏폼',ol(C.short,vrow)]);
+   if(U.videos?.length) tabs.push(['u','유광기 급상승',ol(U.videos,vrow)]);
+   if(U.trends?.length||U.rising?.length) tabs.push(['t','트렌드·라이징',`${U.trends?.length?`<p class="org">유급동 실시간 트렌드 (최근 28일 유급동 수 · 총 조회수)</p>`+ol(U.trends,(t,i)=>`<li><span class="rk">${i+1}</span><div><b>${esc(t.kw)}</b><span>유급동 ${esc(t.count)}개 · ${fK(t.views)}</span></div></li>`):''}${U.rising?.length?`<p class="org">라이징 크리에이터 (유급동 수)</p>`+ol(U.rising,(r,i)=>`<li><span class="rk">${i+1}</span><div><b>${esc(r.channel)}</b><span>유급동 ${esc(r.count)}개</span></div></li>`):''}`]);
+   if(items.length||tabs.length){
+     h+=H('유튜브 레이더',[C.asof?`피크 차트 ${esc(C.asof)}`:'',U.asof?`유광기 ${esc(U.asof)}`:''].filter(Boolean).join(' · '));
+     if(items.length) h+=SG(items,Y.lead||LD.youtube);
+     if(tabs.length) h+=`<div class="bwrap" style="margin-top:12px"><div class="btab" role="group" aria-label="유튜브 차트">${tabs.map((t,i)=>`<button data-v="${t[0]}" aria-pressed="${i===0}">${t[1]}</button>`).join('')}</div>${tabs.map((t,i)=>`<div class="bv" data-v="${t[0]}" ${i?'hidden':''}>${t[2]}</div>`).join('')}${C.note?`<p class="cap">${esc(C.note)}</p>`:''}</div>`;
+   }}
   if(d.ai?.length) h+=H('AI 툴 워치')+SG(d.ai,LD.ai);
   if(d.queue?.length||d.fade?.length) h+=H('밈 대기열 &amp; 소멸 신호')+`<div class="fade">${(d.queue||[]).map(x=>`<div class="fd"><span class="mv q">대기</span><div><b>${esc(x.name)}</b> — ${esc(x.text)} <span class="rf">${lks(x.links)}</span></div></div>`).join('')}${(d.fade||[]).map(x=>`<div class="fd"><span class="mv ${x.move||'down'}">${{down:'↓ 소멸',same:'→ 유지',up:'↑ 확산'}[x.move]||'↓ 소멸'}</span><div><b>${esc(x.name)}</b> — ${esc(x.text)} <span class="rf">${lks(x.links)}</span></div></div>`).join('')}</div>`;
   if(d.ideas?.length) h+=H('브랜드 활용 아이디어','"지금" 판정 이슈만')+`<div class="act"><ol class="ai">${d.ideas.map(t=>`<li><b>"${esc(t.copy)}"</b>${t.risk?`<span class="risk ${RISK[t.risk]||''}">심의 리스크 ${esc(t.risk)}</span>`:''}<span class="am">${esc(t.format)}${t.note?` · ${esc(t.note)}`:''}</span></li>`).join('')}</ol></div>`;
