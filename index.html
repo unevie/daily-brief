@@ -424,7 +424,7 @@ function archive(){
   const list=DATA[arcKind].filter(d=>!q||JSON.stringify(d).toLowerCase().includes(q));
   return list.length?list.map(d=>`<button class="it" data-k="${arcKind}" data-d="${esc(d.id)}"><div class="d">${esc(d.label)}${d.kind==='weekly'?'<span class="k">위클리</span>':''}</div><div class="s">${esc(((arcKind==='radar'||arcKind==='watch')?SNS.lead(d):(d.summary?.[0]||'')).replace(/\*\*/g,''))}</div></button>`).join(''):'<p class="empty">조건에 맞는 호가 없어요.</p>';
 }
-function route(){
+function route(keep){
   const h=location.hash.slice(1)||'trend';
   let tab='trend',id='',key='trend';
   if(h==='news'){tab=key='news'}else if(h==='archive')tab='archive';
@@ -449,19 +449,30 @@ function route(){
   if(tab==='sns'||tab==='brand') body=back+(d?`<div class="sns"><h2 class="t">${esc(d.label)}</h2><div class="by">${esc(d.byline||'')}</div>${SNS.body(d)}</div>`:'<p class="empty">아직 저장된 리포트가 없어요.</p>');
   else body=d?(back+(tab==='trend'?trend(d):news(d))):'<p class="empty">아직 저장된 브리핑이 없어요.</p>';
   $('#view').innerHTML=body;
-  window.scrollTo(0,0);
+  window.scrollTo(0,typeof keep==='number'?keep:0);
 }
 $('#view').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)location.hash=PFX[b.dataset.k]+b.dataset.d});
 addEventListener('hashchange',route);
-async function load(){
-  $('#sub').textContent='불러오는 중…';
+const sig=()=>['trend','news','radar','watch'].map(k=>DATA[k].length+':'+(DATA[k][0]?.id||'')).join('|');
+const SK='brief-pos';
+const savePos=()=>{try{localStorage.setItem(SK,JSON.stringify({h:location.hash,y:Math.round(scrollY),t:Date.now()}))}catch(e){}};
+let st;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(savePos,300)},{passive:true});
+addEventListener('pagehide',savePos);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')savePos()});
+try{history.scrollRestoration='manual'}catch(e){}
+async function load(mode){
+  const before=sig(),y=Math.round(scrollY);
+  if(mode!=='resume')$('#sub').textContent='불러오는 중…';
   const get=async k=>{try{const r=await fetch(`data/${k}.json?ts=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw 0;const a=await r.json();DATA[k]=a.filter(d=>d&&d.id&&d.date).sort((x,y)=>y.date.localeCompare(x.date)||(x.kind==='weekly'?-1:1))}catch(e){}};
   await Promise.all([get('trend'),get('news'),get('radar'),get('watch')]);
+  if(mode==='resume'){if(sig()!==before)route(y);return}
+  if(mode==='init'){let p=null;try{p=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
+    if(p&&p.h===location.hash&&Date.now()-p.t<12*3600e3){route(0);requestAnimationFrame(()=>window.scrollTo(0,p.y));return}}
   route();
 }
-$('#reload').addEventListener('click',load);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
-load();
+$('#reload').addEventListener('click',()=>load());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load('resume')});
+load('init');
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
