@@ -7,7 +7,7 @@
   "byline": "뮤즈 AI 수집 · Claude 통합 검수",
   "scope": [
    "뮤즈 AI 원본이 10:48에 올라와 15시에 다시 작성한 호(아침 08:40 발행본은 원본 없이 나감)",
-   "워치리스트 86개 · 7개 업종 중 71개 조회, 15개 게시 없음(빙그레·나이키·삼성전자·KB국민은행 등), 조회 실패 0",
+   "워치리스트 86개 · 6개 업종 중 71개 조회, 15개 게시 없음(빙그레·나이키·삼성전자·KB국민은행 등), 조회 실패 0",
    "최근 72시간(12-15 06:30 이후) 자체 게시물 333건 중 58건 분석, 금융 10건",
    "좋아요·댓글은 12-18 06:28~06:35 조회값, 게시 경과 시간이 달라 절대 비교 불가",
    "작품 단순 홍보(넷플릭스·티빙·tvN·OCN)와 뷰티·ESG 단독 게시물 제외"
@@ -42,7 +42,7 @@
     "cats": [
      "엔터·콘텐츠",
      "F&B·유통",
-     "뷰티·패션",
+     "뷰티·패션·여행",
      "금융"
     ],
     "brands": [
@@ -78,9 +78,9 @@
     "title": "AI를 '대신 해주는 존재'와 '제작 도구'로 동시에 쓰기",
     "stage": "확산",
     "cats": [
-     "플랫폼·테크",
+     "플랫폼·테크·모빌리티",
      "F&B·유통",
-     "뷰티·패션",
+     "뷰티·패션·여행",
      "금융"
     ],
     "brands": [
@@ -113,7 +113,7 @@
     "stage": "확산",
     "cats": [
      "F&B·유통",
-     "뷰티·패션",
+     "뷰티·패션·여행",
      "엔터·콘텐츠"
     ],
     "brands": [
@@ -201,7 +201,7 @@
    {
     "brand": "SK텔레콤",
     "fmt": "릴스",
-    "cat": "플랫폼·테크",
+    "cat": "플랫폼·테크·모빌리티",
     "title": "에이닷올 '내가 넘겨줄게' — T1 팬미팅 준비",
     "metrics": [
      {
@@ -382,42 +382,42 @@
     "u": "https://www.instagram.com/reel/DhCYOaPyVWN/"
    },
    {
-    "cat": "뷰티·패션",
+    "cat": "뷰티·패션·여행",
     "brand": "29CM",
     "what": "양의 해 새해 다짐 댓글 217 + 아기 양 키링",
     "why": "새해 다짐 댓글에 띠 굿즈를 결합",
     "u": "https://www.instagram.com/p/DhB8r13DYJJ/"
    },
    {
-    "cat": "뷰티·패션",
+    "cat": "뷰티·패션·여행",
     "brand": "지그재그",
     "what": "2027 쇼핑 유형 진단 후 DM 추천 리스트(좋아요 30, 확인 필요)",
     "why": "진단 → DM 연결 설계는 참고, 반응은 약함",
     "u": "https://www.instagram.com/p/DhCeJODkufT/"
    },
    {
-    "cat": "플랫폼·테크",
+    "cat": "플랫폼·테크·모빌리티",
     "brand": "듀오링고",
     "what": "연속학습 얼리기 공감 릴스 재생 31.1만 · 좋아요 3,359",
     "why": "'연속 기록 지키기' 불안을 공감 유머로",
     "u": "https://www.instagram.com/reel/DhDIHXYS74r/"
    },
    {
-    "cat": "플랫폼·테크",
+    "cat": "플랫폼·테크·모빌리티",
     "brand": "오늘의집",
     "what": "영양제통 선물 이벤트 댓글 161, 사주 기운 처방소",
     "why": "진단형 참여 유지",
     "u": "https://www.instagram.com/p/Dg_lnsVE3qF/"
    },
    {
-    "cat": "모빌리티·여행",
+    "cat": "뷰티·패션·여행",
     "brand": "대한항공",
     "what": "'하나 된 대한항공' 브랜드 메시지 좋아요 3,240, 종합 점검 비행은 D+1 +33.9%",
     "why": "통합 정체성 선언과 신뢰 장면이 나란히",
     "u": "https://www.instagram.com/p/DhB2OH0zvJk/"
    },
    {
-    "cat": "모빌리티·여행",
+    "cat": "플랫폼·테크·모빌리티",
     "brand": "현대자동차",
     "what": "더 뉴 싼타페 티저 재생 29.5만에 좋아요 414",
     "why": "도달은 크고 반응은 얕은 티저형 분포",
@@ -438,14 +438,14 @@
     "u": "https://www.instagram.com/reel/Dhm4dNlzQBQ/"
    },
    {
-    "cat": "문화·공공",
+    "cat": "정부·공공",
     "brand": "경찰청",
     "what": "과학수사대 등 부서별 토크쇼 릴스 재생 17.7만 · 좋아요 1,037",
     "why": "공공기관의 직업 서사 콘텐츠",
     "u": "https://www.instagram.com/reel/DhCl8Q4BIs1/"
    },
    {
-    "cat": "문화·공공",
+    "cat": "정부·공공",
     "brand": "국립중앙박물관",
     "what": "연간 관람객 700만 돌파 기록 영상",
     "why": "기관 성과를 기록 영상으로",
@@ -579,7 +579,7 @@
    },
    {
     "acct": "@sktelecom",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "릴스",
     "time": "12-16 02:07",
     "likes": 27275,
@@ -645,7 +645,7 @@
    },
    {
     "acct": "@musinsa.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "릴스",
     "time": "12-16 01:00",
     "likes": 6445,
@@ -656,7 +656,7 @@
    },
    {
     "acct": "@sktelecom",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "릴스",
     "time": "12-17 02:01",
     "likes": 5681,
@@ -689,7 +689,7 @@
    },
    {
     "acct": "@duolingokorea",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "릴스",
     "time": "12-17 12:59",
     "likes": 3359,
@@ -700,7 +700,7 @@
    },
    {
     "acct": "@koreanair",
-    "sector": "모빌리티·여행",
+    "sector": "뷰티·패션·여행",
     "fmt": "이미지",
     "time": "12-17 01:03",
     "likes": 3240,
@@ -711,7 +711,7 @@
    },
    {
     "acct": "@gentlemonster",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "12-16 21:00",
     "likes": 2895,
@@ -733,7 +733,7 @@
    },
    {
     "acct": "@koreanair",
-    "sector": "모빌리티·여행",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "12-16 07:00",
     "likes": 2107,
@@ -777,7 +777,7 @@
    },
    {
     "acct": "@kakaopage",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "캐러셀",
     "time": "12-15 10:00",
     "likes": 1470,
@@ -799,7 +799,7 @@
    },
    {
     "acct": "@duolingokorea",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "릴스",
     "time": "12-15 12:00",
     "likes": 1252,
@@ -832,7 +832,7 @@
    },
    {
     "acct": "@nol.always",
-    "sector": "모빌리티·여행",
+    "sector": "뷰티·패션·여행",
     "fmt": "릴스",
     "time": "12-15 08:49",
     "likes": 1050,
@@ -843,7 +843,7 @@
    },
    {
     "acct": "@police_kor_official",
-    "sector": "문화·공공",
+    "sector": "정부·공공",
     "fmt": "릴스",
     "time": "12-17 08:00",
     "likes": 1037,
@@ -909,7 +909,7 @@
    },
    {
     "acct": "@police_kor_official",
-    "sector": "문화·공공",
+    "sector": "정부·공공",
     "fmt": "릴스",
     "time": "12-16 06:25",
     "likes": 773,
@@ -931,7 +931,7 @@
    },
    {
     "acct": "@kto9suk9suk",
-    "sector": "모빌리티·여행",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "12-17 09:41",
     "likes": 602,
@@ -942,7 +942,7 @@
    },
    {
     "acct": "@minumsa_books",
-    "sector": "문화·공공",
+    "sector": "엔터·콘텐츠",
     "fmt": "이미지",
     "time": "12-16 02:15",
     "likes": 560,
@@ -953,7 +953,7 @@
    },
    {
     "acct": "@todayhouse",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "캐러셀",
     "time": "12-15 08:00",
     "likes": 526,
@@ -964,7 +964,7 @@
    },
    {
     "acct": "@musinsa.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "12-17 03:00",
     "likes": 499,
@@ -975,7 +975,7 @@
    },
    {
     "acct": "@nationalmuseumofkorea",
-    "sector": "문화·공공",
+    "sector": "정부·공공",
     "fmt": "릴스",
     "time": "12-17 11:11",
     "likes": 475,
@@ -986,7 +986,7 @@
    },
    {
     "acct": "@29cm.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "12-17 02:00",
     "likes": 449,
@@ -997,7 +997,7 @@
    },
    {
     "acct": "@29cm.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "12-15 11:04",
     "likes": 436,
@@ -1008,7 +1008,7 @@
    },
    {
     "acct": "@hyundai_kor",
-    "sector": "모빌리티·여행",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "릴스",
     "time": "12-16 01:00",
     "likes": 414,
@@ -1019,7 +1019,7 @@
    },
    {
     "acct": "@naver_official",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "릴스",
     "time": "12-16 04:00",
     "likes": 396,
@@ -1052,7 +1052,7 @@
    },
    {
     "acct": "@kyobobook_official",
-    "sector": "문화·공공",
+    "sector": "엔터·콘텐츠",
     "fmt": "캐러셀",
     "time": "12-15 09:11",
     "likes": 305,
@@ -1063,7 +1063,7 @@
    },
    {
     "acct": "@todayhouse",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "캐러셀",
     "time": "12-16 04:00",
     "likes": 277,
@@ -1151,7 +1151,7 @@
    },
    {
     "acct": "@incheon_gov",
-    "sector": "문화·공공",
+    "sector": "정부·공공",
     "fmt": "캐러셀",
     "time": "12-16 10:00",
     "likes": 49,
@@ -1162,7 +1162,7 @@
    },
    {
     "acct": "@zigzag_korea",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "12-17 06:52",
     "likes": 30,
@@ -1872,52 +1872,32 @@
      "title": "가상자산 거래소가 '주식&투자' PPL을 쓸어 담았다",
      "text": "업비트 16편·701만 회·예상 16억, 빗썸 6편·387만 회·9억으로 주식&투자 1·2위. 빗썸 공식 영상은 예상 CPV 68.3원으로 키움증권(514원)의 7분의 1 수준이다.",
      "so": "증권사는 같은 경제 채널에서 코인과 단가 경쟁 중 — 채널 선정은 조회수가 아니라 예상 CPV 기준 효율표부터 만든다.",
-     "links": [
-      {
-       "t": "PPL 랭킹",
-       "u": "https://www.ugwanggi.com/ranking/ppl"
-      }
-     ],
+     "links": [],
      "fin": true
     },
     {
      "title": "운용사 ETF 협찬이 경제 유튜버를 동시다발로 점령",
      "text": "신한자산운용 SOL 미국AI광통신 ETF를 와이스트릿(2.7만)·전인구경제연구소(1.4만)가 같은 주에, 우리자산운용은 알상무 2편(12만·8.6만), 삼성자산운용은 기릿의 주식노트 2편, 미래에셋은 ETF 아는 형·어피티에 실었다.",
      "so": "신상품은 출시 주에 2~3개 경제 채널 동시 집행이 표준 — 넥스트증권 기능 런칭 시 같은 '동시 노출' 설계를 검토할 만하다.",
-     "links": [
-      {
-       "t": "유튜브 PPL 검색",
-       "u": "https://www.ugwanggi.com/search/ppl"
-      }
-     ],
+     "links": [],
      "fin": true
     },
     {
      "title": "증권사 직접 PPL은 키움·토스증권뿐, 나머지는 0건",
      "text": "키움증권 30일 14편·198만 회·예상 7억(최근 숏폼 협찬은 조회 1천 회 내외), 토스증권 3편·87만 회·1억. 삼성증권·KB증권·NH투자증권·한국투자는 최근 7일 검색 0건이다.",
      "so": "증권사 유튜브 PPL은 아직 비어 있는 시장 — 소수 채널 집중만으로도 카테고리 내 존재감을 잡을 수 있다.",
-     "links": [
-      {
-       "t": "PPL 랭킹",
-       "u": "https://www.ugwanggi.com/ranking/ppl"
-      }
-     ],
+     "links": [],
      "fin": true
     },
     {
      "title": "전체 시장 큰손은 여행·비교 플랫폼, 보험 비교도 상위",
      "text": "트립닷컴이 117편으로 예상 66억 지출 1위, 모두닥 4,377만 회로 조회 1위. 경제&경영에선 아정당·마이보험체크(25억)·더착한보험(14억) 등 비교 플랫폼이 상위를 채웠다. 리드볼트는 단 2편으로 1,112만 회.",
      "so": "PPL 효율은 물량보다 한 방 — 리드볼트처럼 소수 대형 협업 2편이 100편 물량을 따라잡는다.",
-     "links": [
-      {
-       "t": "PPL 랭킹",
-       "u": "https://www.ugwanggi.com/ranking/ppl"
-      }
-     ],
+     "links": [],
      "fin": false
     }
    ],
-   "rankNote": "· 30일 합산 조회수 (뷰티 제외)",
+   "rankNote": "· 30일 합산 조회수",
    "ranking": [
     {
      "rank": 1,
@@ -1926,8 +1906,7 @@
      "fin": false,
      "videos": 183,
      "views": 43770000,
-     "spend": "46억",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "46억"
     },
     {
      "rank": 2,
@@ -1936,8 +1915,7 @@
      "fin": false,
      "videos": 113,
      "views": 31320000,
-     "spend": "32억",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "32억"
     },
     {
      "rank": 3,
@@ -1946,44 +1924,63 @@
      "fin": false,
      "videos": 117,
      "views": 21350000,
-     "spend": "66억",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "66억"
     },
     {
      "rank": 4,
+     "brand": "아누아",
+     "videos": 66,
+     "views": 17770000,
+     "cat": "뷰티",
+     "spend": "14억",
+     "fin": false
+    },
+    {
+     "rank": 5,
      "brand": "미닉스",
      "cat": "가전",
      "fin": false,
      "videos": 33,
-     "views": 14090000,
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "views": 14090000
     },
     {
-     "rank": 5,
+     "rank": 6,
      "brand": "위프",
      "cat": "전체",
      "fin": false,
      "videos": 63,
-     "views": 13790000,
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "views": 13790000
     },
     {
-     "rank": 6,
+     "rank": 7,
      "brand": "해시박스몬스터",
      "cat": "전체",
      "fin": false,
      "videos": 21,
-     "views": 12470000,
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "views": 12470000
     },
     {
-     "rank": 7,
+     "rank": 8,
+     "brand": "토리든",
+     "videos": 18,
+     "views": 11250000,
+     "cat": "뷰티",
+     "fin": false
+    },
+    {
+     "rank": 9,
      "brand": "리드볼트",
      "cat": "패션",
      "fin": false,
      "videos": 2,
-     "views": 11120000,
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "views": 11120000
+    },
+    {
+     "rank": 10,
+     "brand": "밥풀릭스",
+     "videos": 3,
+     "views": 8850000,
+     "fin": false
     }
    ],
    "finRankNote": "· 주식·투자 + 경제·경영(금융·보험), 30일 합산 조회수",
@@ -1995,8 +1992,7 @@
      "fin": true,
      "videos": 16,
      "views": 7010000,
-     "spend": "16억",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "16억"
     },
     {
      "rank": 2,
@@ -2005,8 +2001,7 @@
      "fin": true,
      "videos": 18,
      "views": 4210000,
-     "spend": "6억",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "6억"
     },
     {
      "rank": 3,
@@ -2015,8 +2010,7 @@
      "fin": true,
      "videos": 6,
      "views": 3870000,
-     "spend": "9억",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "9억"
     },
     {
      "rank": 4,
@@ -2025,8 +2019,7 @@
      "fin": true,
      "videos": 15,
      "views": 3560000,
-     "spend": "5억",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "5억"
     },
     {
      "rank": 5,
@@ -2035,8 +2028,7 @@
      "fin": true,
      "videos": 9,
      "views": 2140000,
-     "spend": "5억",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "5억"
     },
     {
      "rank": 6,
@@ -2045,8 +2037,7 @@
      "fin": true,
      "videos": 9,
      "views": 2140000,
-     "spend": "3억",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "3억"
     },
     {
      "rank": 7,
@@ -2055,8 +2046,7 @@
      "fin": true,
      "videos": 14,
      "views": 1980000,
-     "spend": "7억",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "7억"
     },
     {
      "rank": 8,
@@ -2065,8 +2055,7 @@
      "fin": true,
      "videos": 8,
      "views": 1760000,
-     "spend": "4억",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "4억"
     },
     {
      "rank": 9,
@@ -2075,8 +2064,7 @@
      "fin": true,
      "videos": 7,
      "views": 1540000,
-     "spend": "3억",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "3억"
     },
     {
      "rank": 10,
@@ -2085,8 +2073,7 @@
      "fin": true,
      "videos": 6,
      "views": 1320000,
-     "spend": "3억",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "3억"
     }
    ],
    "finance": [
@@ -2312,8 +2299,8 @@
     "title": "AI를 스펙이 아니라 캐릭터와 습관으로 번역",
     "stage": "확산",
     "cats": [
-     "뷰티·패션",
-     "플랫폼·테크",
+     "뷰티·패션·여행",
+     "플랫폼·테크·모빌리티",
      "금융"
     ],
     "brands": [
@@ -2344,8 +2331,8 @@
     "stage": "주류",
     "cats": [
      "엔터·콘텐츠",
-     "플랫폼·테크",
-     "뷰티·패션",
+     "플랫폼·테크·모빌리티",
+     "뷰티·패션·여행",
      "금융"
     ],
     "brands": [
@@ -2378,8 +2365,7 @@
     "stage": "확산",
     "cats": [
      "F&B·유통",
-     "뷰티·패션",
-     "모빌리티·여행",
+     "뷰티·패션·여행",
      "엔터·콘텐츠"
     ],
     "brands": [
@@ -2429,42 +2415,42 @@
     "u": "https://www.instagram.com/p/Dg_46SAvobj/"
    },
    {
-    "cat": "뷰티·패션",
+    "cat": "뷰티·패션·여행",
     "brand": "무신사",
     "what": "젠지 선수 사인 티셔츠 포즈 댓글 이벤트, 5,765·재생 18.7만",
     "why": "세상에 하나뿐인 경품이 참여 이유",
     "u": "https://www.instagram.com/reel/Dg_RE1whz2c/"
    },
    {
-    "cat": "뷰티·패션",
+    "cat": "뷰티·패션·여행",
     "brand": "29CM",
     "what": "밤비코어를 자사 검색량 6.5배로 근거 제시",
     "why": "자사 데이터로 트렌드를 선점",
     "u": "https://www.instagram.com/p/DhAVt4JjIaT/"
    },
    {
-    "cat": "플랫폼·테크",
+    "cat": "플랫폼·테크·모빌리티",
     "brand": "네이버",
     "what": "AI 에이전트 '버드' 첫 출근 릴스(373)",
     "why": "기능을 장면 3개 + 질문으로 소개",
     "u": "https://www.instagram.com/reel/Dg_lkurTM5p/"
    },
    {
-    "cat": "플랫폼·테크",
+    "cat": "플랫폼·테크·모빌리티",
     "brand": "오늘의집",
     "what": "사주 '기운 처방소' + 핑거 푸드 모음(1,093)",
     "why": "진단형 참여와 시즌 큐레이션 병행(신규 편입)",
     "u": "https://www.instagram.com/p/Dg_lrgnE6J9/"
    },
    {
-    "cat": "모빌리티·여행",
+    "cat": "뷰티·패션·여행",
     "brand": "대한항공",
     "what": "종합 점검 비행 릴스 8,149, 유니폼 피규어 2,219",
     "why": "신뢰 증명과 헤리티지 오브제 동시 작동",
     "u": "https://www.instagram.com/reel/Dg7CzySSAkY/"
    },
    {
-    "cat": "모빌리티·여행",
+    "cat": "플랫폼·테크·모빌리티",
     "brand": "현대자동차",
     "what": "더 뉴 싼타페 티저 재생 15.9만",
     "why": "짧은 티저로 기대감 선점 [캡션 기준]",
@@ -2600,7 +2586,7 @@
    {
     "acct": "@gentlemonster",
     "fmt": "캐러셀",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "time": "2026-12-15 01:31",
     "likes": 11004,
     "comments": 150,
@@ -2611,7 +2597,7 @@
    {
     "acct": "@koreanair",
     "fmt": "릴스",
-    "sector": "모빌리티·여행",
+    "sector": "뷰티·패션·여행",
     "time": "2026-12-14 09:39",
     "likes": 8149,
     "comments": 76,
@@ -2622,7 +2608,7 @@
    {
     "acct": "@musinsa.official",
     "fmt": "릴스",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "time": "2026-12-16 01:00",
     "likes": 5765,
     "comments": 235,
@@ -2633,7 +2619,7 @@
    {
     "acct": "@koreanair",
     "fmt": "릴스",
-    "sector": "모빌리티·여행",
+    "sector": "뷰티·패션·여행",
     "time": "2026-12-15 02:00",
     "likes": 2219,
     "comments": 20,
@@ -2666,7 +2652,7 @@
    {
     "acct": "@koreanair",
     "fmt": "캐러셀",
-    "sector": "모빌리티·여행",
+    "sector": "뷰티·패션·여행",
     "time": "2026-12-16 07:00",
     "likes": 1697,
     "comments": 20,
@@ -2677,7 +2663,7 @@
    {
     "acct": "@musinsa.official",
     "fmt": "캐러셀",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "time": "2026-12-15 03:00",
     "likes": 1239,
     "comments": 9,
@@ -2688,7 +2674,7 @@
    {
     "acct": "@29cm.official",
     "fmt": "캐러셀",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "time": "2026-12-14 03:00",
     "likes": 1129,
     "comments": 38,
@@ -2699,7 +2685,7 @@
    {
     "acct": "@todayhouse",
     "fmt": "캐러셀",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "time": "2026-12-14 12:00",
     "likes": 1093,
     "comments": 24,
@@ -2710,7 +2696,7 @@
    {
     "acct": "@nol.always",
     "fmt": "릴스",
-    "sector": "모빌리티·여행",
+    "sector": "뷰티·패션·여행",
     "time": "2026-12-15 08:49",
     "likes": 970,
     "comments": 59,
@@ -2765,7 +2751,7 @@
    {
     "acct": "@gentlemonster",
     "fmt": "캐러셀",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "time": "2026-12-16 21:00",
     "likes": 755,
     "comments": 5,
@@ -2776,7 +2762,7 @@
    {
     "acct": "@29cm.official",
     "fmt": "릴스",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "time": "2026-12-14 02:01",
     "likes": 607,
     "comments": 445,
@@ -2809,7 +2795,7 @@
    {
     "acct": "@todayhouse",
     "fmt": "캐러셀",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "time": "2026-12-15 08:00",
     "likes": 486,
     "comments": 143,
@@ -2853,7 +2839,7 @@
    {
     "acct": "@29cm.official",
     "fmt": "캐러셀",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "time": "2026-12-15 11:04",
     "likes": 395,
     "comments": 0,
@@ -2864,7 +2850,7 @@
    {
     "acct": "@hyundai_kor",
     "fmt": "릴스",
-    "sector": "모빌리티·여행",
+    "sector": "플랫폼·테크·모빌리티",
     "time": "2026-12-16 01:00",
     "likes": 387,
     "comments": 8,
@@ -2875,7 +2861,7 @@
    {
     "acct": "@naver_official",
     "fmt": "릴스",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "time": "2026-12-16 04:00",
     "likes": 373,
     "comments": 7,
@@ -2897,7 +2883,7 @@
    {
     "acct": "@naver_official",
     "fmt": "릴스",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "time": "2026-12-14 11:03",
     "likes": 302,
     "comments": 34,
@@ -2908,7 +2894,7 @@
    {
     "acct": "@todayhouse",
     "fmt": "캐러셀",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "time": "2026-12-16 04:00",
     "likes": 236,
     "comments": 3,
@@ -2919,7 +2905,7 @@
    {
     "acct": "@samsungkorea",
     "fmt": "릴스",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "time": "2026-12-14 07:44",
     "likes": 184,
     "comments": 2,
@@ -2952,7 +2938,7 @@
    {
     "acct": "@29cm.official",
     "fmt": "캐러셀",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "time": "2026-12-16 11:00",
     "likes": 128,
     "comments": 1,
@@ -2974,7 +2960,7 @@
    {
     "acct": "@daangn",
     "fmt": "캐러셀",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "time": "2026-12-14 07:24",
     "likes": 101,
     "comments": 2,
@@ -3040,7 +3026,7 @@
    {
     "acct": "@daangn",
     "fmt": "캐러셀",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "time": "2026-12-15 08:33",
     "likes": 39,
     "comments": 0,
@@ -3062,7 +3048,7 @@
    {
     "acct": "@naver_official",
     "fmt": "릴스",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "time": "2026-12-15 10:00",
     "likes": 28,
     "comments": 0,
@@ -3638,7 +3624,7 @@
    {
     "brand": "대한항공",
     "fmt": "릴스",
-    "cat": "모빌리티·여행",
+    "cat": "뷰티·패션·여행",
     "title": "대한항공·아시아나 종합 점검 비행",
     "metrics": [
      {
@@ -3665,7 +3651,7 @@
    {
     "brand": "젠틀몬스터",
     "fmt": "캐러셀",
-    "cat": "뷰티·패션",
+    "cat": "뷰티·패션·여행",
     "title": "Google Gemini 연동 인텔리전트 아이웨어",
     "metrics": [
      {
@@ -3692,7 +3678,7 @@
    {
     "brand": "무신사",
     "fmt": "릴스",
-    "cat": "뷰티·패션",
+    "cat": "뷰티·패션·여행",
     "title": "젠지 선수 사인 티셔츠 포즈 댓글 이벤트",
     "metrics": [
      {
@@ -3766,59 +3752,34 @@
      "title": "금융 PPL 예산은 업비트 한 곳에 쏠렸다",
      "text": "주식·투자 카테고리 30일 예상 지출 1위 업비트 16억원(16편·337만 회)은 2위 키움증권(2억원)의 8배이고, 나머지 11개 금융 후원사 합계(약 6.4억원)의 2.5배다. 돈이 간 곳은 투자 채널이 아니라 SBS KPOP 아이돌 웹예능 'UP코노2'(TWS 출연) 타이틀 스폰서다.",
      "so": "가상자산은 '투자 설명'보다 '10~20대 팬덤 접점'에 예산을 쓴다. 증권사 MZ 캠페인의 경쟁 상대는 다른 증권사보다 거래소의 엔터 IP다.",
-     "links": [
-      {
-       "t": "PPL 랭킹",
-       "u": "https://www.ugwanggi.com/ranking/ppl"
-      }
-     ]
+     "links": []
     },
     {
      "title": "증권사 PPL 메시지가 '연말 계좌'로 모였다",
      "text": "키움증권 9편(42만 회)은 '연봉 5천 넘는다? 이거 만드세요'(시골쥐의 도시생활 6.8만), '올해가 가기 전에 점검할 것들(저축·주식·IRP)'(뿅글이 4.6만), 영웅문 S# 포인트 숏폼(짱다빈)으로 절세계좌·연말 점검·앱 혜택을 나눠 밀었다. 한국투자증권은 '계좌만 바꿨더니 입금액이 달라졌다'(머니부띠끄 김정란)로 계좌 이전을 겨냥했다.",
      "so": "12~1월은 ISA·IRP·연금저축 '계좌 개설·이전' 시즌. 경쟁사는 상품보다 '어떤 계좌를 만들까' 질문을 선점하고 있으니 같은 시즌에 계좌 비교·이전 혜택 메시지를 준비해야 한다.",
-     "links": [
-      {
-       "t": "유튜브 PPL 검색",
-       "u": "https://www.ugwanggi.com/search/ppl"
-      }
-     ]
+     "links": []
     },
     {
      "title": "운용사 ETF 출시 = ETF 채널 시리즈 PPL",
      "text": "미래에셋자산운용은 TIGER 미국3개지수액티브 ETF 출시에 맞춰 11.30~12.11 최소 10편을 집행했다(ETF 아는 형 9.7만, 어피티 7.6만, 와이스트릿 숏폼 3편). 우리자산운용 9편(100만 회, 경제·경영 1위), 하나자산운용 6편, 키움투자자산운용 6편도 같은 문법이다. 'ETF 아는 형'은 30일 13편으로 금융 PPL 최다 채널.",
      "so": "ETF·연금 크리에이터 소수가 운용사 광고판이 됐다. 섭외 경쟁이 몰리는 채널이므로 증권사는 같은 채널을 피하거나, 앱 기능 시연처럼 운용사가 못 하는 각도로 들어가야 차별된다.",
-     "links": [
-      {
-       "t": "유튜브 PPL 검색",
-       "u": "https://www.ugwanggi.com/search/ppl"
-      }
-     ]
+     "links": []
     },
     {
      "title": "대형 도달은 금융 채널이 아니라 예능 채널에서 나왔다",
      "text": "30일 금융 PPL 단일 영상 최고 조회는 카카오페이×강형욱의 보듬TV '제1회 천재견 자랑쇼'(131만), 미래에셋자산운용×SportsTalk킹 손아섭 편(52만), NH투자증권×머니코믹스(29만) 순. 반면 재테크 전문 채널 PPL은 대부분 1천~10만 회. 전체 시장도 모두닥 182편(4,228만 회·45억원), 트립닷컴 120편(68억원), 아정당 116편처럼 앱 플랫폼이 예능·생활 채널에 '물량 상시 PPL'을 돌린다.",
      "so": "신규·후발 브랜드는 ① 예능·라이프 채널 1~2편으로 인지 도달 + ② 재테크 채널 시리즈로 전환 설명을 나누는 2단 구조가 효율적이다. 금융 카테고리 랭킹만 보면 이 예능형 집행이 빠지니 브랜드명 검색으로 따로 추적한다.",
-     "links": [
-      {
-       "t": "PPL 랭킹",
-       "u": "https://www.ugwanggi.com/ranking/ppl"
-      }
-     ]
+     "links": []
     },
     {
      "title": "토스는 PPL 0건, 마이보험체크는 경제 채널 상시 삽입",
      "text": "토스·토스증권은 30일 유광기 PPL 검색에 협찬 영상이 잡히지 않았다. 삼성증권·신한투자증권도 금융 랭킹에 없다. 반면 보험 비교 앱 마이보험체크는 97편·예상 23억원으로 전체 지출 4위이며, 시동위키 같은 경제 해설 채널에 반복 삽입된다.",
      "so": "대형 증권사 상당수가 유튜브 PPL을 비우고 있어 '증권사 크리에이터 협업' 자리는 아직 키움·한투 정도만 점유한 상태. 반대로 경제 채널 시청자는 이미 보험 비교 광고에 반복 노출 중이라, 같은 채널에선 피로도를 감안해야 한다.",
-     "links": [
-      {
-       "t": "유튜브 PPL 검색",
-       "u": "https://www.ugwanggi.com/search/ppl"
-      }
-     ]
+     "links": []
     }
    ],
-   "rankNote": "· 30일 합산 조회수 (뷰티 제외)",
+   "rankNote": "· 30일 합산 조회수",
    "ranking": [
     {
      "rank": 1,
@@ -3826,8 +3787,7 @@
      "cat": "의료 플랫폼",
      "videos": 182,
      "views": 42280000,
-     "spend": "45억원",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "45억원"
     },
     {
      "rank": 2,
@@ -3835,8 +3795,7 @@
      "cat": "생활 비교 플랫폼",
      "videos": 116,
      "views": 29250000,
-     "spend": "33억원",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "33억원"
     },
     {
      "rank": 3,
@@ -3844,32 +3803,28 @@
      "cat": "여행",
      "videos": 120,
      "views": 20220000,
-     "spend": "68억원(지출 1위)",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "68억원(지출 1위)"
     },
     {
      "rank": 4,
      "brand": "미닉스",
      "cat": "가전",
      "videos": 35,
-     "views": 15570000,
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "views": 15570000
     },
     {
      "rank": 5,
      "brand": "위프",
      "cat": "기타",
      "videos": 61,
-     "views": 13610000,
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "views": 13610000
     },
     {
      "rank": 6,
      "brand": "해시박스 몬스터",
      "cat": "기타",
      "videos": 21,
-     "views": 12100000,
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "views": 12100000
     },
     {
      "rank": 7,
@@ -3878,8 +3833,7 @@
      "fin": true,
      "videos": 16,
      "views": 3370000,
-     "spend": "16억원",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "16억원"
     }
    ],
    "finRankNote": "· 주식·투자 + 경제·경영 카테고리, 30일 합산 조회수",
@@ -3891,8 +3845,7 @@
      "fin": true,
      "videos": 16,
      "views": 3370000,
-     "spend": "16억원",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "16억원"
     },
     {
      "rank": 2,
@@ -3901,8 +3854,7 @@
      "fin": true,
      "videos": 9,
      "views": 1000000,
-     "spend": "1억원",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "1억원"
     },
     {
      "rank": 3,
@@ -3911,8 +3863,7 @@
      "fin": true,
      "videos": 1,
      "views": 750000,
-     "spend": "1억원",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "1억원"
     },
     {
      "rank": 4,
@@ -3921,8 +3872,7 @@
      "fin": true,
      "videos": 2,
      "views": 590000,
-     "spend": "2천만원",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "2천만원"
     },
     {
      "rank": 5,
@@ -3931,8 +3881,7 @@
      "fin": true,
      "videos": 9,
      "views": 420000,
-     "spend": "2억원",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "2억원"
     },
     {
      "rank": 6,
@@ -3941,8 +3890,7 @@
      "fin": true,
      "videos": 10,
      "views": 300000,
-     "spend": "8천만원",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "8천만원"
     },
     {
      "rank": 7,
@@ -3951,8 +3899,7 @@
      "fin": true,
      "videos": 6,
      "views": 210000,
-     "spend": "8천만원",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "8천만원"
     },
     {
      "rank": 8,
@@ -3961,8 +3908,7 @@
      "fin": true,
      "videos": 3,
      "views": 200000,
-     "spend": "1천만원",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "1천만원"
     },
     {
      "rank": 9,
@@ -3971,8 +3917,7 @@
      "fin": true,
      "videos": 6,
      "views": 19000,
-     "spend": "7천만원",
-     "u": "https://www.ugwanggi.com/ranking/ppl"
+     "spend": "7천만원"
     }
    ],
    "finance": [
@@ -4175,9 +4120,9 @@
     "title": "결산 다음은 유형 진단과 루틴 고정",
     "stage": "확산",
     "cats": [
-     "플랫폼·테크",
+     "플랫폼·테크·모빌리티",
      "F&B·유통",
-     "뷰티·패션",
+     "뷰티·패션·여행",
      "금융"
     ],
     "brands": [
@@ -4213,7 +4158,7 @@
     "stage": "주류",
     "cats": [
      "F&B·유통",
-     "뷰티·패션",
+     "뷰티·패션·여행",
      "금융"
     ],
     "brands": [
@@ -4248,8 +4193,7 @@
     "title": "IP와 아카이브를 소유 가능한 오브제로",
     "stage": "확산",
     "cats": [
-     "뷰티·패션",
-     "모빌리티·여행",
+     "뷰티·패션·여행",
      "F&B·유통",
      "금융"
     ],
@@ -4304,56 +4248,56 @@
     "u": "https://www.instagram.com/p/Dg9a5nVBQwD/"
    },
    {
-    "cat": "뷰티·패션",
+    "cat": "뷰티·패션·여행",
     "brand": "무신사",
     "what": "VIBY 협업 좋아요 1,140, 엣지러너 컬렉션, 한·일 방한템 비교",
     "why": "협업과 비교 퀴즈 분리 운영",
     "u": "https://www.instagram.com/p/Dg858MsoJkD/"
    },
    {
-    "cat": "뷰티·패션",
+    "cat": "뷰티·패션·여행",
     "brand": "29CM",
     "what": "말버릇 2,700 유지 + 홈캉스 원마일웨어",
     "why": "집콕 연말 큐레이션",
     "u": "https://www.instagram.com/p/Dg9jNszI073/"
    },
    {
-    "cat": "뷰티·패션",
+    "cat": "뷰티·패션·여행",
     "brand": "젠틀몬스터",
     "what": "인텔리전트 아이웨어 좋아요 8,970",
     "why": "패션 업종 1위 유지",
     "u": "https://www.instagram.com/p/Dg8vzlIkzZx/"
    },
    {
-    "cat": "플랫폼·테크",
+    "cat": "플랫폼·테크·모빌리티",
     "brand": "네이버",
     "what": "의지박약 유형별 다이어리 활용법",
     "why": "반응은 낮지만(24) 유형 진단 포맷 신호",
     "u": "https://www.instagram.com/reel/Dg9qFw3Pdgd/"
    },
    {
-    "cat": "플랫폼·테크",
+    "cat": "플랫폼·테크·모빌리티",
     "brand": "당근",
     "what": "올해의 이웃 결산, 산타지도 데이터",
     "why": "지역 데이터를 개인 기록으로 번역",
     "u": "https://www.instagram.com/p/Dg9gD_0o22o/"
    },
    {
-    "cat": "플랫폼·테크",
+    "cat": "플랫폼·테크·모빌리티",
     "brand": "삼성전자",
     "what": "아트스토어·The Frame을 취향 공간으로",
     "why": "사양 대신 취향",
     "u": "https://www.instagram.com/reel/Dg61k9DqDGq/"
    },
    {
-    "cat": "모빌리티·여행",
+    "cat": "뷰티·패션·여행",
     "brand": "대한항공",
     "what": "종합 점검 비행 6,027, 유니폼 피규어 1,830",
     "why": "신뢰 증명과 헤리티지 오브제 동시 작동",
     "u": "https://www.instagram.com/reel/Dg7CzySSAkY/"
    },
    {
-    "cat": "모빌리티·여행",
+    "cat": "뷰티·패션·여행",
     "brand": "야놀자(NOL)",
     "what": "겨울 제철 놀거리 NOLDAY 큐레이션",
     "why": "시즌 여행 수요",
@@ -4487,7 +4431,7 @@
    },
    {
     "acct": "@gentlemonster",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "2026-12-15 01:31",
     "likes": 8970,
@@ -4498,7 +4442,7 @@
    },
    {
     "acct": "@koreanair",
-    "sector": "모빌리티·여행",
+    "sector": "뷰티·패션·여행",
     "fmt": "릴스",
     "time": "2026-12-14 09:39",
     "likes": 6027,
@@ -4509,7 +4453,7 @@
    },
    {
     "acct": "@29cm.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "2026-12-13 11:01",
     "likes": 2700,
@@ -4520,7 +4464,7 @@
    },
    {
     "acct": "@koreanair",
-    "sector": "모빌리티·여행",
+    "sector": "뷰티·패션·여행",
     "fmt": "릴스",
     "time": "2026-12-15 02:00",
     "likes": 1830,
@@ -4531,7 +4475,7 @@
    },
    {
     "acct": "@musinsa.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "2026-12-15 03:00",
     "likes": 1140,
@@ -4542,7 +4486,7 @@
    },
    {
     "acct": "@29cm.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "2026-12-14 03:00",
     "likes": 1078,
@@ -4575,7 +4519,7 @@
    },
    {
     "acct": "@nol.always",
-    "sector": "모빌리티·여행",
+    "sector": "뷰티·패션·여행",
     "fmt": "릴스",
     "time": "2026-12-15 08:49",
     "likes": 723,
@@ -4586,7 +4530,7 @@
    },
    {
     "acct": "@29cm.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "릴스",
     "time": "2026-12-14 02:01",
     "likes": 561,
@@ -4619,7 +4563,7 @@
    },
    {
     "acct": "@musinsa.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "2026-12-14 03:00",
     "likes": 402,
@@ -4641,7 +4585,7 @@
    },
    {
     "acct": "@musinsa.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "2026-12-14 12:00",
     "likes": 352,
@@ -4674,7 +4618,7 @@
    },
    {
     "acct": "@musinsa.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "릴스",
     "time": "2026-12-15 11:00",
     "likes": 277,
@@ -4685,7 +4629,7 @@
    },
    {
     "acct": "@naver_official",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "릴스",
     "time": "2026-12-14 11:03",
     "likes": 272,
@@ -4718,7 +4662,7 @@
    },
    {
     "acct": "@musinsa.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "2026-12-14 11:11",
     "likes": 201,
@@ -4751,7 +4695,7 @@
    },
    {
     "acct": "@samsungkorea",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "릴스",
     "time": "2026-12-14 07:44",
     "likes": 164,
@@ -4762,7 +4706,7 @@
    },
    {
     "acct": "@musinsa.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "2026-12-15 08:00",
     "likes": 159,
@@ -4784,7 +4728,7 @@
    },
    {
     "acct": "@29cm.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "2026-12-15 09:00",
     "likes": 130,
@@ -4828,7 +4772,7 @@
    },
    {
     "acct": "@samsungkorea",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "릴스",
     "time": "2026-12-14 07:36",
     "likes": 105,
@@ -4850,7 +4794,7 @@
    },
    {
     "acct": "@daangn",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "캐러셀",
     "time": "2026-12-14 07:24",
     "likes": 96,
@@ -4861,7 +4805,7 @@
    },
    {
     "acct": "@29cm.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "2026-12-15 07:01",
     "likes": 65,
@@ -4927,7 +4871,7 @@
    },
    {
     "acct": "@daangn",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "캐러셀",
     "time": "2026-12-15 08:33",
     "likes": 33,
@@ -4938,7 +4882,7 @@
    },
    {
     "acct": "@naver_official",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "릴스",
     "time": "2026-12-15 10:00",
     "likes": 24,
@@ -5471,8 +5415,8 @@
     "stage": "주류",
     "cats": [
      "엔터·콘텐츠",
-     "플랫폼·테크",
-     "뷰티·패션",
+     "플랫폼·테크·모빌리티",
+     "뷰티·패션·여행",
      "F&B·유통"
     ],
     "brands": [
@@ -5504,8 +5448,7 @@
     "stage": "주류",
     "cats": [
      "F&B·유통",
-     "뷰티·패션",
-     "모빌리티·여행",
+     "뷰티·패션·여행",
      "금융"
     ],
     "brands": [
@@ -5536,8 +5479,8 @@
     "title": "AI를 기능이 아니라 생활 장면으로",
     "stage": "확산",
     "cats": [
-     "뷰티·패션",
-     "플랫폼·테크",
+     "뷰티·패션·여행",
+     "플랫폼·테크·모빌리티",
      "금융"
     ],
     "brands": [
@@ -5581,53 +5524,53 @@
     "u": "https://www.instagram.com/p/Dg7FHOnE3uQ/"
    },
    {
-    "cat": "뷰티·패션",
+    "cat": "뷰티·패션·여행",
     "brand": "29CM",
     "what": "새해 말버릇, 스니커즈 결산, 동료 선물 이벤트",
     "why": "저장·댓글·선물 행동을 나눠 설계",
     "u": "https://www.instagram.com/p/Dg4neJpjLF0/"
    },
    {
-    "cat": "뷰티·패션",
+    "cat": "뷰티·패션·여행",
     "brand": "무신사",
     "what": "한일 패션 비교·남매 조합 맞히기 퀴즈",
     "why": "정답 공개를 미뤄 댓글 유도",
     "u": "https://www.instagram.com/p/Dg33ORKoLak/"
    },
    {
-    "cat": "뷰티·패션",
+    "cat": "뷰티·패션·여행",
     "brand": "젠틀몬스터",
     "what": "인텔리전트 아이웨어를 패션 아이템으로 먼저",
     "u": "https://www.instagram.com/p/Dg8vzlIkzZx/"
    },
    {
-    "cat": "플랫폼·테크",
+    "cat": "플랫폼·테크·모빌리티",
     "brand": "당근",
     "what": "산타알바 산타지도, 올해의 이웃",
     "why": "지역 데이터를 개인 연말 기록으로",
     "u": "https://www.instagram.com/p/Dg9gD_0o22o/"
    },
    {
-    "cat": "플랫폼·테크",
+    "cat": "플랫폼·테크·모빌리티",
     "brand": "네이버",
     "what": "THE SIX 선수 인터뷰로 행사 홍보를 인물 질문 콘텐츠로",
     "u": "https://www.instagram.com/reel/Dg7MF4XSP3w/"
    },
    {
-    "cat": "플랫폼·테크",
+    "cat": "플랫폼·테크·모빌리티",
     "brand": "삼성전자",
     "what": "아트스토어·The Frame을 취향 공간으로",
     "u": "https://www.instagram.com/reel/Dg61k9DqDGq/"
    },
    {
-    "cat": "모빌리티·여행",
+    "cat": "뷰티·패션·여행",
     "brand": "대한항공",
     "what": "아시아나와 종합 점검 비행을 안전 훈련 장면으로 공개",
     "why": "통합 이후 신뢰를 행동으로 증명",
     "u": "https://www.instagram.com/reel/Dg7CzySSAkY/"
    },
    {
-    "cat": "모빌리티·여행",
+    "cat": "뷰티·패션·여행",
     "brand": "대한항공",
     "what": "11가지 유니폼 변천 피규어 + PICK 질문",
     "why": "헤리티지를 참여형으로",
@@ -5701,7 +5644,7 @@
   "score": [
    {
     "acct": "@gentlemonster",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "12-15 01:31",
     "likes": 4703,
@@ -5711,7 +5654,7 @@
    },
    {
     "acct": "@koreanair",
-    "sector": "모빌리티·여행",
+    "sector": "뷰티·패션·여행",
     "fmt": "릴스",
     "time": "12-14 09:39",
     "likes": 4241,
@@ -5731,7 +5674,7 @@
    },
    {
     "acct": "@29cm.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "12-13 11:01",
     "likes": 2623,
@@ -5741,7 +5684,7 @@
    },
    {
     "acct": "@koreanair",
-    "sector": "모빌리티·여행",
+    "sector": "뷰티·패션·여행",
     "fmt": "릴스",
     "time": "12-15 02:00",
     "likes": 1361,
@@ -5751,7 +5694,7 @@
    },
    {
     "acct": "@29cm.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "12-14 03:00",
     "likes": 1005,
@@ -5761,7 +5704,7 @@
    },
    {
     "acct": "@musinsa.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "12-13 08:00",
     "likes": 888,
@@ -5771,7 +5714,7 @@
    },
    {
     "acct": "@musinsa.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "캐러셀",
     "time": "12-13 04:00",
     "likes": 836,
@@ -5791,7 +5734,7 @@
    },
    {
     "acct": "@29cm.official",
-    "sector": "뷰티·패션",
+    "sector": "뷰티·패션·여행",
     "fmt": "릴스",
     "time": "12-14 02:01",
     "likes": 529,
@@ -5871,7 +5814,7 @@
    },
    {
     "acct": "@naver_official",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "릴스",
     "time": "12-14 11:03",
     "likes": 193,
@@ -5891,7 +5834,7 @@
    },
    {
     "acct": "@samsungkorea",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "릴스",
     "time": "12-14 07:44",
     "likes": 150,
@@ -5901,7 +5844,7 @@
    },
    {
     "acct": "@daangn",
-    "sector": "플랫폼·테크",
+    "sector": "플랫폼·테크·모빌리티",
     "fmt": "캐러셀",
     "time": "12-14 07:24",
     "likes": 91,

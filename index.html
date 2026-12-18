@@ -540,10 +540,12 @@ function watchBody(d){
   const FOL={};(d.followers?.rows||[]).forEach(r=>{if(r.acct)FOL[String(r.acct).toLowerCase()]=num(r.n)});
   const fol=a=>FOL[String(a||'').toLowerCase()]||0;
   const pair=s=>{const m=String(s??'').split('/').map(x=>num(x));return {l:m[0]||0,c:m[1]||0}};
-  const SECN=(c,a)=>{c=String(c||'');if(/gmarket|지마켓|g마켓/i.test(String(a||'')))return 'F&B·유통';return ({'외식·커피':'F&B·유통','테마파크·영화관':'엔터·콘텐츠','패션·리테일':'뷰티·패션','패션':'뷰티·패션','리테일':'F&B·유통','유통':'F&B·유통'})[c]||c};
+  const SECN=(c,a)=>{c=String(c||'');a=String(a||'');if(/gmarket|지마켓|g마켓|oliveyoung|올리브영|ikea|이케아|다비치/i.test(a))return 'F&B·유통';if(/minumsa|민음사|kyobo|교보|yes24|예스24|munhakdongne|문학동네|booksmuze|무제|safehouse|안전가옥|oimu|오이뮤/i.test(a))return '엔터·콘텐츠';if(/switzen|스위첸|samsungcnt|삼성물산/i.test(a))return '플랫폼·테크·모빌리티';if(c==='모빌리티·여행')return /hyundai_kor|현대자동차|kia\.kor|기아|gscaltex|GS칼텍스/i.test(a)?'플랫폼·테크·모빌리티':'뷰티·패션·여행';return ({'외식·커피':'F&B·유통','유통':'F&B·유통','리테일':'F&B·유통','패션·리테일':'뷰티·패션·여행','패션':'뷰티·패션·여행','뷰티·패션':'뷰티·패션·여행','플랫폼·테크':'플랫폼·테크·모빌리티','테마파크·영화관':'엔터·콘텐츠','문화·공공':'정부·공공'})[c]||c};
+  const NOUG=L=>(L||[]).filter(x=>x&&x.u&&!/ugwanggi\.com/i.test(x.u));
   const SW=(labels,items)=>`<div class="swp"><div class="swc">${labels.map((l,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${esc(l)}</button>`).join('')}</div><div class="swr">${items.map(x=>`<div class="swi">${x}</div>`).join('')}</div></div>`;
   const FINRE=/금융|증권|은행|카드|토스|페이|뱅크|코인|업비트|빗썸|보험|자산운용|키움|미래에셋|한국투자|NH투자/;
   if(d.scope?.length) h+=`<div class="note">${d.scope.map(esc).join('<br>')}</div>`;
+  if(d.added?.length){const g={};d.added.forEach(x=>{const k=x.src||'기타';(g[k]=g[k]||[]).push(x)});h+=`<details class="fl"><summary>오늘 신규 편입 ${d.added.length}개 브랜드 · 매거진 언급 기준</summary>${Object.entries(g).map(([k,a])=>`<p class="org" style="margin:8px 0 4px">${esc(k)} ${a.length}</p><div class="bchips">${a.map(x=>`<span class="bc">${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(x.brand)}</a>`:esc(x.brand)}</span>`).join('')}</div>`).join('')}</details>`;}
   // 1 오늘의 한 장면
   if(d.scene) h+=H('오늘의 한 장면')+`<div class="concl"><span>관찰</span>${esc(d.scene.text)}${d.scene.links?.length?`<p class="rf">${lks(d.scene.links)}</p>`:''}</div>${d.scene.sowhat?`<div class="sowhat"><span>그래서 우리는</span>${esc(d.scene.sowhat)}</div>`:''}`;
   // 2 메가 트렌드
@@ -557,12 +559,13 @@ function watchBody(d){
   // 5 유튜브 PPL 인사이트 (전체 → 금융 순)
   if(d.ppl&&(d.ppl.insights?.length||d.ppl.ranking?.length||d.ppl.finRank?.length||d.ppl.finance?.length)){const p=d.ppl;
     h+=H('유튜브 PPL 인사이트',`유광기 ${esc(p.basis||'')}${p.asof?` · ${esc(p.asof)} 기준`:''}`);
+    h+=`<p class="cap" style="margin:0 0 8px">출처는 유광기 PPL 랭킹·검색(로그인 전용 화면이라 원문 링크는 달지 않음). 영상 링크는 유튜브 원본으로 연결.</p>`;
     const isF=x=>x.fin!=null?!!x.fin:FINRE.test(String(x.title||''));
-    const card=x=>`<article class="cd"><div class="nm">${esc(x.title)}</div><div class="tx">${esc(x.text)}</div>${x.so?`<div class="why"><b>그래서</b>${esc(x.so)}</div>`:''}<div class="rf">${lks(x.links)}</div></article>`;
+    const card=x=>`<article class="cd"><div class="nm">${esc(x.title)}</div><div class="tx">${esc(x.text)}</div>${x.so?`<div class="why"><b>그래서</b>${esc(x.so)}</div>`:''}${NOUG(x.links).length?`<div class="rf">${lks(NOUG(x.links))}</div>`:''}</article>`;
     const gI=(p.insights||[]).filter(x=>!isF(x)),fI=(p.insights||[]).filter(isF);
     if(gI.length) h+=`<p class="org" style="margin:4px 0 6px">전체 시장</p><div class="cards">${gI.map(card).join('')}</div>`;
     if(fI.length) h+=`<p class="org" style="margin:14px 0 6px">금융권</p><div class="cards">${fI.map(card).join('')}</div>`;
-    const rk=L=>{L=L.slice(0,10);const mx=Math.max(...L.map(r=>num(r.views)||num(r.videos)),1);return `<div class="rkl">${L.map((r,i)=>{const v=num(r.views)||num(r.videos);const nm=r.u?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.brand)}</a>`:esc(r.brand);return `<div class="rk" style="--w:${Math.max(3,v/mx*100).toFixed(1)}%"><span class="rk-n">${esc(r.rank??i+1)}</span><span class="rk-b">${nm}${r.fin?' <i>금융</i>':''}<small>${[r.cat,r.videos?`${fmt(r.videos)}편`:'',r.spend?`예상 ${r.spend}`:''].filter(Boolean).map(esc).join(' · ')}</small></span><span class="rk-v">${r.views?fmtK(r.views):fmt(r.videos)}</span></div>`}).join('')}</div>`};
+    const rk=L=>{L=L.slice(0,10);const mx=Math.max(...L.map(r=>num(r.views)||num(r.videos)),1);return `<div class="rkl">${L.map((r,i)=>{const v=num(r.views)||num(r.videos);const ru=r.u&&!/ugwanggi\.com/i.test(r.u)?r.u:'';const nm=ru?`<a href="${esc(ru)}" target="_blank" rel="noopener">${esc(r.brand)}</a>`:esc(r.brand);return `<div class="rk" style="--w:${Math.max(3,v/mx*100).toFixed(1)}%"><span class="rk-n">${esc(r.rank??i+1)}</span><span class="rk-b">${nm}${r.fin?' <i>금융</i>':''}<small>${[r.cat,r.videos?`${fmt(r.videos)}편`:'',r.spend?`예상 ${r.spend}`:''].filter(Boolean).map(esc).join(' · ')}</small></span><span class="rk-v">${r.views?fmtK(r.views):fmt(r.videos)}</span></div>`}).join('')}</div>`};
     const tabs=[];if(p.ranking?.length)tabs.push(['a','전체 TOP '+Math.min(10,p.ranking.length),rk(p.ranking),p.rankNote]);if(p.finRank?.length)tabs.push(['f','금융 TOP '+Math.min(10,p.finRank.length),rk(p.finRank),p.finRankNote]);
     if(tabs.length) h+=`<div class="bwrap" style="margin-top:14px"><div class="btab" role="group" aria-label="PPL 랭킹">${tabs.map((t,i)=>`<button data-v="${t[0]}" aria-pressed="${i===0}">${t[1]}</button>`).join('')}</div>${tabs.map((t,i)=>`<div class="bv" data-v="${t[0]}"${i?' hidden':''}>${t[2]}${t[3]?`<p class="cap">${esc(String(t[3]).replace(/^·\s*/,''))}</p>`:''}</div>`).join('')}</div>`;
     if(p.finance?.length){
@@ -603,9 +606,11 @@ function watchBody(d){
   if(d.signals?.length) h+=H('콘텐츠 포맷 트렌드','브랜드 계정에서 반복된 형식')+`<ul class="li">${d.signals.map(x=>`<li><b>${esc(x.name)}</b> — ${esc(x.text)} <span class="rf">${lks(x.links)}</span></li>`).join('')}</ul>`;
   // 11 반응 지속력 (TOP 5)
   if(d.update?.length){
-    const U=d.update.map(u=>{const a=pair(u.prev),b=pair(u.now);const g=a.l?(b.l-a.l)/a.l*100:0;return {...u,a,b,g,dl:b.l-a.l,dc:b.c-a.c}}).sort((x,y)=>y.g-x.g).slice(0,5);
+    const U=d.update.map(u=>{const a=pair(u.prev),b=pair(u.now);const g=a.l?(b.l-a.l)/a.l*100:0;return {...u,a,b,g,dl:b.l-a.l,dc:b.c-a.c}}).sort((x,y)=>y.g-x.g).slice(0,10);
     const tag=g=>g>=15?['up','계속 퍼지는 중']:g>=5?['mid','완만한 성장']:['flat','반응 마무리'];
-    h+=H('반응 지속력 (D+1)',d.updateBasis?esc(d.updateBasis):'하루 사이 좋아요 증가율 TOP 5')+`<div class="pers">${U.map(u=>{const [c,l]=tag(u.g);return `<div class="per"><div class="pe-a"><b>${esc(u.acct)}</b> ${esc(u.post)} ${lk(u.u,'링크')}<div class="pe-m">좋아요 ${u.a.l.toLocaleString('ko-KR')} → ${u.b.l.toLocaleString('ko-KR')} · 댓글 +${u.dc.toLocaleString('ko-KR')}${u.b.c>u.b.l?' · <b class="pe-c">참여형</b>':''}</div></div><div class="pe-v"><span class="pe-t ${c}">${l}</span><b>+${u.g.toFixed(1)}%</b></div></div>`}).join('')}</div>${d.updateNote?`<p class="chg" style="margin-top:10px">${esc(d.updateNote)}</p>`:''}`;
+    const one=(u,i)=>{const [c,l]=tag(u.g);return `<div class="per"><div class="pe-a"><b>${i+1}. ${esc(u.acct)}</b> ${esc(u.post)} ${lk(u.u,'링크')}<div class="pe-m">좋아요 ${u.a.l.toLocaleString('ko-KR')} → ${u.b.l.toLocaleString('ko-KR')} · 댓글 +${u.dc.toLocaleString('ko-KR')}${u.b.c>u.b.l?' · <b class="pe-c">참여형</b>':''}</div></div><div class="pe-v"><span class="pe-t ${c}">${l}</span><b>+${u.g.toFixed(1)}%</b></div></div>`};
+    const pages=[];for(let i=0;i<U.length;i+=5)pages.push(U.slice(i,i+5));
+    h+=H('반응 지속력 (D+1)',d.updateBasis?esc(d.updateBasis):`하루 사이 좋아요 증가율 순 ${U.length}건`)+(pages.length>1?SW(pages.map((_,i)=>`${i*5+1}~${Math.min(U.length,i*5+5)}위`),pages.map((pg,pi)=>`<div class="pers">${pg.map((u,k)=>one(u,pi*5+k)).join('')}</div>`)):`<div class="pers">${U.map(one).join('')}</div>`)+(d.updateNote?`<p class="chg" style="margin-top:10px">${esc(d.updateNote)}</p>`:'');
   }
   if(d.nonfin?.length) h+=H('비금융 브랜드 이슈','라이프스타일·플랫폼 대형 브랜드')+table(['브랜드','무슨 일','왜 볼 만한가'],d.nonfin.map(t=>[`<b>${esc(t.brand)}</b>`,`${esc(t.what)} ${lk(t.u,'링크')}`,esc(t.why)]));
   // 12 우리 피드에 적용 (압축)
