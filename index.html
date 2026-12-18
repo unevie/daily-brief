@@ -509,7 +509,7 @@ function watchBody(d){
     if(p.finRank?.length) h+=rk(p.finRank,`금융 PPL 후원사 랭킹 ${esc(p.finRankNote||'')}`);
     if(p.finance?.length){
       const bc={};p.finance.forEach(f=>bc[f.brand]=(bc[f.brand]||0)+1);
-      h+=`<p class="org" style="margin:16px 0 6px">금융권 PPL 트래커 · ${Object.keys(bc).length}개 브랜드 ${p.finance.length}건</p><div class="bchips" style="margin-bottom:8px">${Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([b,n])=>`<span class="bc">${esc(b)} ${n}</span>`).join('')}</div>`+table(['브랜드','크리에이터·영상','조회수·게시','메시지·CTA'],p.finance.map(f=>[`<b>${esc(f.brand)}</b>`,`${esc(f.channel)} — ${esc(f.title)} ${lk(f.u,'영상')}`,`${f.views?fmtK(f.views):'미확인'} · ${esc(f.date||'')}${f.fmt?` · ${esc(f.fmt)}`:''}`,esc(f.msg||'')]));
+      h+=`<p class="org" style="margin:16px 0 6px">금융권 PPL 트래커 · ${Object.keys(bc).length}개 브랜드 ${p.finance.length}건</p><div class="bchips" style="margin-bottom:8px">${Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([b,n])=>`<span class="bc">${esc(b)} ${n}</span>`).join('')}</div>`+table(['브랜드','영상','조회·게시','메시지'],p.finance.map(f=>[`<b>${esc(f.brand)}</b>`,`${esc(f.channel)} — ${esc(f.title)} ${lk(f.u,'영상')}`,`${f.views?fmtK(f.views):'미확인'} · ${esc(f.date||'')}${f.fmt?` · ${esc(f.fmt)}`:''}`,esc(f.msg||'')]));
       if(p.financeNote) h+=`<p class="chg" style="margin-top:10px">${esc(p.financeNote)}</p>`;}
     if(p.checks?.length) h+=`<ul class="chk">${p.checks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   }
