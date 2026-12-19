@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>데일리 브리핑</title>
-<meta name="description" content="데일리 트렌드 브리핑과 데일리 뉴스·경제 브리핑을 한 앱에서 보는 웹앱">
+<meta name="description" content="데일리 트렌드 리포트·브랜드 워치·SNS 레이더·뉴스·경제 브리핑을 한 앱에서 보는 웹앱">
 <meta name="theme-color" content="#14532d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -625,7 +625,7 @@ const snsBody=d=>(d.kind||KIND)==='watch'?watchBody(d):radarBody(d);
 const snsLead=d=>(d.oneLine?.title)||(d.scene?.text)||'';
 document.addEventListener('click',e=>{const b=e.target.closest('.mtab');if(!b)return;const w=b.parentElement;w.querySelectorAll('.mtab').forEach(x=>x.setAttribute('aria-selected',x===b));w.nextElementSibling.querySelectorAll('.mpane').forEach(x=>x.hidden=x.dataset.i!==b.dataset.i)});
 return {body:snsBody,lead:snsLead};})();
-const DATA={trend:[],news:[],radar:[],watch:[]};const NAME={trend:'데일리 트렌드 브리핑',news:'데일리 뉴스·경제 브리핑',radar:'SNS 바이럴 레이더',watch:'브랜드 워치'};
+const DATA={trend:[],news:[],radar:[],watch:[]};const NAME={trend:'데일리 트렌드 리포트',news:'데일리 뉴스·경제 브리핑',radar:'데일리 SNS 레이더',watch:'데일리 브랜드 워치'};
 const PFX={trend:'t-',news:'n-',radar:'r-',watch:'w-'};
 let arcKind='trend';
 const head=(d,kind)=>`<div class="trow"><h2 class="t">${esc(d.label)}</h2>${url(d.docsUrl)?`<a class="btn" href="${esc(d.docsUrl)}" target="_blank" rel="noopener">Docs 보기</a>`:''}</div><div class="by">${esc((d.byline||'').replace(d.label||'','').replace(/^[\s·]+/,''))}</div>`;
