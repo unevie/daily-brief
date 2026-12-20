@@ -628,7 +628,8 @@ return {body:snsBody,lead:snsLead};})();
 const DATA={trend:[],news:[],radar:[],watch:[]};const NAME={trend:'데일리 트렌드 리포트',news:'데일리 뉴스·경제 브리핑',radar:'데일리 SNS 레이더',watch:'데일리 브랜드 워치'};
 const PFX={trend:'t-',news:'n-',radar:'r-',watch:'w-'};
 let arcKind='trend';
-const head=(d,kind)=>`<div class="trow"><h2 class="t">${esc(d.label)}</h2>${url(d.docsUrl)?`<a class="btn" href="${esc(d.docsUrl)}" target="_blank" rel="noopener">Docs 보기</a>`:''}</div><div class="by">${esc((d.byline||'').replace(d.label||'','').replace(/^[\s·]+/,''))}</div>`;
+const LB=d=>{const t=String(d?.label||'').replace(/^.*\| /,'');return d?.kind==='weekly'?'위클리 · '+t:t};
+const head=(d,kind)=>`<div class="trow"><h2 class="t">${esc(LB(d))}</h2></div><div class="by">${esc((d.byline||'').replace(d.label||'','').replace(/^[\s·]+/,''))}</div>`;
 
 function trendBody(d){
   const g=d.glance,w=d.kind==='weekly';let h='',k=0;
@@ -654,7 +655,7 @@ function trendBody(d){
   if(d.numbers?.length) h+=H(`숫자로 보는 ${w?'이번 주':'오늘'}`)+table(['숫자','의미','출처'],d.numbers.map(t=>[`<b>${esc(t.num)}</b>`,esc(t.mean),esc(t.src)]));
   if(d.actions&&(d.actions.line||d.actions.ideas?.length)) h+=H('오늘 바로 써먹기')+`<div class="act">${d.actions.line?`<p class="al"><span>회의에서 한마디</span>${esc(d.actions.line)}</p>`:''}${(d.actions.ideas||[]).length?`<ol class="ai">${d.actions.ideas.map(t=>`<li><b>${esc(t.idea)}</b><span class="am">${esc(t.basis||'')}${t.effort?` · 난이도 ${esc(t.effort)}`:''}</span></li>`).join('')}</ol>`:''}</div>`;
   if(d.letters?.length) h+=H('뉴스레터별 요약')+`<div class="nl">${d.letters.map(l=>`<b>${esc(l.name)} — ${esc(l.subject)}</b><ul>${(l.bullets||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="src">${refs(l.refs)}</div>`).join('')}</div>`;
-  if(!d.top?.length&&!g) h+=`<p class="note">이 호는 요약만 옮겨 두었습니다. 그림과 표를 포함한 전체 내용은 Docs 보기로 여세요.</p>`;
+  if(!d.top?.length&&!g) h+=`<p class="note">이 호는 요약만 옮겨 두었습니다.${url(d.docsUrl)?` <a href="${esc(d.docsUrl)}" target="_blank" rel="noopener">전체 문서 열기</a>`:''}</p>`;
   return h;
 }
 function trend(d){return head(d)+trendBody(d);}
@@ -680,7 +681,7 @@ function news(d){
 function archive(){
   const q=($('#q')?.value||'').trim().toLowerCase();
   const list=DATA[arcKind].filter(d=>!q||JSON.stringify(d).toLowerCase().includes(q));
-  return list.length?list.map(d=>`<button class="it" data-k="${arcKind}" data-d="${esc(d.id)}"><div class="d">${esc(d.label)}${d.kind==='weekly'?'<span class="k">위클리</span>':''}</div><div class="s">${esc(((arcKind==='radar'||arcKind==='watch')?SNS.lead(d):(d.summary?.[0]||'')).replace(/\*\*/g,''))}</div></button>`).join(''):'<p class="empty">조건에 맞는 호가 없어요.</p>';
+  return list.length?list.map(d=>`<button class="it" data-k="${arcKind}" data-d="${esc(d.id)}"><div class="d">${esc(String(d.label||'').replace(/^.*\| /,''))}${d.kind==='weekly'?'<span class="k">위클리</span>':''}</div><div class="s">${esc(((arcKind==='radar'||arcKind==='watch')?SNS.lead(d):(d.summary?.[0]||'')).replace(/\*\*/g,''))}</div></button>`).join(''):'<p class="empty">조건에 맞는 호가 없어요.</p>';
 }
 function route(keep){
   const h=location.hash.slice(1)||'trend';
@@ -704,7 +705,7 @@ function route(keep){
   $('#sub').textContent=d?(d===arr[0]?`최신호 ${d.label.replace(/^.*\| /,'')}`:`지난 호 ${d.label.replace(/^.*\| /,'')}`):'저장된 호 없음';
   const back=d&&d!==arr[0]?`<a class="cur" href="#${tab}">← 최신호로</a>`:'';
   let body;
-  if(tab==='sns'||tab==='brand') body=back+(d?`<div class="sns"><h2 class="t">${esc(d.label)}</h2><div class="by">${esc(d.byline||'')}</div>${SNS.body(d)}</div>`:'<p class="empty">아직 저장된 리포트가 없어요.</p>');
+  if(tab==='sns'||tab==='brand') body=back+(d?`<div class="sns"><h2 class="t">${esc(LB(d))}</h2><div class="by">${esc(d.byline||'')}</div>${SNS.body(d)}</div>`:'<p class="empty">아직 저장된 리포트가 없어요.</p>');
   else body=d?(back+(tab==='trend'?trend(d):news(d))):'<p class="empty">아직 저장된 브리핑이 없어요.</p>';
   $('#view').innerHTML=body;
   window.scrollTo(0,typeof keep==='number'?keep:0);
