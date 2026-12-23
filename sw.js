@@ -1,5 +1,5 @@
 // 앱 화면은 캐시 우선, 브리핑 데이터는 네트워크 우선(오프라인이면 마지막 저장본)
-const SHELL = 'brief-shell-v26';
+const SHELL = 'brief-shell-v27';
 const DATA = 'brief-data-v1';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png'];
 
@@ -14,7 +14,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.includes('/data/')) {
+  if (url.pathname.includes('/data/') || url.pathname.endsWith('version.json')) {
     e.respondWith(fetch(e.request).then(r => {
       const copy = r.clone();
       caches.open(DATA).then(c => c.put(e.request, copy));
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match(e.request, {ignoreSearch: true})));
     return;
   }
-  e.respondWith(fetch(e.request).then(r => {
+  e.respondWith(fetch(e.request, {cache: 'no-cache'}).then(r => {
     const copy = r.clone();
     caches.open(SHELL).then(c => c.put(e.request, copy));
     return r;

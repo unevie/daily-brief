@@ -743,7 +743,11 @@ async function load(mode){
     if(p&&p.h===location.hash&&Date.now()-p.t<12*3600e3){route(0);requestAnimationFrame(()=>window.scrollTo(0,p.y));return}}
   route();
 }
-$('#reload').addEventListener('click',()=>load());
+const APPV='v27';
+const checkApp=async(force)=>{try{const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==APPV){const g=await navigator.serviceWorker?.getRegistration?.();if(g)await g.update().catch(()=>{});const ks=await caches?.keys?.()||[];await Promise.all(ks.filter(k=>k.startsWith('brief-shell')).map(k=>caches.delete(k)));location.replace(location.pathname+'?v='+v+location.hash);}}catch(e){}};
+$('#reload').addEventListener('click',()=>{checkApp(true);load();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkApp();});
+checkApp();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load('resume')});
 load('init');
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
