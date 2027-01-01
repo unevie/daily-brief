@@ -590,7 +590,6 @@ function watchBody(d){
     if(rv.moves?.length) h+=`<ul class="rvl">${rv.moves.map(m=>`<li><div class="rv-h${m.v?'':' wr'}"><b>${esc(m.brand)}</b>${m.v?`<strong>${esc(m.v)}</strong><small>${esc(m.k||'')}</small>`:''}${m.ch?`<span class="chip">${esc(m.ch)}</span>`:''}</div><p>${esc(m.what)}${m.links?.length?` <span class="rf">${lks(NOUG(m.links))}</span>`:''}</p>${m.mean?`<p class="to">${esc(m.mean)}</p>`:''}</li>`).join('')}</ul>`;
     if(rv.bench?.length) h+=`<h4>벤치마크 포인트</h4>${rv.bench.map(x=>`<article class="bmk"><b>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.from)}</a>`:esc(x.from)}</b><dl><dt>통한 이유</dt><dd>${esc(x.how)}</dd><dt>가져올 것</dt><dd class="hi">${esc(x.apply)}</dd>${x.avoid?`<dt>피할 것</dt><dd>${esc(x.avoid)}</dd>`:''}</dl></article>`).join('')}`;
     if(rv.watch?.length) h+=`<h4>체크포인트</h4><ul class="cl">${rv.watch.map(x=>`<li>${x.t?`<b>${esc(x.t)}</b>`:''}<p>${esc(x.why||'')}${x.links?.length?` <span class="rf">${lks(NOUG(x.links))}</span>`:''}</p></li>`).join('')}</ul>`;
-    if(rv.market?.length) h+=`<div class="note" style="margin-top:12px"><b>전체 PPL 시장</b> ${rv.market.map(esc).join('<br>')}</div>`;
     const F=(P.finance||[]).filter(f=>f.u&&!/미확인/.test(f.channel||'미확인')).sort((a,b)=>num(b.views)-num(a.views));
     if(F.length||d.finance?.length) h+=`<details class="fl"><summary>근거 자료: PPL 영상 ${F.length} · 게시물 ${d.finance?.length||0}</summary><ul class="cl">${F.map(f=>`<li><b>${esc(f.brand)}</b> ${lk(f.u,/미확인/.test(f.title||'미확인')?f.channel+' 영상':f.title)}<p>${esc(f.channel)}${f.views?` · ${fmtK(f.views)}`:''}${f.date?` · ${esc(f.date)}`:''}</p></li>`).join('')}${(d.finance||[]).map(t=>`<li><b>${esc(t.acct)}</b> ${lk(t.u,t.post)}<p>${[t.terms,t.tone].filter(Boolean).map(esc).join(' · ')}</p></li>`).join('')}</ul></details>`;
   }
@@ -598,7 +597,7 @@ function watchBody(d){
   {const B=d.board||{};const key=a=>String(a||'').replace(/^@/,'').toLowerCase(),NM={};(d.followers?.rows||[]).forEach(r=>{NM[key(r.acct)]=r.brand});
     const auto=()=>{const g={};(d.score||[]).filter(s=>SECN(s.sector,s.acct)==='금융').forEach(s=>{const k=key(s.acct),f=fol(k)||fol('@'+k),e=num(s.likes)+num(s.comments);if(!f)return;const o=g[k]=g[k]||{brand:/^(금융|)$/.test(NM[k]||'')?k:NM[k],fol:f,best:0};if(e>o.best){o.best=e;o.er=e/f*100;o.u=s.u}});return Object.values(g)};
     const sn=(B.sns||auto()).slice().sort((a,b)=>(b.er??-1)-(a.er??-1)),pp=(P.finRank||[]).filter(r=>num(r.views)&&num(r.videos)).map(r=>({...r,per:num(r.views)/num(r.videos)})).sort((a,b)=>b.per-a.per);
-    if(sn.length||pp.length){h+=H('경쟁사 비교판','규모가 달라도 비교되게 환산');
+    if(sn.length||pp.length){h+=H('SNS 경쟁사 현황','규모가 달라도 비교되게 환산');
       if(B.msg) h+=`<p class="bd-m">${esc(B.msg)}</p>`;
       const mx=Math.max(...sn.map(s=>s.er||0),.0001),mp=Math.max(...pp.map(s=>s.per),1),bar=(v,m)=>`<i style="width:${Math.max(v?2:0,v/m*100).toFixed(1)}%"></i>`;
       const R=(n,sub,v,m,lab,u,c)=>`<div class="bd${c?' me':''}"><span class="bd-n">${u?lk(u,n):esc(n)}<small>${esc(sub)}</small></span><span class="bd-b">${bar(v,m)}</span><b>${lab}</b></div>`;
@@ -750,7 +749,7 @@ async function load(mode){
     if(p&&p.h===location.hash&&Date.now()-p.t<12*3600e3){route(0);requestAnimationFrame(()=>window.scrollTo(0,p.y));return}}
   route();
 }
-const APPV='v32';
+const APPV='v33';
 const checkApp=async(force)=>{try{const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==APPV){const g=await navigator.serviceWorker?.getRegistration?.();if(g)await g.update().catch(()=>{});const ks=await caches?.keys?.()||[];await Promise.all(ks.filter(k=>k.startsWith('brief-shell')).map(k=>caches.delete(k)));location.replace(location.pathname+'?v='+v+location.hash);}}catch(e){}};
 $('#reload').addEventListener('click',()=>{checkApp(true);load();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkApp();});
