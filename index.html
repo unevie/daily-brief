@@ -237,10 +237,10 @@ th{background:var(--soft);font-weight:700;text-align:left}th,td{border:1px solid
 .radar,.sig,.deep{display:grid;gap:10px}
 .rr,.sc,.dc{border:1px solid var(--line);border-radius:10px;padding:13px 15px}
 .rh{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
-.rbar{position:relative;height:8px;background:var(--soft);border-radius:99px;margin:10px 60px 0 0}
-.rbar i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:99px}
-.rbar span{position:absolute;right:-60px;top:-6px;width:54px;text-align:right;font-size:var(--fs-tag);color:var(--mute)}
-.rt{font-size:var(--fs-sub);margin-top:8px}
+.radar{gap:0;border:1px solid var(--line);border-radius:10px;padding:2px 14px}.rr{border:0;border-radius:0;padding:8px 0}.rr+.rr{border-top:1px solid var(--line)}
+.rh b{font-size:var(--fs-body)}.rd{margin-left:auto;font-size:var(--fs-tag);color:var(--mute);white-space:nowrap}
+.rt{font-size:var(--fs-sub);line-height:1.5;margin-top:2px;color:var(--mute)}
+a.sl{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .sc .nm,.dc .nm{font-weight:800;font-size:var(--fs-lead)}
 .cps{margin:4px 0 6px}.cps .chip2{margin:0 6px 0 0}
 .wy{margin-top:8px;font-size:var(--fs-body)}.wy b{color:var(--acc);margin-right:8px}
@@ -645,15 +645,27 @@ let arcKind='trend';
 const LB=d=>{const t=String(d?.label||'').replace(/^.*\| /,'');return d?.kind==='weekly'?'위클리 · '+t:t};
 const head=(d,kind)=>`<div class="trow"><h2 class="t">${esc(LB(d))}</h2></div><div class="by">${esc((d.byline||'').replace(d.label||'','').replace(/^[\s·]+/,''))}</div>`;
 
+// 요약·한눈에 보기 문장과 가장 가까운 항목의 원문 링크를 찾는다(명시 링크 우선, 확신이 없으면 링크 없음)
+const bestRef=(q,d)=>{const N=s=>String(s||'').toLowerCase().replace(/\*\*/g,'');const nums=s=>new Set((N(s).match(/\d[\d,.]*\d|\d/g)||[]).filter(x=>x.length>1));const bg=s=>{const r=new Set;for(const w of N(s).match(/[가-힣a-z]+/g)||[])for(let i=0;i<w.length-1;i++)r.add(w.slice(i,i+2));return r};
+  const Q=bg(q),QN=nums(q);if(!Q.size)return null;let b=null,bs=0;
+  for(const x of [...(d.top||[]),...(d.platform||[]),...(d.cases||[]),...(d.insights||[]),...(d.keywords||[])]){
+    const rs=(x.refs||[]).filter(r=>/^https:\/\//.test(r.u)&&!/mail\.google\.com|youtube\.com|youtu\.be|instagram\.com/.test(r.u));if(!rs.length)continue;
+    const t=[x.name,x.what,x.why,x.obs,x.why_now,x.impact,x.steal,x.point,x.desc].join(' '),T=bg(t),TN=nums(t);
+    let s=0;for(const g of Q)if(T.has(g))s++;s/=Q.size;let n=0;for(const g of QN)if(TN.has(g))n++;s+=Math.min(.5,n*.25);
+    if(s>bs+.02){bs=s;b=rs.map(r=>{let c=0;const R=bg(r.t);for(const g of R)if(Q.has(g))c++;return[c,r]}).sort((a,z)=>z[0]-a[0])[0][1];b={u:b.u}}
+  }
+  return bs>=.43?b.u:null};
+const srcA=(u,t)=>u&&/^https:\/\//.test(u)?`<a class="sl" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:t;
 function trendBody(d){
   const g=d.glance,w=d.kind==='weekly';let h='',k=0;
   const H=(t,s)=>`<h3>${++k}. ${t}${s?` <small>${s}</small>`:''}</h3>`;
   const STG={'신호':'sg1','확산':'sg2','주류':'sg3'};
   const chip=(t,c)=>t?`<span class="chip2 ${c||''}">${esc(t)}</span>`:'';
   if(d.conclusion) h+=`<div class="concl"><span>오늘의 결론</span>${esc(d.conclusion)}</div>`;
-  if(d.summary?.length) h+=H(`${w?'이번 주':'오늘의'} 세 줄 요약`)+`<ol class="sum">${d.summary.map(s=>`<li>${bold(s)}</li>`).join('')}</ol>`;
-  if(g?.cols?.length) h+=H('한눈에 보기')+`<div class="glance"><p class="gt">${esc(g.title)}</p><div class="grid">${g.cols.map(c=>`<div class="col"><div class="h">${esc(c.head)}</div><div class="b">${esc(c.before)}</div><div class="ar">⬇</div><div class="a">${esc(c.after)}</div><div class="e">${esc(c.ev)}</div></div>`).join('')}</div></div>`;
-  if(d.radar?.length) h+=H('트렌드 레이더','최근 2주 누적 흐름')+`<div class="radar">${d.radar.map(r=>`<div class="rr"><div class="rh"><b>${esc(r.theme)}</b>${chip(r.stage,STG[r.stage])}${r.move==='new'?chip('새로 감지','mv'):r.move==='up'?chip('강해짐','mv'):''}</div><div class="rbar" aria-label="최근 10영업일 중 ${Number(r.days)||0}일 등장"><i style="width:${Math.min(100,(Number(r.days)||0)*10)}%"></i><span>${Number(r.days)||0}/10일</span></div>${r.today?`<div class="rt">${esc(r.today)}</div>`:''}</div>`).join('')}</div>`;
+  if(d.summary?.length) h+=H(`${w?'이번 주':'오늘의'} 세 줄 요약`)+`<ol class="sum">${d.summary.map((s,i)=>{const u=d.summaryLinks?.[i]||bestRef(s,d),t=bold(s);return `<li>${/<(b|strong)>/.test(t)?t.replace(/<(b|strong)>(.*?)<\/\1>/,(m,g,x)=>`<${g}>${srcA(u,x)}</${g}>`):srcA(u,t)}</li>`}).join('')}</ol>`;
+  if(g?.cols?.length) h+=H('한눈에 보기')+`<div class="glance"><p class="gt">${esc(g.title)}</p><div class="grid">${g.cols.map(c=>`<div class="col"><div class="h">${esc(c.head)}</div><div class="b">${esc(c.before)}</div><div class="ar">⬇</div><div class="a">${esc(c.after)}</div><div class="e">${srcA(c.u||bestRef([c.head,c.after,c.ev].join(" "),d),esc(c.ev))}</div></div>`).join('')}</div></div>`;
+  const rd=(d.radar||[]).filter(r=>r.move!=='same').sort((a,z)=>(z.move==='new')-(a.move==='new')).slice(0,4);
+  if(rd.length) h+=H('트렌드 레이더','오늘 새 근거가 나온 흐름만')+`<div class="radar">${rd.map(r=>`<div class="rr"><div class="rh"><b>${esc(r.theme)}</b>${chip(r.stage,STG[r.stage])}${r.move==='new'?chip('새로 감지','mv'):''}<span class="rd">10일 중 ${Number(r.days)||0}일</span></div>${r.today?`<div class="rt">${esc(r.today)}</div>`:''}</div>`).join('')}</div>`;
   if(d.top?.length){
     const deep=d.top.some(t=>t.strength||t.theme);
     h+=H(`TOP ${d.top.length} 트렌드 시그널`)+(deep?`<div class="sig">${d.top.map(t=>`<article class="sc"><div class="nm">${esc(t.name)}</div><div class="cps">${chip(t.theme)}${chip(t.strength?'근거: '+t.strength:'', 'st')}</div><div class="wh">${esc(t.what)}</div><div class="wy"><b>왜 중요한가</b>${esc(t.why)}</div><div class="rf">${refs(t.refs)}</div></article>`).join('')}</div>`:table(['#','시그널','무엇이 일어났나','왜 중요한가','레퍼런스'],d.top.map((t,i)=>[i+1,`<b>${esc(t.name)}</b>`,esc(t.what),esc(t.why),refs(t.refs)])))+(d.topSrc?`<div class="src">출처: ${esc(d.topSrc)}</div>`:'');
@@ -743,7 +755,7 @@ async function load(mode){
     if(p&&p.h===location.hash&&Date.now()-p.t<12*3600e3){route(0);requestAnimationFrame(()=>window.scrollTo(0,p.y));return}}
   route();
 }
-const APPV='v27';
+const APPV='v28';
 const checkApp=async(force)=>{try{const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==APPV){const g=await navigator.serviceWorker?.getRegistration?.();if(g)await g.update().catch(()=>{});const ks=await caches?.keys?.()||[];await Promise.all(ks.filter(k=>k.startsWith('brief-shell')).map(k=>caches.delete(k)));location.replace(location.pathname+'?v='+v+location.hash);}}catch(e){}};
 $('#reload').addEventListener('click',()=>{checkApp(true);load();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkApp();});
