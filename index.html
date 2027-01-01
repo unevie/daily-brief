@@ -240,6 +240,9 @@ th{background:var(--soft);font-weight:700;text-align:left}th,td{border:1px solid
 .radar{gap:0;border:1px solid var(--line);border-radius:10px;padding:2px 14px}.rr{border:0;border-radius:0;padding:8px 0}.rr+.rr{border-top:1px solid var(--line)}
 .rh b{font-size:var(--fs-body)}.rd{margin-left:auto;font-size:var(--fs-tag);color:var(--mute);white-space:nowrap}
 .rt{font-size:var(--fs-sub);line-height:1.5;margin-top:2px;color:var(--mute)}
+.cl{list-style:none;margin:0;padding:0;font-size:var(--fs-body);line-height:1.5}.cl li{padding:8px 0;border-bottom:1px solid var(--line)}.cl li:first-child{padding-top:2px}.cl li:last-child{border-bottom:0}
+.cl p{margin:2px 0 0;font-size:var(--fs-sub)}.cl .to{color:var(--acc);padding-left:1.3em;text-indent:-1.3em}.cl .to::before{content:"→ "}.cl small,.cl .rf{font-size:var(--fs-tag);color:var(--mute)}
+.cl.two li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px}.cl .k{font-size:var(--fs-meta);color:var(--mute);font-weight:700;padding-top:2px;overflow-wrap:anywhere}.cl .k.n{font-size:var(--fs-lead);color:var(--acc);font-weight:800;padding-top:0}.cl.two p{color:var(--mute)}
 a.sl{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .sc .nm,.dc .nm{font-weight:800;font-size:var(--fs-lead)}
 .cps{margin:4px 0 6px}.cps .chip2{margin:0 6px 0 0}
@@ -677,11 +680,16 @@ function trendBody(d){
     const deep=ins.some(t=>t.why_now);
     h+=H(deep?'딥 인사이트':'브랜드마케터 인사이트',deep?'관찰 → 왜 중요한가 → 반론 → 실행':'')+(deep?`<div class="deep">${ins.map(t=>`<article class="dc"><div class="nm">${esc(t.name)}</div><dl><dt>관찰</dt><dd>${esc(t.obs)}</dd><dt>왜 중요한가</dt><dd>${esc(t.why_now)}</dd>${t.counter?`<dt>반론</dt><dd>${esc(t.counter)}</dd>`:''}${t.so?`<dt>So what</dt><dd class="so">${esc(t.so)}</dd>`:''}${t.kpi||t.effort?`<dt>측정</dt><dd>${esc(t.kpi||'')}${t.effort?` · 난이도 ${esc(t.effort)}`:''}</dd>`:''}</dl><div class="rf">${refs(t.refs)}</div></article>`).join('')}</div>`:table(['인사이트','관찰','해석','So what','레퍼런스'],ins.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.obs),esc(t.mean),esc(t.so),refs(t.refs)])));
   }
-  if(d.platform?.length) h+=H('플랫폼·광고 업데이트','실무 영향 중심')+table(['변화','무엇이 바뀌나','실무 영향','레퍼런스'],d.platform.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.what),esc(t.impact),refs(t.refs)]));
-  if(d.cases?.length) h+=H('주목할 캠페인·브랜드 사례')+table(['브랜드','내용',d.cases.some(t=>t.steal)?'가져올 포인트':'포인트','레퍼런스'],d.cases.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.what),esc(t.steal||t.point),refs(t.refs)]));
-  if(d.calendar?.length) h+=H('다가오는 마케팅 캘린더','앞으로 2주')+table(['날짜','이벤트','활용 각도'],d.calendar.map(t=>[`<b>${esc(t.date)}</b>`,esc(t.event),esc(t.angle)]));
-  if(d.keywords?.length) h+=H('키워드 &amp; 밈')+table(['키워드','한 줄 설명','레퍼런스'],d.keywords.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.desc),refs(t.refs)]));
-  if(d.numbers?.length) h+=H(`숫자로 보는 ${w?'이번 주':'오늘'}`)+table(['숫자','의미','출처'],d.numbers.map(t=>[`<b>${esc(t.num)}</b>`,esc(t.mean),esc(t.src)]));
+  // 라벨 없는 슬림 목록: 제목에 첫 원문을 걸고, 나머지 링크만 뒤에 붙인다
+  const rf1=a=>(a||[]).find(r=>/^https:\/\//.test(r.u))?.u,more=a=>{const r=(a||[]).filter(r=>/^https:\/\//.test(r.u)).slice(1);return r.length?` <span class="rf">${refs(r)}</span>`:''};
+  const cl=(rows,c='')=>`<ul class="cl ${c}">${rows.map(r=>`<li>${r}</li>`).join('')}</ul>`;
+  const item=(t,x,y)=>`<b>${srcA(rf1(t.refs),esc(t.name))}</b><p>${esc(x)}${more(t.refs)}</p>${y?`<p class="to">${esc(y)}</p>`:''}`;
+  if(d.platform?.length) h+=H('플랫폼·광고 업데이트','→ 실무 영향')+cl(d.platform.map(t=>item(t,t.what,t.impact)));
+  if(d.cases?.length) h+=H('주목할 캠페인·브랜드 사례','→ 가져올 포인트')+cl(d.cases.map(t=>item(t,t.what,t.steal||t.point)));
+  if(d.calendar?.length) h+=H('다가오는 마케팅 캘린더','앞으로 2주')+cl(d.calendar.map(t=>`<span class="k">${esc(t.date).replace('~','~<wbr>')}</span><div><b>${esc(t.event)}</b><p>${esc(t.angle)}</p></div>`),'two');
+  if(d.keywords?.length) h+=H('키워드 &amp; 밈')+cl(d.keywords.map(t=>`<b>${srcA(rf1(t.refs),esc(t.name))}</b> ${esc(t.desc)}${more(t.refs)}`));
+  const nm=(d.numbers||[]).filter(t=>!(d.summary||[]).some(x=>x.includes(t.num)));
+  if(nm.length) h+=H(`숫자로 보는 ${w?'이번 주':'오늘'}`,'요약에 없는 수치')+cl(nm.map(t=>`<span class="k n">${esc(t.num)}</span><div>${esc(t.mean)} <small>${esc(t.src)}</small></div>`),'two');
   if(d.actions&&(d.actions.line||d.actions.ideas?.length)) h+=H('오늘 바로 써먹기')+`<div class="act">${d.actions.line?`<p class="al"><span>회의에서 한마디</span>${esc(d.actions.line)}</p>`:''}${(d.actions.ideas||[]).length?`<ol class="ai">${d.actions.ideas.map(t=>`<li><b>${esc(t.idea)}</b><span class="am">${esc(t.basis||'')}${t.effort?` · 난이도 ${esc(t.effort)}`:''}</span></li>`).join('')}</ol>`:''}</div>`;
   if(d.letters?.length) h+=H('뉴스레터별 요약')+`<div class="nl">${d.letters.map(l=>`<b>${esc(l.name)} — ${esc(l.subject)}</b><ul>${(l.bullets||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="src">${refs(l.refs)}</div>`).join('')}</div>`;
   if(!d.top?.length&&!g) h+=`<p class="note">이 호는 요약만 옮겨 두었습니다.${url(d.docsUrl)?` <a href="${esc(d.docsUrl)}" target="_blank" rel="noopener">전체 문서 열기</a>`:''}</p>`;
@@ -758,7 +766,7 @@ async function load(mode){
     if(p&&p.h===location.hash&&Date.now()-p.t<12*3600e3){route(0);requestAnimationFrame(()=>window.scrollTo(0,p.y));return}}
   route();
 }
-const APPV='v29';
+const APPV='v30';
 const checkApp=async(force)=>{try{const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==APPV){const g=await navigator.serviceWorker?.getRegistration?.();if(g)await g.update().catch(()=>{});const ks=await caches?.keys?.()||[];await Promise.all(ks.filter(k=>k.startsWith('brief-shell')).map(k=>caches.delete(k)));location.replace(location.pathname+'?v='+v+location.hash);}}catch(e){}};
 $('#reload').addEventListener('click',()=>{checkApp(true);load();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkApp();});
