@@ -245,12 +245,12 @@ a.sl{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;t
 .cps{margin:4px 0 6px}.cps .chip2{margin:0 6px 0 0}
 .wy{margin-top:8px;font-size:var(--fs-body)}.wy b{color:var(--acc);margin-right:8px}
 .sc .rf,.dc .rf{font-size:var(--fs-meta);color:var(--mute);margin-top:8px}
-.dc dl{margin:6px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:var(--fs-body)}
-.dc dt{font-size:var(--fs-meta);font-weight:700;color:var(--acc);padding-top:2px;white-space:nowrap}.dc dd{margin:0}.dc dd.so{background:var(--acc2);border-radius:6px;padding:6px 10px;font-weight:600}
+.dc{padding:12px 14px}.deep{gap:8px}.dc .nm{line-height:1.4}.dc dl{margin:6px 0 0;display:grid;grid-template-columns:80px minmax(0,1fr);gap:5px 8px;font-size:var(--fs-body);line-height:1.55}
+.dc dt{font-size:var(--fs-tag);font-weight:700;color:var(--acc);padding-top:2px}.dc dd{margin:0}.dc dd.so{background:var(--acc2);border-radius:6px;padding:4px 8px;font-weight:600}.dc .rf{margin-top:5px}
 .act{border:2px solid var(--acc);border-radius:12px;padding:14px 16px}
 .al{margin:0 0 10px;font-weight:700}.al span{display:block;font-size:var(--fs-tag);color:var(--acc)}
 .ai{margin:0;padding-left:20px}.ai li{margin:6px 0}.ai .am{display:block;font-size:var(--fs-meta);color:var(--mute);font-weight:400}
-@media(max-width:600px){.dc dl{grid-template-columns:minmax(0,1fr);gap:2px}.dc dd{margin-bottom:6px}}
+@media(max-width:600px){.dc dl{display:block}.dc dt{display:inline;margin-right:6px}.dc dd{display:inline}.dc dd::after{content:"";display:block;height:6px}.dc dd.so{display:block;margin:3px 0 7px}.dc dd.so::after{display:none}}
 .note{color:var(--mute)}
 /* 지난 호 */
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
@@ -666,13 +666,16 @@ function trendBody(d){
   if(g?.cols?.length) h+=H('한눈에 보기')+`<div class="glance"><p class="gt">${esc(g.title)}</p><div class="grid">${g.cols.map(c=>`<div class="col"><div class="h">${esc(c.head)}</div><div class="b">${esc(c.before)}</div><div class="ar">⬇</div><div class="a">${esc(c.after)}</div><div class="e">${srcA(c.u||bestRef([c.head,c.after,c.ev].join(" "),d),esc(c.ev))}</div></div>`).join('')}</div></div>`;
   const rd=(d.radar||[]).filter(r=>r.move!=='same').sort((a,z)=>(z.move==='new')-(a.move==='new')).slice(0,4);
   if(rd.length) h+=H('트렌드 레이더','오늘 새 근거가 나온 흐름만')+`<div class="radar">${rd.map(r=>`<div class="rr"><div class="rh"><b>${esc(r.theme)}</b>${chip(r.stage,STG[r.stage])}${r.move==='new'?chip('새로 감지','mv'):''}<span class="rd">10일 중 ${Number(r.days)||0}일</span></div>${r.today?`<div class="rt">${esc(r.today)}</div>`:''}</div>`).join('')}</div>`;
-  if(d.top?.length){
+  // 데일리는 TOP 시그널을 따로 싣지 않는다. 지난 호에서 다른 섹션이 다루지 않은 시그널만 인사이트로 옮긴다(최대 3개)
+  const ins=[...(d.insights||[])],merge=!w&&ins.length>0;
+  if(merge){const U=x=>(x.refs||[]).map(r=>r.u),used=new Set([...ins,...(d.platform||[]),...(d.cases||[])].flatMap(U));for(const t of d.top||[])if(ins.length<3&&!U(t).some(u=>used.has(u)))ins.push({name:t.name,obs:t.what,mean:t.why,why_now:t.why,so:'',refs:t.refs})}
+  if(d.top?.length&&!merge){
     const deep=d.top.some(t=>t.strength||t.theme);
     h+=H(`TOP ${d.top.length} 트렌드 시그널`)+(deep?`<div class="sig">${d.top.map(t=>`<article class="sc"><div class="nm">${esc(t.name)}</div><div class="cps">${chip(t.theme)}${chip(t.strength?'근거: '+t.strength:'', 'st')}</div><div class="wh">${esc(t.what)}</div><div class="wy"><b>왜 중요한가</b>${esc(t.why)}</div><div class="rf">${refs(t.refs)}</div></article>`).join('')}</div>`:table(['#','시그널','무엇이 일어났나','왜 중요한가','레퍼런스'],d.top.map((t,i)=>[i+1,`<b>${esc(t.name)}</b>`,esc(t.what),esc(t.why),refs(t.refs)])))+(d.topSrc?`<div class="src">출처: ${esc(d.topSrc)}</div>`:'');
   }
-  if(d.insights?.length){
-    const deep=d.insights.some(t=>t.why_now);
-    h+=H(deep?'딥 인사이트':'브랜드마케터 인사이트',deep?'관찰 → 왜 지금 → 반론 → 실행':'')+(deep?`<div class="deep">${d.insights.map(t=>`<article class="dc"><div class="nm">${esc(t.name)}</div><dl><dt>관찰</dt><dd>${esc(t.obs)}</dd><dt>왜 지금</dt><dd>${esc(t.why_now)}</dd>${t.counter?`<dt>반론·리스크</dt><dd>${esc(t.counter)}</dd>`:''}<dt>So what</dt><dd class="so">${esc(t.so)}</dd>${t.kpi||t.effort?`<dt>측정·난이도</dt><dd>${esc(t.kpi||'')}${t.effort?` · 난이도 ${esc(t.effort)}`:''}</dd>`:''}</dl><div class="rf">${refs(t.refs)}</div></article>`).join('')}</div>`:table(['인사이트','관찰','해석','So what','레퍼런스'],d.insights.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.obs),esc(t.mean),esc(t.so),refs(t.refs)])));
+  if(ins.length){
+    const deep=ins.some(t=>t.why_now);
+    h+=H(deep?'딥 인사이트':'브랜드마케터 인사이트',deep?'관찰 → 왜 중요한가 → 반론 → 실행':'')+(deep?`<div class="deep">${ins.map(t=>`<article class="dc"><div class="nm">${esc(t.name)}</div><dl><dt>관찰</dt><dd>${esc(t.obs)}</dd><dt>왜 중요한가</dt><dd>${esc(t.why_now)}</dd>${t.counter?`<dt>반론</dt><dd>${esc(t.counter)}</dd>`:''}${t.so?`<dt>So what</dt><dd class="so">${esc(t.so)}</dd>`:''}${t.kpi||t.effort?`<dt>측정</dt><dd>${esc(t.kpi||'')}${t.effort?` · 난이도 ${esc(t.effort)}`:''}</dd>`:''}</dl><div class="rf">${refs(t.refs)}</div></article>`).join('')}</div>`:table(['인사이트','관찰','해석','So what','레퍼런스'],ins.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.obs),esc(t.mean),esc(t.so),refs(t.refs)])));
   }
   if(d.platform?.length) h+=H('플랫폼·광고 업데이트','실무 영향 중심')+table(['변화','무엇이 바뀌나','실무 영향','레퍼런스'],d.platform.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.what),esc(t.impact),refs(t.refs)]));
   if(d.cases?.length) h+=H('주목할 캠페인·브랜드 사례')+table(['브랜드','내용',d.cases.some(t=>t.steal)?'가져올 포인트':'포인트','레퍼런스'],d.cases.map(t=>[`<b>${esc(t.name)}</b>`,esc(t.what),esc(t.steal||t.point),refs(t.refs)]));
@@ -755,7 +758,7 @@ async function load(mode){
     if(p&&p.h===location.hash&&Date.now()-p.t<12*3600e3){route(0);requestAnimationFrame(()=>window.scrollTo(0,p.y));return}}
   route();
 }
-const APPV='v28';
+const APPV='v29';
 const checkApp=async(force)=>{try{const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==APPV){const g=await navigator.serviceWorker?.getRegistration?.();if(g)await g.update().catch(()=>{});const ks=await caches?.keys?.()||[];await Promise.all(ks.filter(k=>k.startsWith('brief-shell')).map(k=>caches.delete(k)));location.replace(location.pathname+'?v='+v+location.hash);}}catch(e){}};
 $('#reload').addEventListener('click',()=>{checkApp(true);load();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkApp();});
