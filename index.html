@@ -598,13 +598,13 @@ function watchBody(d){
   {const B=d.board||{};const key=a=>String(a||'').replace(/^@/,'').toLowerCase(),NM={};(d.followers?.rows||[]).forEach(r=>{NM[key(r.acct)]=r.brand});
     const auto=()=>{const g={};(d.score||[]).filter(s=>SECN(s.sector,s.acct)==='금융').forEach(s=>{const k=key(s.acct),f=fol(k)||fol('@'+k),e=num(s.likes)+num(s.comments);if(!f)return;const o=g[k]=g[k]||{brand:/^(금융|)$/.test(NM[k]||'')?k:NM[k],fol:f,best:0};if(e>o.best){o.best=e;o.er=e/f*100;o.u=s.u}});return Object.values(g)};
     const AC={};Object.keys(NM).forEach(k=>{if(NM[k])AC[NM[k]]=k});
-    const ig=(B.ig||B.sns||auto()).map(x=>({...x,acct:x.acct||AC[x.brand]||(/^[\w.]+$/.test(x.brand)?x.brand:'')})).filter(x=>x.posts==null||num(x.posts)>0).sort((a,b)=>num(b.posts)-num(a.posts)||(b.er??-1)-(a.er??-1)),yt=(B.yt||[]).filter(x=>num(x.posts)>0).sort((a,b)=>num(b.posts)-num(a.posts)||num(b.views)-num(a.views));
-    if(ig.length||yt.length){h+=H('SNS 경쟁사 현황','최근 7일 업로드 기준');
+    const ig=(B.ig||B.sns||auto()).map(x=>({...x,acct:x.acct||AC[x.brand]||(/^[\w.]+$/.test(x.brand)?x.brand:'')})).filter(x=>x.posts==null||num(x.posts)>0).sort((a,b)=>num(b.posts)-num(a.posts)||(b.er??-1)-(a.er??-1)),yt=(B.yt||[]).filter(x=>num(x.posts)>0).sort((a,b)=>num(b.views)-num(a.views)||num(b.posts)-num(a.posts));
+    if(ig.length||yt.length){h+=H('SNS 경쟁사 현황','최근 7일');
       if(B.msg) h+=`<p class="bd-m">${esc(B.msg)}${B.msgLinks?.length?` <span class="rf">${lks(B.msgLinks)}</span>`:''}</p>`;
-      const rows=(L,f,sub)=>{const mx=Math.max(...L.map(x=>num(x.posts)),1),R=x=>{const u=f(x);return `<div class="bd${/증권/.test(x.brand)?' me':''}"><span class="bd-n">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.brand)}<i aria-hidden="true">↗</i></a>`:esc(x.brand)}</span><span class="bd-b"><i style="width:${Math.max(2,num(x.posts)/mx*100).toFixed(1)}%"></i></span><b>${x.posts==null?'-':fmt(x.posts)+'건'}</b><small>${sub(x)}</small></div>`};
+      const rows=(L,f,sub,mk='posts',mv=x=>x.posts==null?'-':fmt(x.posts)+'건')=>{const mx=Math.max(...L.map(x=>num(x[mk])),1),R=x=>{const u=f(x);return `<div class="bd${/증권/.test(x.brand)?' me':''}"><span class="bd-n">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.brand)}<i aria-hidden="true">↗</i></a>`:esc(x.brand)}</span><span class="bd-b"><i style="width:${Math.max(2,num(x[mk])/mx*100).toFixed(1)}%"></i></span><b>${mv(x)}</b><small>${sub(x)}</small></div>`};
         return L.slice(0,5).map(R).join('')+(L.length>5?`<details class="more"><summary>6위부터 ${L.length-5}곳 더보기</summary>${L.slice(5).map(R).join('')}</details>`:'')};
       const T=[];if(ig.length)T.push(['s','인스타 성과',rows(ig,x=>x.acct?`https://www.instagram.com/${String(x.acct).replace(/^@/,'')}/`:'',x=>x.er!=null?`반응률 ${pct(x.er)}`:'반응률 미확인'),B.igNote||B.snsNote||'반응률은 확인된 대표 게시물의 (좋아요+댓글) ÷ 팔로워.']);
-      if(yt.length)T.push(['y','유튜브 성과',rows(yt,x=>x.handle?`https://www.youtube.com/@${String(x.handle).replace(/^@/,'')}/videos`:'',x=>`조회 ${fmtK(x.views)}`),B.ytNote||'']);
+      if(yt.length)T.push(['y','유튜브 성과','<p class="cap">조회수 순 · 최근 7일 업로드 영상 합산</p>'+rows(yt,x=>x.handle?`https://www.youtube.com/@${String(x.handle).replace(/^@/,'')}/videos`:'',x=>`업로드 ${fmt(x.posts)}건`,'views',x=>fmtK(x.views)),B.ytNote||'']);
       h+=`<div class="bwrap"><div class="btab" role="group" aria-label="채널">${T.map((t,i)=>`<button data-v="${t[0]}" aria-pressed="${!i}">${t[1]}</button>`).join('')}</div>${T.map((t,i)=>`<div class="bv" data-v="${t[0]}"${i?' hidden':''}>${t[2]}${t[3]?`<p class="cap">${esc(t[3])}</p>`:''}</div>`).join('')}</div>`;
       if(B.top?.length) h+=`<h4>반응 높았던 콘텐츠</h4><ul class="rvl">${B.top.map(x=>`<li><div class="rv-h"><b>${esc(x.brand)}</b><strong>${esc(x.v)}</strong><small>${esc(x.k||'')}</small><span class="chip">${esc(x.ch)}</span></div><p>${lk(x.u,x.t)}</p>${x.why?`<p class="to">${esc(x.why)}</p>`:''}</li>`).join('')}</ul>`;
       const ST=B.strategy||[...(B.now||[]),...(B.next||[])].map(t=>({text:t}));
@@ -753,7 +753,7 @@ async function load(mode){
     if(p&&p.h===location.hash&&Date.now()-p.t<12*3600e3){route(0);requestAnimationFrame(()=>window.scrollTo(0,p.y));return}}
   route();
 }
-const APPV='v34';
+const APPV='v35';
 const checkApp=async(force)=>{try{const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==APPV){const g=await navigator.serviceWorker?.getRegistration?.();if(g)await g.update().catch(()=>{});const ks=await caches?.keys?.()||[];await Promise.all(ks.filter(k=>k.startsWith('brief-shell')).map(k=>caches.delete(k)));location.replace(location.pathname+'?v='+v+location.hash);}}catch(e){}};
 $('#reload').addEventListener('click',()=>{checkApp(true);load();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkApp();});
