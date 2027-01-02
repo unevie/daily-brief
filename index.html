@@ -610,10 +610,10 @@ function watchBody(d){
   // 새로 나온 광고: 매체별 탭, 링크 없는 항목은 표시하지 않는다
   {const A=d.ads,V=(A?.items||[]).filter(x=>x.u),S=t=>/tvcf\.co\.kr/.test(t)?'TVCF':'';
    const li=x=>`<li><div class="rv-h"><b>${esc(x.brand)}</b>${x.v?`<strong>${esc(x.v)}</strong>`:''}<small class="ad-r">${esc([x.media==='케이블'?'케이블':'',x.date,x.len,x.model].filter(Boolean).join(' · '))}</small></div><p class="ad-t">${lk(x.u,x.title)}${S(x.u)?' <i>TVCF</i>':''}${(x.links||[]).filter(l=>l.u).map(l=>` · ${lk(l.u,l.t)}${S(l.u)?' <i>TVCF</i>':''}`).join('')}</p>${x.point?`<p class="to">${esc(x.point)}</p>`:''}</li>`;
-   const T=[['tv','공중파·케이블'],['fin','금융'],['d','디지털']].map(([g,n])=>[g,n,V.filter(x=>(x.g||'d')===g)]).filter(t=>t[2].length);
+   const T=[['tv','공중파·케이블'],['fin','금융'],['d','일반']].map(([g,n])=>[g,n,V.filter(x=>(x.g||'d')===g)]).filter(t=>t[2].length);
    if(T.length){h+=H('새로 나온 광고',A.range||'')+(A.tv?`<p class="cap">${esc(A.tv)}</p>`:'')+`<div class="bwrap">${T.length>1?`<div class="btab" role="group" aria-label="매체">${T.map((t,i)=>`<button data-v="${t[0]}" aria-pressed="${!i}">${t[1]} ${t[2].length}</button>`).join('')}</div>`:''}${T.map((t,i)=>`<div class="bv" data-v="${t[0]}"${i?' hidden':''}><ul class="rvl ads">${t[2].map(li).join('')}</ul></div>`).join('')}</div>`+(A.note?`<p class="cap">${esc(A.note)}</p>`:'');}}
   // 카피 뱅크
-  if(d.copybank?.length) h+=H('카피 뱅크','최근 72시간 반응 상위 게시물')+`<ul class="cl">${d.copybank.map(c=>`<li><b>“${esc(c.copy)}”</b><p>${esc(c.note)} · ${lk(c.u,c.acct||'출처')}</p></li>`).join('')}</ul>`;
+  if(d.copybank?.length) h+=H('카피 뱅크','최근 72시간 반응 상위 게시물'+(d.copybank.some(c=>c.media)?' · 인쇄광고 최근 7일':''))+`<ul class="cl">${d.copybank.map(c=>`<li><b>“${esc(c.copy)}”</b><p>${c.media?`<span class="chip">${esc(c.media)}</span> `:''}${esc(c.note)} · ${lk(c.u,c.acct||'출처')}</p></li>`).join('')}</ul>`;
     // 그 밖의 업종 움직임: 위 섹션에 나온 브랜드는 뺀다
     const nz=x=>String(x||'').replace(/코리아|korea|\s|\(.*?\)|^@/gi,'').toLowerCase(),used=new Set([...(d.picks||[]).map(x=>x.brand),...(d.mega||[]).flatMap(x=>x.brands||[]),...[...(d.dissect||[]),...(d.copybank||[])].map(x=>NM[key(x.acct)]||x.acct)].map(nz)),sc=nz(d.scene?.text);
     const mv=(d.moves||[]).filter(m=>{const n=nz(m.brand);return SECN(m.cat,m.brand)!=='금융'&&!used.has(n)&&!(n.length>1&&sc.includes(n))&&!/PPL/.test(m.brand+m.what)});
@@ -758,7 +758,7 @@ async function load(mode){
     if(p&&p.h===location.hash&&Date.now()-p.t<12*3600e3){route(0);requestAnimationFrame(()=>window.scrollTo(0,p.y));return}}
   route();
 }
-const APPV='v38';
+const APPV='v39';
 const checkApp=async(force)=>{try{const r=await fetch('version.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(v&&v!==APPV){const g=await navigator.serviceWorker?.getRegistration?.();if(g)await g.update().catch(()=>{});const ks=await caches?.keys?.()||[];await Promise.all(ks.filter(k=>k.startsWith('brief-shell')).map(k=>caches.delete(k)));location.replace(location.pathname+'?v='+v+location.hash);}}catch(e){}};
 $('#reload').addEventListener('click',()=>{checkApp(true);load();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkApp();});
